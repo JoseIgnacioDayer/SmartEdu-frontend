@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEdu - Analítica de Errores & Brechas</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- App Shell Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Analítica de Errores & Brechas Cognitivas (CUR 15 & CUR 16)</h1>
+        </div>
+
+        </header>
+
+      <!-- Main Body Content -->
+      <main class="content-body">
+        
+        <!-- Summary Cards Grid -->
+        <div class="grid-3" style="margin-bottom: 32px;">
+          
+          <div class="card card-glass">
+            <span style="font-size: 28px;">🎯</span>
+            <div style="font-size: 24px; font-weight: 800; color: var(--success); margin: 8px 0 4px;">78.5%</div>
+            <div style="font-size: 13px; color: var(--text-muted);">Tasa de Precisión Global</div>
+          </div>
+
+          <div class="card card-glass">
+            <span style="font-size: 28px;">⚠️</span>
+            <div style="font-size: 24px; font-weight: 800; color: var(--error); margin: 8px 0 4px;">2 Unidades</div>
+            <div style="font-size: 13px; color: var(--text-muted);">Brechas Críticas Detectadas</div>
+          </div>
+
+          <div class="card card-glass">
+            <span style="font-size: 28px;">🧪</span>
+            <div style="font-size: 24px; font-weight: 800; color: var(--xp-gold); margin: 8px 0 4px;">12 Cuestionarios</div>
+            <div style="font-size: 13px; color: var(--text-muted);">Refuerzos Automáticos Generados</div>
+          </div>
+
+        </div>
+
+        <!-- Cognitive Gap Analysis (CUR 15) -->
+        <div class="card" style="margin-bottom: 32px;">
+          <div class="card-header">
+            <h3 class="card-title">📊 Porcentaje de Dominio Académico por Unidad (CUR 15)</h3>
+            <span class="badge badge-primary">Modelado Cognitivo Adaptativo</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            
+            <!-- Unit 1 -->
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px;">
+                <span>Unidad 1: Límites & Continuidad</span>
+                <span style="color: var(--success);">92% (Excelente)</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar progress-success" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <!-- Unit 2 -->
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px;">
+                <span>Unidad 2: Derivadas Parciales</span>
+                <span style="color: var(--success);">85% (Bueno)</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar progress-success" style="width: 85%;"></div>
+              </div>
+            </div>
+
+            <!-- Unit 3: Critical Gap -->
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px;">
+                <span>Unidad 3: Sustitución Trigonométrica (Brecha Detectada ⚠️)</span>
+                <span style="color: var(--error);">42% (Requiere Refuerzo)</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 42%; background: var(--error);"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Automatic AI Reinforcement Generator (CUR 16) -->
+        <div class="card card-glass" style="border-color: var(--primary);">
+          <div class="card-header">
+            <h3 class="card-title">🤖 Cuestionario de Refuerzo Personalizado por IA (CUR 16)</h3>
+            <span class="badge badge-gold">Generador de Exámenes de Remediación</span>
+          </div>
+          
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
+            La IA detectó que tu mayor tasa de error ocurre al simplificar expresiones con cos²(θ). Generamos una prueba corta focalizada de 5 preguntas para cerrar esta brecha.
+          </p>
+
+          <button class="btn btn-primary btn-lg" onclick="startReinforcementTest()">
+            🚀 Iniciar Test de Refuerzo Personalizado (+100 XP)
+          </button>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    function startReinforcementTest() {
+      window.SmartEduUI.showToast("⚡ Generando 5 preguntas focalizadas en 'Sustitución Trigonométrica'...");
+      setTimeout(() => {
+        window.location.href = "resumidor.html";
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

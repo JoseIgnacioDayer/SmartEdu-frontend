@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEdu - Panel de Moderación</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- App Shell Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-badge">SE</div>
+        <span class="logo-text">SmartEdu</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Menu Principal</div>
+        <a href="dashboard.html" class="nav-item">
+          <span class="icon">📊</span> Dashboard
+        </a>
+        <a href="resumidor.html" class="nav-item">
+          <span class="icon">⚡</span> Resumidor & IA
+        </a>
+        <a href="roadmap.html" class="nav-item">
+          <span class="icon">🗺️</span> Roadmap Adaptativo
+        </a>
+        <a href="trivia.html" class="nav-item">
+          <span class="icon">⚔️</span> Trivia 1vs1
+        </a>
+
+        <div class="nav-section-title">Gamificación & Social</div>
+        <a href="tienda.html" class="nav-item">
+          <span class="icon">🛒</span> Tienda de Puntos
+        </a>
+        <a href="leaderboard.html" class="nav-item">
+          <span class="icon">🏆</span> Clasificación Elo
+        </a>
+        <a href="comunidad.html" class="nav-item">
+          <span class="icon">👥</span> Comunidad & Votos
+        </a>
+
+        <div class="nav-section-title">Académico & Cuenta</div>
+        <a href="analitica.html" class="nav-item">
+          <span class="icon">🎯</span> Analítica de Errores
+        </a>
+        <a href="suscripciones.html" class="nav-item">
+          <span class="icon">💳</span> Mi Suscripción
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="avatar">MB</div>
+        <div class="user-info">
+          <div class="user-name">Milton Borsato</div>
+          <div class="user-level">Plan Freemium</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Panel de Moderación & Auditoría de Contenido (CUR 14)</h1>
+        </div>
+
+        <div class="gamification-bar">
+          <div class="stat-pill streak">🔥 <span id="stat-streak">7 días🔥</span></div>
+          <div class="stat-pill elo">⚔️ <span id="stat-elo">1240 ELO</span></div>
+          <div class="stat-pill xp">✨ <span id="stat-xp">3850 XP</span></div>
+          <div class="stat-pill coins">🪙 <span id="stat-coins">450 Pts</span></div>
+        </div>
+      </header>
+
+      <!-- Main Body Content -->
+      <main class="content-body">
+        
+        <div class="card" style="margin-bottom: 24px;">
+          <span class="badge badge-gold" style="margin-bottom: 8px;">Rol Administrador / Moderador</span>
+          <h2 class="card-title" style="font-size: 22px;">Gestión de Contenido Reportado por la Comunidad</h2>
+          <p style="color: var(--text-muted); font-size: 13px;">Revisá las preguntas marcadas por supuestos errores conceptuales o typos.</p>
+        </div>
+
+        <!-- Moderation Queue -->
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom: 16px;">Cola de Auditoría (1 Pendiente)</h3>
+
+          <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: rgba(0,0,0,0.2);" id="mod-item-1">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+              <span class="badge badge-error">Motivo: Respuesta Incorrecta</span>
+              <span style="font-size: 12px; color: var(--text-subtle);">Reportado por 3 usuarios</span>
+            </div>
+
+            <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 6px;">Pregunta: ¿Cuál es el límite cuando x→0 de (sin x)/x?</h4>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Respuesta registrada actual: 0 (El usuario afirma que la respuesta correcta es 1).</p>
+
+            <div style="display: flex; gap: 12px;">
+              <button class="btn btn-primary btn-sm" onclick="resolveReport('Aprobado y Editado')">
+                ✅ Aprobar Corrección (Respuesta = 1)
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="resolveReport('Desestimado')">
+                ❌ Desestimar Reporte
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    function resolveReport(status) {
+      document.getElementById('mod-item-1').style.opacity = '0.4';
+      document.getElementById('mod-item-1').style.pointerEvents = 'none';
+      window.SmartEduUI.showToast(`Estado actualizado: ${status}`);
+    }
+  </script>
+</body>
+</html>

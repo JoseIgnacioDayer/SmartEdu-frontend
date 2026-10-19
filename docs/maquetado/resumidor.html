@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEdu - Resumidor Inteligente & Práctica IA</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- App Shell Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Resumidor Inteligente & Práctica con IA (CUR 2 & CUR 3)</h1>
+        </div>
+
+        </header>
+
+      <!-- Main Body Content -->
+      <main class="content-body">
+        
+        <!-- Step 1: Upload Dropzone (CUR 2) -->
+        <div class="card" style="margin-bottom: 32px;">
+          <div class="card-header">
+            <h2 class="card-title">📄 Cargar Apunte o Documento de Estudio</h2>
+            <span class="badge badge-primary">LangChain + GPT-4 Generativo</span>
+          </div>
+          
+          <div class="upload-dropzone" id="dropzone" onclick="simulateUpload()">
+            <div style="font-size: 48px; margin-bottom: 12px;">📤</div>
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 6px;">Haz clic o arrastra tu archivo (PDF, DOCX, TXT)</h3>
+            <p style="color: var(--text-muted); font-size: 13px;">Máximo 50 MB o 100 páginas. La IA analizará el texto para extraer conceptos clave y preguntas de entrenamiento.</p>
+          </div>
+
+          <!-- Loading Indicator (Hidden initially) -->
+          <div id="ai-loading" style="display: none; text-align: center; padding: 32px;">
+            <div style="font-size: 36px; animation: spin 1s infinite linear; display: inline-block;">⚙️</div>
+            <h3 style="font-family: var(--font-heading); margin-top: 12px;">Procesando documento con IA...</h3>
+            <p style="color: var(--text-muted); font-size: 13px;">Dividiendo texto en chunks, extrayendo definiciones y vectorizando conceptos...</p>
+          </div>
+        </div>
+
+        <!-- Step 2: AI Result & Practice Tabs (Visible after upload) -->
+        <div class="card" id="ai-results" style="display: none;">
+          
+          <!-- AI Navigation Tabs -->
+          <div class="ai-tab-nav">
+            <div class="ai-tab active" onclick="switchTab('tab-summary')">📑 Resumen Estructurado</div>
+            <div class="ai-tab" onclick="switchTab('tab-glossary')">📖 Glosario Técnico</div>
+            <div class="ai-tab" onclick="switchTab('tab-practice')">💬 Chat del Resumidor</div>
+          </div>
+
+          <!-- Tab 1: Summary -->
+          <div id="tab-summary">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 700;">Apunte: Integrales Definidas e Indefinidas.pdf</h3>
+              <button class="btn btn-secondary btn-sm" onclick="window.SmartEduUI.showToast('Resumen exportado a PDF')">📥 Exportar PDF</button>
+            </div>
+
+            <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); font-size: 14px; line-height: 1.7;">
+              <h4 style="color: var(--primary); margin-bottom: 8px;">1. Concepto Fundamental de Integración</h4>
+              <p style="color: var(--text-muted); margin-bottom: 16px;">
+                La integración es el proceso inverso a la derivación. Mientras la derivada mide la tasa de cambio instantánea de una función, la integral representa la acumulación continua de cantidades (área bajo la curva).
+              </p>
+
+              <h4 style="color: var(--primary); margin-bottom: 8px;">2. Teorema Fundamental del Cálculo</h4>
+              <p style="color: var(--text-muted);">
+                Vincula la diferenciación con la integración. Si <i>f</i> es continua en [a, b], entonces la función F definida por F(x) = ∫ f(t)dt es diferenciable y F'(x) = f(x).
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab 2: Glossary -->
+          <div id="tab-glossary" style="display: none;">
+            <div class="grid-2">
+              <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: var(--radius-md); border-left: 3px solid var(--secondary);">
+                <div style="font-weight: 700; color: var(--secondary);">Integrando</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">La función que se va a integrar.</div>
+              </div>
+              <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: var(--radius-md); border-left: 3px solid var(--secondary);">
+                <div style="font-weight: 700; color: var(--secondary);">Constante de Integración (C)</div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Término genérico sumado al evaluar integrales indefinidas.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Chat del Resumidor & Modos (Normal / Tutor Socrático / Examen) -->
+          <div id="tab-practice" style="display: none;">
+            
+            <!-- Header with Mode Selector in Top-Right -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color);">
+              <div>
+                <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; margin: 0;" id="chat-mode-heading">💬 Chat del Resumidor</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0;" id="chat-mode-caption">Modo actual: Respuestas claras y directas sobre el apunte.</p>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.25); padding: 6px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <label for="chat-mode-selector" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Modo:</label>
+                <select id="chat-mode-selector" class="form-select" style="width: auto; padding: 4px 10px; font-size: 13px; font-weight: 700;" onchange="onChatModeChange(this.value)">
+                  <option value="normal" selected>Normal</option>
+                  <option value="socratico">Tutor Socrático</option>
+                  <option value="examen">Examen</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- View A: Chat Interface (for Normal & Tutor Socrático) -->
+            <div id="chat-container-view">
+              <div id="chat-messages" style="height: 300px; overflow-y: auto; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+                <div class="chat-bubble-ai" id="chat-ai-intro" style="background: rgba(99, 102, 241, 0.12); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 12px 16px; font-size: 13px; line-height: 1.6; max-width: 85%;">
+                  <strong>🤖 SmartEdu IA (Modo Normal):</strong><br>
+                  Hola Milton, he analizado tu documento <em>"Integrales Definidas e Indefinidas.pdf"</em>. Podés preguntarme definiciones, pedirme ejemplos resueltos o consultar dudas teóricas.
+                </div>
+              </div>
+
+              <!-- Quick prompts -->
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                <button class="btn btn-secondary btn-sm" onclick="sendQuickPrompt('¿Cuál es la diferencia entre integral definida e indefinida?')">❓ Definida vs Indefinida</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendQuickPrompt('¿Cómo se resuelve ∫ 3x² dx paso a paso?')">📐 Resolver ∫ 3x² dx</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendQuickPrompt('Dame un ejemplo de sustitución trigonométrica')">⚡ Sustitución Trigonométrica</button>
+              </div>
+
+              <!-- Chat Input Bar -->
+              <div style="display: flex; gap: 10px;">
+                <input type="text" id="chat-input" class="form-input" placeholder="Pregúntale a la IA sobre este apunte..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+                <button class="btn btn-primary" onclick="sendChatMessage()">Enviar ➔</button>
+              </div>
+            </div>
+
+            <!-- View B: Exam Flow (for Examen mode) -->
+            <div id="exam-container-view" style="display: none;">
+              
+              <!-- Exam Configuration Screen (Pre-examen) -->
+              <div id="exam-config-card" style="background: rgba(99, 102, 241, 0.08); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+                <span class="badge badge-gold" style="margin-bottom: 10px;">Modo Examen con IA</span>
+                <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; margin-bottom: 6px;">Evaluación Personalizada del Apunte</h3>
+                <p style="font-size: 13px; color: var(--text-muted); max-width: 540px; margin: 0 auto 24px;">
+                  Configurá los parámetros de la evaluación. La IA generará preguntas de opción múltiple calibradas a tu nivel.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 480px; margin: 0 auto 24px; text-align: left;">
+                  <div class="form-group">
+                    <label class="form-label" style="font-weight: 700;">Selector de Dificultad</label>
+                    <select id="exam-difficulty" class="form-select">
+                      <option value="facil">Fácil (Conceptos básicos)</option>
+                      <option value="intermedio" selected>Intermedio (Nivel Universitario)</option>
+                      <option value="avanzado">Avanzado (Desafío riguroso)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" style="font-weight: 700;">Tamaño del Examen</label>
+                    <select id="exam-size" class="form-select">
+                      <option value="3">3 Preguntas (Express)</option>
+                      <option value="5" selected>5 Preguntas (Estándar)</option>
+                      <option value="10">10 Preguntas (Completo)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button class="btn btn-gold btn-lg" onclick="startExamSession()">
+                  🚀 Comenzar Examen Ahora
+                </button>
+              </div>
+
+              <!-- Exam Active Test Session -->
+              <div id="exam-session-card" style="display: none; background: rgba(0,0,0,0.25); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 24px;">
+                
+                <!-- Progress Bar: Respuestas respondidas / totales -->
+                <div style="margin-bottom: 20px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 13px; font-weight: 700; color: var(--text-heading);" id="exam-progress-label">
+                      Pregunta 1 de 5
+                    </span>
+                    <span class="badge badge-primary" id="exam-progress-pct">20% completado</span>
+                  </div>
+                  <div class="progress-track" style="height: 8px;">
+                    <div id="exam-progress-fill" class="progress-fill progress-cosmic" style="width: 20%; transition: width 0.3s ease;"></div>
+                  </div>
+                </div>
+
+                <!-- Question Text -->
+                <div style="margin-bottom: 20px;">
+                  <span class="badge badge-secondary" id="exam-badge-difficulty" style="margin-bottom: 8px;">Dificultad: Intermedio</span>
+                  <h3 id="exam-question-title" style="font-size: 17px; font-weight: 700; line-height: 1.5;">
+                    ¿Cuál es la antiderivada general de la función f(x) = 3x²?
+                  </h3>
+                </div>
+
+                <!-- Options -->
+                <div id="exam-options-list" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+                  <!-- Dynamically populated -->
+                </div>
+
+                <!-- Immediate Feedback -->
+                <div id="exam-feedback" style="display: none; padding: 14px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 16px;"></div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                  <button id="btn-next-question" class="btn btn-primary" style="display: none;" onclick="nextExamQuestion()">
+                    Siguiente Pregunta ➔
+                  </button>
+                </div>
+              </div>
+
+              <!-- Exam Final Result Screen -->
+              <div id="exam-result-card" style="display: none; text-align: center; padding: 32px; background: rgba(99, 102, 241, 0.1); border: 1px solid var(--border-active); border-radius: var(--radius-md);">
+                <div style="font-size: 48px; margin-bottom: 10px;">🏆</div>
+                <h3 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800; margin-bottom: 8px;" id="result-title">¡Examen Completado!</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;" id="result-score-text">
+                  Acertaste 4 de 5 preguntas (80% de dominio).
+                </p>
+                <div style="display: flex; justify-content: center; gap: 16px;">
+                  <button class="btn btn-secondary" onclick="resetExam()">🔄 Rendir Otro Examen</button>
+                  <button class="btn btn-primary" onclick="onChatModeChange('normal')">💬 Volver al Chat Normal</button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <style>
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
+
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    function simulateUpload() {
+      document.getElementById('dropzone').style.display = 'none';
+      document.getElementById('ai-loading').style.display = 'block';
+
+      setTimeout(() => {
+        document.getElementById('ai-loading').style.display = 'none';
+        document.getElementById('ai-results').style.display = 'block';
+        window.SmartState.addXp(150);
+        window.SmartEduUI.showToast("¡Documento procesado con éxito! +150 XP 🚀");
+      }, 1500);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.ai-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+
+      document.getElementById('tab-summary').style.display = tabId === 'tab-summary' ? 'block' : 'none';
+      document.getElementById('tab-glossary').style.display = tabId === 'tab-glossary' ? 'block' : 'none';
+      document.getElementById('tab-practice').style.display = tabId === 'tab-practice' ? 'block' : 'none';
+    }
+
+    /* ── CHAT MODES (Normal, Tutor Socrático, Examen) ── */
+    let currentChatMode = 'normal';
+
+    function onChatModeChange(mode) {
+      currentChatMode = mode;
+      document.getElementById('chat-mode-selector').value = mode;
+
+      const heading = document.getElementById('chat-mode-heading');
+      const caption = document.getElementById('chat-mode-caption');
+      const chatView = document.getElementById('chat-container-view');
+      const examView = document.getElementById('exam-container-view');
+
+      if (mode === 'examen') {
+        heading.textContent = '📝 Modo Examen Adaptativo';
+        caption.textContent = 'Configurá dificultad y cantidad de preguntas para evaluarte con la IA.';
+        chatView.style.display = 'none';
+        examView.style.display = 'block';
+        resetExam();
+      } else {
+        chatView.style.display = 'block';
+        examView.style.display = 'none';
+
+        if (mode === 'socratico') {
+          heading.textContent = '🦉 Tutor Socrático';
+          caption.textContent = 'Modo pedagógico: La IA te desafía con preguntas guía para que pienses.';
+          appendAiMessage("🦉 <strong>Tutor Socrático Activo:</strong> ¡Excelente elección, Milton! No te daré las respuestas servidas. Analizaremos juntos los conceptos fundamentales de tu apunte mediante razonamiento inductivo. ¿Qué concepto de las integrales querés poner a prueba?");
+        } else {
+          heading.textContent = '💬 Chat del Resumidor';
+          caption.textContent = 'Modo Normal: Explicaciones directas, resúmenes y resolución de consultas.';
+          appendAiMessage("🤖 <strong>Modo Normal:</strong> Estoy listo para resolver cualquier duda concreta sobre el texto de integrales.");
+        }
+      }
+    }
+
+    function appendAiMessage(html) {
+      const box = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.style.background = currentChatMode === 'socratico' ? 'rgba(139, 92, 246, 0.15)' : 'rgba(99, 102, 241, 0.12)';
+      div.style.border = '1px solid var(--border-active)';
+      div.style.borderRadius = 'var(--radius-md)';
+      div.style.padding = '12px 16px';
+      div.style.fontSize = '13px';
+      div.style.lineHeight = '1.6';
+      div.style.maxWidth = '85%';
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('chat-input').value = text;
+      sendChatMessage();
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const box = document.getElementById('chat-messages');
+      
+      // User message
+      const userDiv = document.createElement('div');
+      userDiv.style.alignSelf = 'flex-end';
+      userDiv.style.background = 'var(--primary)';
+      userDiv.style.color = '#fff';
+      userDiv.style.borderRadius = 'var(--radius-md)';
+      userDiv.style.padding = '10px 14px';
+      userDiv.style.fontSize = '13px';
+      userDiv.style.maxWidth = '80%';
+      userDiv.textContent = val;
+      box.appendChild(userDiv);
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+
+      // Simulated AI answer based on mode
+      setTimeout(() => {
+        if (currentChatMode === 'socratico') {
+          appendAiMessage(`🦉 <strong>Tutor Socrático:</strong> Planteas un gran punto sobre <em>"${val}"</em>. Antes de darte la regla formal, reflexionemos: si la derivada de x³ es 3x², ¿qué ocurre cuando invertimos el proceso infinitesimal? ¿Qué significado físico tiene sumar una constante arbitraria 'C'?`);
+        } else {
+          appendAiMessage(`🤖 <strong>SmartEdu IA:</strong> Con respecto a <em>"${val}"</em>: En el apunte de cálculo, la antiderivada general representa a toda la familia de funciones cuya derivada coincide con el integrando. Por ejemplo, ∫ f'(x) dx = f(x) + C.`);
+        }
+      }, 700);
+    }
+
+    /* ── EXAM ENGINE (Modo Examen con Barra de Progreso) ── */
+    const EXAM_BANK = [
+      {
+        q: "¿Cuál es la antiderivada general de f(x) = 3x²?",
+        opts: ["A) F(x) = 6x + C", "B) F(x) = x³ + C", "C) F(x) = 3x³ + C", "D) F(x) = x² + C"],
+        correct: 1,
+        exp: "Aplicando la regla de potencias: ∫ 3x² dx = 3 * (x³/3) = x³ + C."
+      },
+      {
+        q: "¿Qué representa geométricamente la integral definida ∫ [a, b] f(x) dx si f(x) ≥ 0?",
+        opts: ["A) La pendiente de la recta secante", "B) El área bajo la curva f(x) en [a, b]", "C) La longitud de la tangente", "D) La concavidad de la función"],
+        correct: 1,
+        exp: "Por definición de Riemann, la integral definida positiva representa el área neta bajo la curva."
+      },
+      {
+        q: "Al integrar por sustitución, si u = g(x), ¿cuál es el diferencial du?",
+        opts: ["A) du = g'(x) dx", "B) du = g(x) dx", "C) du = dx / g'(x)", "D) du = ∫ g(x) dx"],
+        correct: 0,
+        exp: "El diferencial se calcula como la derivada multiplicada por dx: du = g'(x) dx."
+      },
+      {
+        q: "¿Cuál es el resultado de evaluar ∫ (1 / x) dx para x > 0?",
+        opts: ["A) -1/x² + C", "B) e^x + C", "C) ln(x) + C", "D) x + C"],
+        correct: 2,
+        exp: "La integral fundamental de 1/x es el logaritmo natural ln|x| + C."
+      },
+      {
+        q: "En el método de integración por partes ∫ u dv, ¿a qué equivale según la fórmula?",
+        opts: ["A) u*v - ∫ v du", "B) u*v + ∫ v du", "C) u'/v' - C", "D) ∫ u dx * ∫ v dx"],
+        correct: 0,
+        exp: "La fórmula clásica de integración por partes es ∫ u dv = u*v - ∫ v du."
+      }
+    ];
+
+    let examTotal = 5;
+    let examCurrentIndex = 0;
+    let examScore = 0;
+    let examQuestions = [];
+
+    function startExamSession() {
+      const size = parseInt(document.getElementById('exam-size').value, 10) || 5;
+      const diff = document.getElementById('exam-difficulty').value;
+      examTotal = Math.min(size, EXAM_BANK.length);
+      examQuestions = EXAM_BANK.slice(0, examTotal);
+      examCurrentIndex = 0;
+      examScore = 0;
+
+      document.getElementById('exam-config-card').style.display = 'none';
+      document.getElementById('exam-session-card').style.display = 'block';
+      document.getElementById('exam-result-card').style.display = 'none';
+
+      document.getElementById('exam-badge-difficulty').textContent = `Dificultad: ${diff.toUpperCase()}`;
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      const q = examQuestions[examCurrentIndex];
+      const answeredCount = examCurrentIndex;
+      const pct = Math.round((answeredCount / examTotal) * 100);
+
+      document.getElementById('exam-progress-label').textContent = `Pregunta ${examCurrentIndex + 1} de ${examTotal} (${answeredCount} respondidas)`;
+      document.getElementById('exam-progress-pct').textContent = `${pct}% respondido`;
+      document.getElementById('exam-progress-fill').style.width = `${pct}%`;
+
+      document.getElementById('exam-question-title').textContent = q.q;
+      document.getElementById('exam-feedback').style.display = 'none';
+      document.getElementById('btn-next-question').style.display = 'none';
+
+      const optsContainer = document.getElementById('exam-options-list');
+      optsContainer.innerHTML = q.opts.map((opt, i) => `
+        <div class="option-btn" onclick="submitExamAnswer(${i})" id="exam-opt-${i}">
+          ${opt}
+        </div>
+      `).join('');
+    }
+
+    function submitExamAnswer(selectedIdx) {
+      const q = examQuestions[examCurrentIndex];
+      const opts = document.querySelectorAll('#exam-options-list .option-btn');
+      opts.forEach(o => o.style.pointerEvents = 'none');
+
+      const isCorrect = selectedIdx === q.correct;
+      const feedback = document.getElementById('exam-feedback');
+      feedback.style.display = 'block';
+
+      if (isCorrect) {
+        opts[selectedIdx].classList.add('correct');
+        examScore++;
+        feedback.style.background = 'rgba(16, 185, 129, 0.15)';
+        feedback.style.border = '1px solid var(--success)';
+        feedback.innerHTML = `<strong style="color:var(--success);">¡Correcto! 🎉</strong><p style="color:var(--text-muted);margin:4px 0 0;">${q.exp}</p>`;
+      } else {
+        opts[selectedIdx].classList.add('incorrect');
+        opts[q.correct].classList.add('correct');
+        feedback.style.background = 'rgba(244, 63, 94, 0.15)';
+        feedback.style.border = '1px solid var(--error)';
+        feedback.innerHTML = `<strong style="color:var(--error);">Incorrecto ❌</strong><p style="color:var(--text-muted);margin:4px 0 0;">${q.exp}</p>`;
+      }
+
+      // Update progress bar to include this answered question
+      const answeredNow = examCurrentIndex + 1;
+      const pctNow = Math.round((answeredNow / examTotal) * 100);
+      document.getElementById('exam-progress-label').textContent = `Pregunta ${answeredNow} de ${examTotal} (${answeredNow} respondidas)`;
+      document.getElementById('exam-progress-pct').textContent = `${pctNow}% respondido`;
+      document.getElementById('exam-progress-fill').style.width = `${pctNow}%`;
+
+      document.getElementById('btn-next-question').style.display = 'inline-flex';
+      if (answeredNow === examTotal) {
+        document.getElementById('btn-next-question').textContent = 'Ver Resultados 🏆';
+      } else {
+        document.getElementById('btn-next-question').textContent = 'Siguiente Pregunta ➔';
+      }
+    }
+
+    function nextExamQuestion() {
+      examCurrentIndex++;
+      if (examCurrentIndex < examTotal) {
+        renderExamQuestion();
+      } else {
+        finishExamSession();
+      }
+    }
+
+    function finishExamSession() {
+      document.getElementById('exam-session-card').style.display = 'none';
+      document.getElementById('exam-result-card').style.display = 'block';
+
+      const pct = Math.round((examScore / examTotal) * 100);
+      const earnedXp = examScore * 40;
+      window.SmartState.addXp(earnedXp);
+
+      document.getElementById('result-title').textContent = pct >= 60 ? '🎉 ¡Examen Aprobado!' : '📚 Examen Finalizado';
+      document.getElementById('result-score-text').innerHTML = `
+        Puntuación: <strong>${examScore} de ${examTotal}</strong> aciertos (${pct}% de dominio).<br>
+        <span style="color:var(--xp-gold);font-weight:700;margin-top:6px;display:inline-block;">+${earnedXp} XP Ganados</span>
+      `;
+      window.SmartEduUI.showToast(`Examen completado: ${examScore}/${examTotal} aciertos (+${earnedXp} XP)`);
+    }
+
+    function resetExam() {
+      document.getElementById('exam-config-card').style.display = 'block';
+      document.getElementById('exam-session-card').style.display = 'none';
+      document.getElementById('exam-result-card').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

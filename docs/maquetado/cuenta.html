@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEdu — Mi Cuenta</title>
+  <meta name="description" content="Perfil de usuario, logros, datos cognitivos y suscripción en SmartEdu.">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- App Shell Sidebar (Injected by navigation.js) -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <span style="font-size:22px;" aria-hidden="true">👤</span>
+          <h1>Mi Cuenta & Perfil</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <a href="suscripciones.html" class="btn btn-gold btn-sm">
+            ⭐ Mejorar Plan
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Body Content -->
+      <main class="content-body">
+        
+        <!-- Profile Hero Card -->
+        <div class="card card-glass" style="margin-bottom: 28px; position: relative; overflow: hidden; border: 1px solid var(--border-active);">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+            
+            <div style="display: flex; align-items: center; gap: 20px;">
+              <!-- Large Avatar with Badge -->
+              <div style="position: relative;">
+                <div class="avatar" style="width: 80px; height: 80px; font-size: 28px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); box-shadow: var(--shadow-glow);" id="profile-avatar">
+                  MB
+                </div>
+                <div style="position: absolute; bottom: 0; right: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--color-success); border: 2px solid var(--bg-card); display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff;" title="En línea">
+                  ✓
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 800; margin: 0;" id="profile-display-name">Milton Borsato</h2>
+                  <span class="badge badge-primary" id="profile-badge-plan">Plan Freemium</span>
+                </div>
+                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+                  <span id="profile-username">@milton_edtech</span> · <span id="profile-role">Estudiante Universitario — UTN FRRO</span>
+                </div>
+                <div style="font-size: 12px; color: var(--color-cyan); margin-top: 4px;">
+                  📍 Rosario, Santa Fe · Miembro desde Agosto 2026
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div style="display: flex; gap: 10px;">
+              <a href="suscripciones.html" class="btn btn-secondary">
+                💳 Gestionar Suscripción
+              </a>
+              <button class="btn btn-primary" onclick="saveProfileChanges()">
+                💾 Guardar Perfil
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 4 Stat Highlight Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px;">
+          
+          <div class="card" style="padding: 16px; text-align: center;">
+            <div style="font-size: 28px; margin-bottom: 4px;">⚔️</div>
+            <div style="font-size: 22px; font-weight: 800; color: var(--elo-cyan);" id="stat-profile-elo">1.240</div>
+            <div style="font-size: 12px; color: var(--text-muted);">Puntaje ELO · Plata II</div>
+          </div>
+
+          <div class="card" style="padding: 16px; text-align: center;">
+            <div style="font-size: 28px; margin-bottom: 4px;">⭐</div>
+            <div style="font-size: 22px; font-weight: 800; color: var(--xp-gold);" id="stat-profile-xp">3.850 XP</div>
+            <div style="font-size: 12px; color: var(--text-muted);">Nivel <strong id="stat-profile-level">14</strong> alcanzado</div>
+          </div>
+
+          <div class="card" style="padding: 16px; text-align: center;">
+            <div style="font-size: 28px; margin-bottom: 4px;">🔥</div>
+            <div style="font-size: 22px; font-weight: 800; color: var(--color-fire);" id="stat-profile-streak">7 Días</div>
+            <div style="font-size: 12px; color: var(--text-muted);">Racha de Estudio Activa</div>
+          </div>
+
+          <div class="card" style="padding: 16px; text-align: center;">
+            <div style="font-size: 28px; margin-bottom: 4px;">🪙</div>
+            <div style="font-size: 22px; font-weight: 800; color: var(--color-violet);" id="stat-profile-coins">450 Pts</div>
+            <div style="font-size: 12px; color: var(--text-muted);">Saldo en Tienda</div>
+          </div>
+
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 960px;">
+          
+          <!-- 1. DATOS PERSONALES Y COGNITIVOS -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom: 20px;">
+              <div class="card-title" style="font-size: 17px;">
+                <span aria-hidden="true">📝</span> Datos Personales & Configuración Cognitiva
+              </div>
+              <span class="badge badge-primary">Información Editable</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+              
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 700;">Nombre Completo</label>
+                <input type="text" id="input-profile-name" class="form-input" value="Milton Borsato">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 700;">Nombre de Usuario</label>
+                <input type="text" id="input-profile-username" class="form-input" value="milton_edtech">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 700;">Correo Electrónico</label>
+                <input type="email" id="input-profile-email" class="form-input" value="milton@utn.edu.ar">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 700;">Edad (Años)</label>
+                <input type="number" id="input-profile-age" class="form-input" min="10" max="99" value="21" style="font-weight: 700;">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 700;">Nivel Académico</label>
+                <select id="input-profile-level" class="form-select">
+                  <option value="Secundario">Secundario (13 a 17 años)</option>
+                  <option value="Universitario" selected>Universitario / Terciario (18+ años)</option>
+                  <option value="Profesional">Especialización Profesional</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" style="font-weight: 700;">Institución / Universidad</label>
+                <input type="text" id="input-profile-inst" class="form-input" value="Universidad Tecnológica Nacional — FRRO">
+              </div>
+
+            </div>
+
+            <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+              <button class="btn btn-primary" onclick="saveProfileChanges()">
+                💾 Guardar Cambios
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. VITRINA DE INSIGNIAS & LOGROS -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom: 20px;">
+              <div class="card-title" style="font-size: 17px;">
+                <span aria-hidden="true">🏆</span> Insignias & Logros Académicos
+              </div>
+              <span class="badge badge-gold">4 Desbloqueadas</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;">
+              
+              <!-- Logro 1 -->
+              <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 6px;">🔥</div>
+                <div style="font-weight: 700; font-size: 14px;">Racha Cósmica</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Completaste 7 días consecutivos de estudio.</div>
+                <span class="badge badge-gold" style="margin-top: 8px; font-size: 10px;">Desbloqueado</span>
+              </div>
+
+              <!-- Logro 2 -->
+              <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 6px;">🦉</div>
+                <div style="font-weight: 700; font-size: 14px;">Mente Socrática</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Completaste 5 sesiones con el Tutor Socrático.</div>
+                <span class="badge badge-violet" style="margin-top: 8px; font-size: 10px;">Desbloqueado</span>
+              </div>
+
+              <!-- Logro 3 -->
+              <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 6px;">⚔️</div>
+                <div style="font-weight: 700; font-size: 14px;">Duelista Imparable</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Alcanzaste 1.200+ puntos ELO en Trivia 1vs1.</div>
+                <span class="badge badge-blue" style="margin-top: 8px; font-size: 10px;">Desbloqueado</span>
+              </div>
+
+              <!-- Logro 4 -->
+              <div style="background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+                <div style="font-size: 32px; margin-bottom: 6px;">📐</div>
+                <div style="font-weight: 700; font-size: 14px;">Maestro del Cálculo</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Aprobaste 3 nodos en Matemática Superior.</div>
+                <span class="badge badge-primary" style="margin-top: 8px; font-size: 10px;">Desbloqueado</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 3. DETALLE DE SUSCRIPCIÓN COMERCIAL -->
+          <div class="card" style="border: 1px solid var(--border-active); background: rgba(99, 102, 241, 0.06);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+              <div>
+                <span class="badge badge-primary" style="margin-bottom: 6px;">Suscripción Comercial</span>
+                <h3 style="font-size: 18px; font-weight: 800; margin: 0;">Plan Actual: <span id="profile-sub-title" style="color:var(--primary);">Freemium</span></h3>
+                <p style="font-size: 13px; color: var(--text-muted); margin: 4px 0 0;">
+                  Consumo del período actual: <strong>35 de 50</strong> consultas IA utilizadas.
+                </p>
+              </div>
+
+              <a href="suscripciones.html" class="btn btn-gold">
+                ⭐ Cambiar a Plan Pro ($5 USD)
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadProfileData();
+    });
+
+    function loadProfileData() {
+      const u = window.SmartState.data.user;
+      document.getElementById('profile-display-name').textContent = u.name;
+      document.getElementById('input-profile-name').value = u.name;
+      document.getElementById('profile-avatar').textContent = u.avatar || 'MB';
+      document.getElementById('profile-username').textContent = `@${u.username || 'milton_edtech'}`;
+      document.getElementById('input-profile-username').value = u.username || 'milton_edtech';
+      document.getElementById('input-profile-email').value = u.email || 'milton@utn.edu.ar';
+      document.getElementById('profile-badge-plan').textContent = `Plan ${u.plan}`;
+      document.getElementById('profile-sub-title').textContent = u.plan;
+
+      const acadLevel = u.academicLevel || 'Universitario';
+      document.getElementById('input-profile-level').value = acadLevel;
+      document.getElementById('input-profile-age').value = u.age || 21;
+      document.getElementById('profile-role').textContent = `Estudiante ${acadLevel} — UTN FRRO`;
+
+      // Stats
+      document.getElementById('stat-profile-elo').textContent = u.elo.toLocaleString('es-AR');
+      document.getElementById('stat-profile-xp').textContent = `${u.xp.toLocaleString('es-AR')} XP`;
+      document.getElementById('stat-profile-level').textContent = u.level;
+      document.getElementById('stat-profile-streak').textContent = `${u.streakDays} Días`;
+      document.getElementById('stat-profile-coins').textContent = `${u.coins.toLocaleString('es-AR')} Pts`;
+    }
+
+    function saveProfileChanges() {
+      const name = document.getElementById('input-profile-name').value.trim();
+      const username = document.getElementById('input-profile-username').value.trim();
+      const email = document.getElementById('input-profile-email').value.trim();
+      const age = parseInt(document.getElementById('input-profile-age').value, 10) || 21;
+      const academicLevel = document.getElementById('input-profile-level').value;
+
+      if (name) window.SmartState.data.user.name = name;
+      if (username) window.SmartState.data.user.username = username;
+      if (email) window.SmartState.data.user.email = email;
+      window.SmartState.data.user.age = age;
+      window.SmartState.data.user.academicLevel = academicLevel;
+      window.SmartState.data.user.role = `Estudiante ${academicLevel} — UTN FRRO`;
+      window.SmartState.save();
+
+      loadProfileData();
+      window.SmartEduUI.showToast("✅ ¡Datos del perfil actualizados correctamente!");
+    }
+  </script>
+</body>
+</html>

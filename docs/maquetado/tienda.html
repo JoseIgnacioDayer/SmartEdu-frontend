@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEdu - Tienda de Puntos & Recompensas</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- App Shell Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Tienda de Puntos & Recompensas (CUR 11)</h1>
+        </div>
+
+        </header>
+
+      <!-- Main Body Content -->
+      <main class="content-body">
+        
+        <!-- Balance Banner -->
+        <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(99, 102, 241, 0.1)); border-color: rgba(245, 158, 11, 0.4);">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom: 8px;">Economía del Juego</span>
+            <h2>Tu Saldo Actual: <span style="color: var(--xp-gold);" id="shop-coins-display">450 Puntos</span> 🪙</h2>
+            <p style="color: var(--text-muted); font-size: 13px;">Gana más puntos completando misiones diarias y ganando trivias 1vs1.</p>
+          </div>
+        </div>
+
+        <!-- Shop Grid -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; margin: 0;">Ayudas de Juego (Power-ups)</h3>
+          <span class="badge badge-gold" style="font-size: 12px;">Comodines para Trivias 1vs1</span>
+        </div>
+        
+        <div class="grid-3" style="margin-bottom: 40px;">
+          
+          <!-- Comodín 50/50 -->
+          <div class="card shop-item-card" style="position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <div class="shop-item-icon" style="margin: 0;">✂️</div>
+              <span class="badge badge-primary" id="badge-inv-fiftyFifty">En inventario: 3</span>
+            </div>
+            <h4 style="font-size: 16px; font-weight: 700;">Comodín 50/50</h4>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 16px;">Elimina 2 opciones incorrectas en partidas 1vs1.</p>
+            <button class="btn btn-gold" style="width: 100%; justify-content: center;" onclick="buyItem('fiftyFifty', 100, 'Comodín 50/50')">
+              Comprar x1 (100 Pts)
+            </button>
+          </div>
+
+          <!-- Pista IA -->
+          <div class="card shop-item-card" style="position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <div class="shop-item-icon" style="margin: 0;">🤖</div>
+              <span class="badge badge-primary" id="badge-inv-aiHint">En inventario: 2</span>
+            </div>
+            <h4 style="font-size: 16px; font-weight: 700;">Pista de IA Socrática</h4>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 16px;">Obtén un indicio guiado generado por IA durante el duelo.</p>
+            <button class="btn btn-gold" style="width: 100%; justify-content: center;" onclick="buyItem('aiHint', 150, 'Pista IA')">
+              Comprar x1 (150 Pts)
+            </button>
+          </div>
+
+          <!-- Tiempo Extra -->
+          <div class="card shop-item-card" style="position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <div class="shop-item-icon" style="margin: 0;">⏳</div>
+              <span class="badge badge-primary" id="badge-inv-extraTime">En inventario: 4</span>
+            </div>
+            <h4 style="font-size: 16px; font-weight: 700;">Tiempo Extra (+10s)</h4>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 16px;">Agrega 10 segundos adicionales al reloj de la ronda.</p>
+            <button class="btn btn-gold" style="width: 100%; justify-content: center;" onclick="buyItem('extraTime', 80, 'Tiempo Extra (+10s)')">
+              Comprar x1 (80 Pts)
+            </button>
+          </div>
+
+          <!-- Protector de Racha -->
+          <div class="card shop-item-card" style="position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <div class="shop-item-icon" style="margin: 0;">🛡️</div>
+              <span class="badge badge-primary" id="badge-inv-streakFreeze">En inventario: 1</span>
+            </div>
+            <h4 style="font-size: 16px; font-weight: 700;">Protector de Racha</h4>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 16px;">Protege tu racha diaria de 7 días si no estudias por 1 día.</p>
+            <button class="btn btn-gold" style="width: 100%; justify-content: center;" onclick="buyItem('streakFreeze', 200, 'Protector de Racha')">
+              Comprar x1 (200 Pts)
+            </button>
+          </div>
+
+          <!-- Salto de Pregunta -->
+          <div class="card shop-item-card" style="position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <div class="shop-item-icon" style="margin: 0;">⏭️</div>
+              <span class="badge badge-primary" id="badge-inv-skip">En inventario: 1</span>
+            </div>
+            <h4 style="font-size: 16px; font-weight: 700;">Salto de Pregunta</h4>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 16px;">Cambia la pregunta actual por otra sin penalización de tiempo.</p>
+            <button class="btn btn-gold" style="width: 100%; justify-content: center;" onclick="buyItem('skip', 120, 'Salto de Pregunta')">
+              Comprar x1 (120 Pts)
+            </button>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      updateShopUI();
+    });
+
+    function updateShopUI() {
+      const u = window.SmartState.data.user;
+      document.getElementById('shop-coins-display').innerText = `${u.coins.toLocaleString('es-AR')} Puntos`;
+
+      const p = u.powerups || {};
+      const setBadge = (id, count) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = `En inventario: ${count || 0}`;
+      };
+
+      setBadge('badge-inv-fiftyFifty', p.fiftyFifty);
+      setBadge('badge-inv-aiHint', p.aiHint);
+      setBadge('badge-inv-extraTime', p.extraTime);
+      setBadge('badge-inv-streakFreeze', p.streakFreeze);
+      setBadge('badge-inv-skip', p.skip);
+    }
+
+    function buyItem(type, cost, name) {
+      if (window.SmartState.data.user.coins >= cost) {
+        window.SmartState.data.user.coins -= cost;
+        if (!window.SmartState.data.user.powerups) {
+          window.SmartState.data.user.powerups = {};
+        }
+        window.SmartState.data.user.powerups[type] = (window.SmartState.data.user.powerups[type] || 0) + 1;
+        window.SmartState.save();
+
+        updateShopUI();
+        window.SmartEduUI.showToast(`🎉 ¡Compraste 1x ${name}! Ahora tienes ${window.SmartState.data.user.powerups[type]}.`);
+      } else {
+        window.SmartEduUI.showToast("❌ No tienes suficientes puntos acumulados.");
+      }
+    }
+  </script>
+</body>
+</html>

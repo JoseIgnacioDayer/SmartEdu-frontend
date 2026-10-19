@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEdu - Bienvenido al Aprendizaje Adaptativo Gamificado</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:radial-gradient(ellipse at 70% 10%, rgba(139,92,246,0.12),transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(59,130,246,0.10),transparent 50%), var(--bg-app);">
+
+  <div style="width: 100%; max-width: 480px; padding: 20px;">
+    
+    <!-- Header Brand -->
+    <div style="text-align: center; margin-bottom: 32px;">
+      <div style="width: 64px; height: 64px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--primary), var(--secondary)); display: inline-flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: #fff; box-shadow: var(--shadow-glow); margin-bottom: 16px;">
+        SE
+      </div>
+      <h1 style="font-family: var(--font-heading); font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #FFF 30%, #A5B4FC); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        SmartEdu
+      </h1>
+      <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
+        Plataforma de Aprendizaje Adaptativo e Inteligencia Artificial
+      </p>
+    </div>
+
+    <!-- Login / Onboarding Card -->
+    <div class="card card-glass" style="border: 1px solid var(--border-active);">
+      
+      <!-- Step 1: Authentication (Login & Registro) -->
+      <div id="step-auth">
+        <!-- Auth Tabs Toggle -->
+        <div style="display: flex; background: rgba(0,0,0,0.3); border-radius: var(--radius-md); padding: 4px; margin-bottom: 20px;">
+          <button id="tab-btn-login" type="button" class="btn" style="flex: 1; justify-content: center; background: var(--primary); color: #fff; font-size: 13px; padding: 8px;" onclick="switchAuthTab('login')">
+            Iniciar Sesión
+          </button>
+          <button id="tab-btn-register" type="button" class="btn btn-ghost" style="flex: 1; justify-content: center; font-size: 13px; padding: 8px; color: var(--text-muted);" onclick="switchAuthTab('register')">
+            Registrarse
+          </button>
+        </div>
+
+        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 16px; justify-content: center;" onclick="goToStep(2)">
+          <span style="font-size: 18px;">🌐</span> Continuar con Google
+        </button>
+        
+        <div style="display: flex; align-items: center; margin: 16px 0; color: var(--text-subtle); font-size: 12px;">
+          <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
+          <span style="padding: 0 10px;" id="auth-divider-text">o ingresá con email</span>
+          <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
+        </div>
+
+        <!-- Login Form Container -->
+        <div id="form-login">
+          <div class="form-group">
+            <label class="form-label">Correo Electrónico</label>
+            <input type="email" id="login-email" class="form-input" placeholder="estudiante@utn.edu.ar" value="milton@utn.edu.ar">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <input type="password" class="form-input" placeholder="••••••••" value="password123">
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="goToStep(2)">
+            Ingresar a la Plataforma 🚀
+          </button>
+        </div>
+
+        <!-- Register Form Container -->
+        <div id="form-register" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Nombre y Apellido</label>
+            <input type="text" id="reg-name" class="form-input" placeholder="Tu nombre completo" value="Milton Borsato">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Correo Electrónico</label>
+            <input type="email" id="reg-email" class="form-input" placeholder="ejemplo@utn.edu.ar" value="milton@utn.edu.ar">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label class="form-label">Contraseña</label>
+              <input type="password" class="form-input" placeholder="••••••••" value="password123">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Repetir</label>
+              <input type="password" class="form-input" placeholder="••••••••" value="password123">
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 16px;">
+            <input type="checkbox" id="terms-check" checked style="margin-top: 3px; accent-color: var(--primary);">
+            <label for="terms-check" style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">
+              Acepto los Términos de Servicio y la Política de Protección de Datos Personales (Ley 25.326 de la Rep. Argentina).
+            </label>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="proceedFromRegister()">
+            Crear Cuenta y Configurar Perfil ➔
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Step 2: Pedagogical Onboarding & Age Setup (CUR 1) -->
+      <div id="step-profile" style="display: none;">
+        <span class="badge badge-primary" style="margin-bottom: 12px;">Paso 2 de 3 - Configuración Cognitiva</span>
+        <h2 class="card-title" style="margin-bottom: 8px;">Personalizá tu Perfil</h2>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
+          La IA adaptará automáticamente el vocabulario, la dificultad pedagógica y el banco de preguntas según tu edad y nivel.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label">Nombre Completo</label>
+          <input type="text" id="input-name" class="form-input" value="Milton Borsato">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 110px 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">Edad (Años)</label>
+            <input type="number" id="input-age" class="form-input" min="10" max="99" value="21" style="font-weight: 700;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nivel Académico</label>
+            <select id="select-academic-level" class="form-select">
+              <option value="Secundario">Secundario (13 a 17 años) — Tono guiado</option>
+              <option value="Universitario" selected>Universitario / Terciario (18+ años) — Tono técnico</option>
+              <option value="Profesional">Profesional / Educación Continua</option>
+            </select>
+          </div>
+        </div>
+
+        <p style="font-size: 11px; color: var(--text-subtle); margin-top: -6px; margin-bottom: 18px;">
+          💡 Tu edad permite a los modelos generativos calibrar el grado de abstracción matemática y conceptual.
+        </p>
+
+        <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 6px;" onclick="goToStep(3)">
+          Siguiente: Elige tu Plan ➔
+        </button>
+      </div>
+
+      <!-- Step 3: Plan Selection (CUR 17) -->
+      <div id="step-plan" style="display: none;">
+        <span class="badge badge-gold" style="margin-bottom: 12px;">Paso 3 de 3 - Plan Comercial</span>
+        <h2 class="card-title" style="margin-bottom: 8px;">Elige tu Plan de Estudio</h2>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
+          Podés empezar gratis con el plan Freemium o desatar todo el potencial de la IA.
+        </p>
+
+        <div id="plans-container" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+          
+          <!-- Plan Freemium Card -->
+          <div id="card-plan-Freemium" class="plan-select-card active-plan" style="padding: 16px; border: 2px solid var(--primary); border-radius: var(--radius-md); background: rgba(99, 102, 241, 0.15); box-shadow: var(--shadow-glow); cursor: pointer; transition: all 0.2s ease;" onclick="selectPlan('Freemium')">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+              <span style="font-size: 15px;">Plan Freemium</span>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="color: var(--success); font-weight: 800;">GRATIS</span>
+                <span id="badge-plan-Freemium" class="badge badge-primary" style="font-size: 11px; padding: 2px 8px;">✓ Seleccionado</span>
+              </div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+              50 consultas IA/mes, Trivias 1vs1 ilimitadas, Roadmaps clave y acceso a la comunidad.
+            </p>
+          </div>
+
+          <!-- Plan Pro Card -->
+          <div id="card-plan-Pro" class="plan-select-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: rgba(0, 0, 0, 0.25); cursor: pointer; transition: all 0.2s ease;" onclick="selectPlan('Pro')">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+              <span style="font-size: 15px;">Plan Pro IA ⭐</span>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="color: var(--xp-gold); font-weight: 800;">$5 USD / mes</span>
+                <span id="badge-plan-Pro" class="badge badge-gold" style="font-size: 11px; padding: 2px 8px; display: none;">✓ Seleccionado</span>
+              </div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+              Consultas IA ilimitadas, Tutor Socrático Adaptativo, Analítica de Errores y +200 Pts mensuales.
+            </p>
+          </div>
+
+          <!-- Plan Pro+ Card -->
+          <div id="card-plan-ProPlus" class="plan-select-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: rgba(0, 0, 0, 0.25); cursor: pointer; transition: all 0.2s ease;" onclick="selectPlan('Pro+')">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+              <span style="font-size: 15px;">Plan Pro+ 🚀</span>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="color: var(--color-cyan); font-weight: 800;">$12 USD / mes</span>
+                <span id="badge-plan-ProPlus" class="badge badge-blue" style="font-size: 11px; padding: 2px 8px; display: none;">✓ Seleccionado</span>
+              </div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
+              Todo lo de Pro IA, multidispositivo sin límites, certificados PDF y atención prioritaria 24/7.
+            </p>
+          </div>
+
+        </div>
+
+        <button class="btn btn-gold" style="width: 100%; justify-content: center; font-weight: 700;" onclick="completeOnboarding()">
+          ¡Comenzar Experiencia SmartEdu! 🎓
+        </button>
+      </div>
+
+    </div>
+
+    <p style="text-align: center; color: var(--text-subtle); font-size: 12px; margin-top: 24px;">
+      SmartEdu © 2026 - UTN FRRO | Cumplimiento Ley 25.326 de Protección de Datos
+    </p>
+  </div>
+
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    function switchAuthTab(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('form-register').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('auth-divider-text').textContent = isLogin ? 'o ingresá con email' : 'o registrate con email';
+      
+      const tabLogin = document.getElementById('tab-btn-login');
+      const tabReg = document.getElementById('tab-btn-register');
+      if (isLogin) {
+        tabLogin.style.background = 'var(--primary)';
+        tabLogin.style.color = '#fff';
+        tabReg.style.background = 'transparent';
+        tabReg.style.color = 'var(--text-muted)';
+      } else {
+        tabReg.style.background = 'var(--primary)';
+        tabReg.style.color = '#fff';
+        tabLogin.style.background = 'transparent';
+        tabLogin.style.color = 'var(--text-muted)';
+      }
+    }
+
+    function proceedFromRegister() {
+      const regName = document.getElementById('reg-name').value;
+      if (regName) {
+        document.getElementById('input-name').value = regName;
+      }
+      goToStep(2);
+    }
+
+    function goToStep(step) {
+      document.getElementById('step-auth').style.display = step === 1 ? 'block' : 'none';
+      document.getElementById('step-profile').style.display = step === 2 ? 'block' : 'none';
+      document.getElementById('step-plan').style.display = step === 3 ? 'block' : 'none';
+    }
+
+    let chosenPlan = 'Freemium';
+    function selectPlan(planName) {
+      chosenPlan = planName;
+      const plans = [
+        { id: 'Freemium', cardId: 'card-plan-Freemium', badgeId: 'badge-plan-Freemium', border: 'var(--primary)', bg: 'rgba(99, 102, 241, 0.15)', shadow: 'var(--shadow-glow)' },
+        { id: 'Pro', cardId: 'card-plan-Pro', badgeId: 'badge-plan-Pro', border: 'var(--xp-gold)', bg: 'rgba(245, 158, 11, 0.15)', shadow: '0 0 16px rgba(245, 158, 11, 0.25)' },
+        { id: 'Pro+', cardId: 'card-plan-ProPlus', badgeId: 'badge-plan-ProPlus', border: 'var(--color-cyan)', bg: 'rgba(6, 182, 212, 0.15)', shadow: '0 0 16px rgba(6, 182, 212, 0.25)' }
+      ];
+
+      plans.forEach(p => {
+        const card = document.getElementById(p.cardId);
+        const badge = document.getElementById(p.badgeId);
+        if (p.id === planName) {
+          card.style.border = `2px solid ${p.border}`;
+          card.style.background = p.bg;
+          card.style.boxShadow = p.shadow;
+          if (badge) badge.style.display = 'inline-block';
+        } else {
+          card.style.border = '1px solid var(--border-color)';
+          card.style.background = 'rgba(0, 0, 0, 0.25)';
+          card.style.boxShadow = 'none';
+          if (badge) badge.style.display = 'none';
+        }
+      });
+
+      window.SmartEduUI.showToast(`Plan ${planName} seleccionado`);
+    }
+
+    function completeOnboarding() {
+      const name = document.getElementById('input-name').value;
+      const age = parseInt(document.getElementById('input-age').value, 10) || 21;
+      const academicLevel = document.getElementById('select-academic-level').value;
+
+      window.SmartState.data.user.name = name || "Milton Borsato";
+      window.SmartState.data.user.age = age;
+      window.SmartState.data.user.role = `Estudiante ${academicLevel}`;
+      window.SmartState.data.user.academicLevel = academicLevel;
+      window.SmartState.data.user.plan = chosenPlan;
+      window.SmartState.save();
+
+      window.location.href = "dashboard.html";
+    }
+  </script>
+</body>
+</html>

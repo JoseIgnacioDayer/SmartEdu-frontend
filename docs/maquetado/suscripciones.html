@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEdu - Mi Suscripción & Planes Pro</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- App Shell Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Gestión de Suscripciones & Checkout (CUR 17)</h1>
+        </div>
+
+        </header>
+
+      <!-- Main Body Content -->
+      <main class="content-body">
+        
+        <!-- Current Plan Card -->
+        <div class="card" style="margin-bottom: 32px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <span class="badge badge-primary" style="margin-bottom: 6px;">Estado de tu Cuenta</span>
+              <h2 class="card-title" style="font-size: 22px;">Plan Actual: <span style="color: var(--primary);" id="current-plan-name">Freemium</span></h2>
+              <p style="color: var(--text-muted); font-size: 13px;">Límite de uso mensual: 35 / 50 consultas IA utilizadas.</p>
+            </div>
+
+            <button class="btn btn-gold btn-lg" onclick="openCheckout('Pro IA', 5)">
+              ⭐ Mejorar a Plan Pro IA
+            </button>
+          </div>
+        </div>
+
+        <!-- Pricing Comparison Grid -->
+        <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; margin-bottom: 20px;">Planes de Suscripción Comercial</h3>
+
+        <div class="grid-3">
+          
+          <!-- Freemium -->
+          <div class="card">
+            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Plan Freemium</h4>
+            <div style="font-size: 24px; font-weight: 800; color: var(--success); margin-bottom: 16px;">GRATIS</div>
+            <ul style="font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; padding-left: 18px;">
+              <li>50 Consultas IA / Mes</li>
+              <li>Trivias 1vs1 Ilimitadas</li>
+              <li>Roadmaps Básicos</li>
+              <li>Soporte Estándar</li>
+            </ul>
+            <button class="btn btn-secondary" style="width: 100%; justify-content: center;" disabled>Plan Actual</button>
+          </div>
+
+          <!-- Pro IA -->
+          <div class="card card-glass" style="border-color: var(--xp-gold); transform: scale(1.02);">
+            <span class="badge badge-gold" style="margin-bottom: 8px;">Recomendado</span>
+            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Plan Pro IA ⭐</h4>
+            <div style="font-size: 24px; font-weight: 800; color: var(--xp-gold); margin-bottom: 16px;">$5 USD <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">/ mes</span></div>
+            <ul style="font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; padding-left: 18px;">
+              <li>Consultas IA Ilimitadas</li>
+              <li>Tutor Socrático Adaptativo</li>
+              <li>Analítica de Errores Avanzada</li>
+              <li>+200 Puntos de regalo/mes</li>
+            </ul>
+            <button class="btn btn-gold" style="width: 100%; justify-content: center;" onclick="openCheckout('Pro IA', 5)">
+              Suscribirse Ahora ⭐
+            </button>
+          </div>
+
+          <!-- Pro+ -->
+          <div class="card">
+            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Plan Pro+ 🚀</h4>
+            <div style="font-size: 24px; font-weight: 800; color: var(--secondary); margin-bottom: 16px;">$12 USD <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">/ mes</span></div>
+            <ul style="font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; padding-left: 18px;">
+              <li>Todo lo de Pro IA</li>
+              <li>Acceso Multidispositivo ilimitado</li>
+              <li>Certificados de Dominio PDF</li>
+              <li>Atención prioritaria 24/7</li>
+            </ul>
+            <button class="btn btn-accent" style="width: 100%; justify-content: center;" onclick="openCheckout('Pro+', 12)">
+              Elegir Plan Pro+
+            </button>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Checkout Modal (CUR 17) -->
+  <div class="modal-overlay" id="modal-checkout">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">💳 Pasarela de Pago Simulado</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">
+        Suscripción a: <strong id="checkout-plan-title" style="color: var(--xp-gold);">Plan Pro IA ($5 USD)</strong>
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Titular de la Tarjeta</label>
+        <input type="text" class="form-input" value="Milton Borsato">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Número de Tarjeta (Stripe Sandbox)</label>
+        <input type="text" class="form-input" value="4242 •••• •••• 4242">
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="form-group">
+          <label class="form-label">Vencimiento</label>
+          <input type="text" class="form-input" value="12/28">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CVC</label>
+          <input type="text" class="form-input" value="123">
+        </div>
+      </div>
+
+      <button class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="confirmPayment()">
+        Confirmar Pago & Activar Suscripción 🔒
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    let selectedPlanForCheckout = 'Pro IA';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentPlan = window.SmartState.data.user.plan;
+      document.getElementById('current-plan-name').innerText = currentPlan;
+      document.getElementById('nav-user-plan').innerText = `Plan ${currentPlan}`;
+    });
+
+    function openCheckout(planName, price) {
+      selectedPlanForCheckout = planName;
+      document.getElementById('checkout-plan-title').innerText = `Plan ${planName} ($${price} USD/mes)`;
+      window.SmartEduUI.openModal('modal-checkout');
+    }
+
+    function confirmPayment() {
+      window.SmartState.data.user.plan = selectedPlanForCheckout;
+      window.SmartState.save();
+      
+      document.getElementById('current-plan-name').innerText = selectedPlanForCheckout;
+      document.getElementById('nav-user-plan').innerText = `Plan ${selectedPlanForCheckout}`;
+
+      window.SmartEduUI.closeModal('modal-checkout');
+      window.SmartEduUI.showToast(`🎉 ¡Pago procesado con éxito! Ahora tienes el Plan ${selectedPlanForCheckout}.`);
+    }
+  </script>
+</body>
+</html>

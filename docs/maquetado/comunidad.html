@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartEdu - Comunidad & Creación Colaborativa</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- App Shell Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Comunidad & Creación Colaborativa (CUR 12 & CUR 13)</h1>
+        </div>
+
+        </header>
+
+      <!-- Main Body Content -->
+      <main class="content-body">
+        
+        <!-- Action Header -->
+        <div class="card" style="margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <span class="badge badge-primary">Evaluación Colaborativa</span>
+              <h2 class="card-title" style="font-size: 22px;">Preguntas de la Comunidad</h2>
+              <p style="color: var(--text-muted); font-size: 13px;">Proponé preguntas para el juego. Si superan +10 votos positivos, la pregunta entra al banco oficial y ganás +100 Pts.</p>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+              <button class="btn btn-primary" onclick="window.SmartEduUI.openModal('modal-propose')">
+                ✏️ Proponer Pregunta (CUR 12)
+              </button>
+              <a href="moderacion.html" class="btn btn-secondary">
+                🛡️ Panel Moderación (CUR 14)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Community Feed -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          
+          <!-- Proposal Item 1 -->
+          <div class="card card-glass" id="proposal-1">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+              <div style="display: flex; gap: 16px;">
+                <!-- Vote Controls -->
+                <div style="display: flex; flex-direction: column; align-items: center; background: rgba(0,0,0,0.3); padding: 10px; border-radius: var(--radius-md);">
+                  <button style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--success);" onclick="vote(1, 1)">▲</button>
+                  <span style="font-weight: 800; font-size: 16px; margin: 4px 0;" id="score-1">8</span>
+                  <button style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--error);" onclick="vote(1, -1)">▼</button>
+                </div>
+
+                <div>
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                    <span class="badge badge-secondary">Matemática</span>
+                    <span style="font-size: 12px; color: var(--text-subtle);">Propuesto por @jose_dayer</span>
+                  </div>
+                  <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">¿Cuál es la integral indefinida de e^(2x)?</h3>
+                  <div style="font-size: 13px; color: var(--text-muted);">Opción Correcta: (1/2) e^(2x) + C</div>
+                </div>
+              </div>
+
+              <button class="btn btn-secondary btn-sm" onclick="reportQuestion('¿Cuál es la integral indefinida de e^(2x)?')">
+                🚨 Reportar (CUR 13)
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Modal: Proponer Pregunta (CUR 12) -->
+  <div class="modal-overlay" id="modal-propose">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">✏️ Proponer Pregunta a la Comunidad</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Materia / Categoría</label>
+        <select class="form-select">
+          <option>Matemática Superior</option>
+          <option>Biología Celular</option>
+          <option>Historia Argentina</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Enunciado de la Pregunta</label>
+        <input type="text" class="form-input" placeholder="Ej: ¿Quién desarrolló la teoría de la relatividad?">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Opción Correcta</label>
+        <input type="text" class="form-input" placeholder="Respuesta correcta">
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="submitProposal()">
+        Publicar Pregunta para Votación 🚀
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    function vote(id, delta) {
+      const el = document.getElementById(`score-${id}`);
+      let current = parseInt(el.innerText);
+      current += delta;
+      el.innerText = current;
+      window.SmartEduUI.showToast("Voto registrado con éxito.");
+    }
+
+    function submitProposal() {
+      window.SmartEduUI.closeModal('modal-propose');
+      window.SmartEduUI.showToast("¡Pregunta enviada! Ganarás +100 Pts cuando alcance 10 votos positivos 🎉");
+    }
+
+    function reportQuestion(title) {
+      window.SmartEduUI.showToast(`🚨 Pregunta reportada. Enviada al panel de moderación para auditoría.`);
+    }
+  </script>
+</body>
+</html>
