@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,110 +9,158 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/aula.css">
 </head>
+
 <body>
 
   <div class="app-container">
-    
+
     <!-- App Shell Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
 
     <!-- Main Content -->
     <div class="main-wrapper">
-      
+
       <!-- Topbar Header -->
       <header class="topbar">
         <div class="topbar-title">
-          <h1>Analítica de Errores & Brechas Cognitivas (CUR 15 & CUR 16)</h1>
+          <h1>Analítica de Errores &amp; Brechas Cognitivas (CUR 15 &amp; CUR 16)</h1>
         </div>
-
-        </header>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleInsufficientHistory()">
+            🔄 Simular Historial Insuficiente
+          </button>
+        </div>
+      </header>
 
       <!-- Main Body Content -->
       <main class="content-body">
-        
-        <!-- Summary Cards Grid -->
-        <div class="grid-3" style="margin-bottom: 32px;">
-          
-          <div class="card card-glass">
-            <span style="font-size: 28px;">🎯</span>
-            <div style="font-size: 24px; font-weight: 800; color: var(--success); margin: 8px 0 4px;">78.5%</div>
-            <div style="font-size: 13px; color: var(--text-muted);">Tasa de Precisión Global</div>
-          </div>
 
-          <div class="card card-glass">
-            <span style="font-size: 28px;">⚠️</span>
-            <div style="font-size: 24px; font-weight: 800; color: var(--error); margin: 8px 0 4px;">2 Unidades</div>
-            <div style="font-size: 13px; color: var(--text-muted);">Brechas Críticas Detectadas</div>
-          </div>
-
-          <div class="card card-glass">
-            <span style="font-size: 28px;">🧪</span>
-            <div style="font-size: 24px; font-weight: 800; color: var(--xp-gold); margin: 8px 0 4px;">12 Cuestionarios</div>
-            <div style="font-size: 13px; color: var(--text-muted);">Refuerzos Automáticos Generados</div>
-          </div>
-
-        </div>
-
-        <!-- Cognitive Gap Analysis (CUR 15) -->
-        <div class="card" style="margin-bottom: 32px;">
+        <!-- Camino alternativo: Historial insuficiente (CUR 15) -->
+        <div class="card card-glass" id="insufficient-history-box"
+          style="display: none; margin-bottom: 32px; border-color: var(--xp-gold);">
           <div class="card-header">
-            <h3 class="card-title">📊 Porcentaje de Dominio Académico por Unidad (CUR 15)</h3>
-            <span class="badge badge-primary">Modelado Cognitivo Adaptativo</span>
+            <h3 class="card-title">ℹ️ Historial Insuficiente para Analizar Brechas</h3>
+            <span class="badge badge-gold">CUR 15 · Estado Inicial</span>
           </div>
-
-          <div style="display: flex; flex-direction: column; gap: 20px;">
-            
-            <!-- Unit 1 -->
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px;">
-                <span>Unidad 1: Límites & Continuidad</span>
-                <span style="color: var(--success);">92% (Excelente)</span>
-              </div>
-              <div class="progress-container">
-                <div class="progress-bar progress-success" style="width: 92%;"></div>
-              </div>
-            </div>
-
-            <!-- Unit 2 -->
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px;">
-                <span>Unidad 2: Derivadas Parciales</span>
-                <span style="color: var(--success);">85% (Bueno)</span>
-              </div>
-              <div class="progress-container">
-                <div class="progress-bar progress-success" style="width: 85%;"></div>
-              </div>
-            </div>
-
-            <!-- Unit 3: Critical Gap -->
-            <div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px;">
-                <span>Unidad 3: Sustitución Trigonométrica (Brecha Detectada ⚠️)</span>
-                <span style="color: var(--error);">42% (Requiere Refuerzo)</span>
-              </div>
-              <div class="progress-container">
-                <div class="progress-bar" style="width: 42%; background: var(--error);"></div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Automatic AI Reinforcement Generator (CUR 16) -->
-        <div class="card card-glass" style="border-color: var(--primary);">
-          <div class="card-header">
-            <h3 class="card-title">🤖 Cuestionario de Refuerzo Personalizado por IA (CUR 16)</h3>
-            <span class="badge badge-gold">Generador de Exámenes de Remediación</span>
-          </div>
-          
-          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
-            La IA detectó que tu mayor tasa de error ocurre al simplificar expresiones con cos²(θ). Generamos una prueba corta focalizada de 5 preguntas para cerrar esta brecha.
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">
+            Todavía no tenés suficientes prácticas o partidas registradas para calcular brechas confiables por unidad
+            frente a la media comunitaria. Completá un resumen con práctica, un nodo del Roadmap o una partida de
+            Trivia.
           </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="resumidor.html" class="btn btn-primary btn-sm">Ir al Resumidor</a>
+            <a href="roadmap.html" class="btn btn-secondary btn-sm">Ir al Roadmap</a>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleInsufficientHistory()">
+              Ver datos de ejemplo
+            </button>
+          </div>
+        </div>
 
-          <button class="btn btn-primary btn-lg" onclick="startReinforcementTest()">
-            🚀 Iniciar Test de Refuerzo Personalizado (+100 XP)
-          </button>
+        <div id="analytics-main-content">
+          <!-- Summary Cards Grid -->
+          <div class="grid-3" style="margin-bottom: 32px;">
+
+            <div class="card card-glass">
+              <span style="font-size: 28px;">🎯</span>
+              <div style="font-size: 24px; font-weight: 800; color: var(--success); margin: 8px 0 4px;">78.5%</div>
+              <div style="font-size: 13px; color: var(--text-muted);">Tasa de Precisión Global</div>
+            </div>
+
+            <div class="card card-glass">
+              <span style="font-size: 28px;">⚠️</span>
+              <div style="font-size: 24px; font-weight: 800; color: var(--error); margin: 8px 0 4px;">Unidad 3</div>
+              <div style="font-size: 13px; color: var(--text-muted);">A revisar: Sustitución Trigonométrica (42% vs. 68% media)
+              </div>
+            </div>
+
+            <div class="card card-glass">
+              <span style="font-size: 28px;">🧪</span>
+              <div style="font-size: 24px; font-weight: 800; color: var(--xp-gold); margin: 8px 0 4px;">12 Cuestionarios
+              </div>
+              <div style="font-size: 13px; color: var(--text-muted);">Refuerzos Automáticos Generados</div>
+            </div>
+
+          </div>
+
+          <!-- Cognitive Gap Analysis (CUR 15) -->
+          <div class="card" style="margin-bottom: 32px;">
+            <div class="card-header">
+              <h3 class="card-title">📊 Porcentaje de Dominio por Unidad vs. Media Comunitaria (CUR 15)</h3>
+              <span class="badge badge-primary">Modelado Cognitivo Adaptativo</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+
+              <!-- Unit 1 -->
+              <div>
+                <div
+                  style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+                  <span>Unidad 1: Límites &amp; Continuidad</span>
+                  <span style="color: var(--success);">92% · Media: 74% (+18% arriba)</span>
+                </div>
+                <div class="progress-container">
+                  <div class="progress-bar progress-success" style="width: 92%;"></div>
+                </div>
+              </div>
+
+              <!-- Unit 2 -->
+              <div>
+                <div
+                  style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+                  <span>Unidad 2: Derivadas Parciales</span>
+                  <span style="color: var(--success);">85% · Media: 71% (+14% arriba)</span>
+                </div>
+                <div class="progress-container">
+                  <div class="progress-bar progress-success" style="width: 85%;"></div>
+                </div>
+              </div>
+
+              <!-- Unit 3: Critical Gap -->
+              <div>
+                <div
+                  style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+                  <span>Unidad 3: Sustitución Trigonométrica (Brecha Detectada ⚠️)</span>
+                  <span style="color: var(--error);">42% · Media: 68% (-26% de brecha)</span>
+                </div>
+                <div class="progress-container">
+                  <div class="progress-bar" style="width: 42%; background: var(--error);"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Automatic AI Reinforcement Generator (CUR 16) -->
+          <div class="card card-glass" style="border-color: var(--primary);">
+            <div class="card-header">
+              <h3 class="card-title">🤖 Cuestionario de Refuerzo Personalizado por IA (CUR 16)</h3>
+              <span class="badge badge-gold">Generador de Exámenes de Remediación</span>
+            </div>
+
+            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 14px;">
+              Se detectó una brecha en <strong>Sustitución Trigonométrica</strong> frente a la media comunitaria (42%
+              vs. 68%). Podés generar un cuestionario de refuerzo o usar respaldo si falla la IA.
+            </p>
+
+            <label
+              style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 18px; cursor: pointer;">
+              <input type="checkbox" id="fallback-ia-check">
+              <span>Simular fallo de IA (usar banco estático y material extra de respaldo)</span>
+            </label>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-lg" onclick="startReinforcementTest()">
+                🚀 Generar Test de Refuerzo (+100 XP)
+              </button>
+              <a href="resumidor.html" class="btn btn-secondary btn-lg">
+                Abrir en Resumidor
+              </a>
+            </div>
+
+            <div id="reinforcement-result" style="margin-top: 20px;"></div>
+          </div>
         </div>
 
       </main>
@@ -122,12 +171,65 @@
   <script src="assets/js/state.js"></script>
   <script src="assets/js/navigation.js"></script>
   <script>
+    let simulatedInsufficient = false;
+
+    function toggleInsufficientHistory() {
+      simulatedInsufficient = !simulatedInsufficient;
+      document.getElementById('insufficient-history-box').style.display = simulatedInsufficient ? 'block' : 'none';
+      document.getElementById('analytics-main-content').style.display = simulatedInsufficient ? 'none' : 'block';
+      window.SmartEduUI.showToast(
+        simulatedInsufficient
+          ? 'Mostrando estado de historial insuficiente (CUR 15).'
+          : 'Mostrando análisis con historial activo.'
+      );
+    }
+
     function startReinforcementTest() {
-      window.SmartEduUI.showToast("⚡ Generando 5 preguntas focalizadas en 'Sustitución Trigonométrica'...");
-      setTimeout(() => {
-        window.location.href = "resumidor.html";
-      }, 1200);
+      const useFallback = document.getElementById('fallback-ia-check').checked;
+      const box = document.getElementById('reinforcement-result');
+
+      if (useFallback) {
+        window.SmartEduUI.showToast("⚠️ La IA no respondió: se cargó banco estático y material extra de respaldo.");
+        box.innerHTML = `
+          <div class="card" style="background: rgba(0,0,0,0.22);">
+            <span class="badge badge-gold" style="margin-bottom: 8px;">Respaldo Estático (Sin IA)</span>
+            <h4 style="margin-bottom: 8px;">Repaso de Respaldo · Sustitución Trigonométrica</h4>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+              <strong>Material extra:</strong> Recordá que ante √(a² − x²), la sustitución x = a·sen(θ) permite usar 1 − sen²(θ) = cos²(θ).
+            </p>
+            <p style="font-size: 13px; margin-bottom: 12px;">
+              <strong>Pregunta de práctica:</strong> Si x = 3·sen(θ), ¿a qué equivale √(9 − x²)?
+            </p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.SmartEduUI.showToast('✅ Respuesta correcta: 3·cos(θ) (con θ en [-π/2, π/2]).')">
+              Verificar: 3·cos(θ)
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      window.SmartEduUI.showToast("⚡ Generando cuestionario de refuerzo focalizado en 'Sustitución Trigonométrica'...");
+      box.innerHTML = `
+        <div class="card" style="background: rgba(0,0,0,0.22);">
+          <span class="badge badge-primary" style="margin-bottom: 8px;">Cuestionario Generado · CUR 16</span>
+          <h4 style="margin-bottom: 8px;">Refuerzo: Simplificación de expresiones trigonométricas</h4>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+            Pregunta 1 de 5: Al integrar ∫ √(1 − sen²(θ)) dθ en un intervalo válido, ¿qué expresión simplificada corresponde?
+          </p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.SmartEduUI.showToast('✅ ¡Bien! ∫ |cos(θ)| dθ simplifica la raíz.')">
+              ∫ |cos(θ)| dθ
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.SmartEduUI.showToast('❌ Revisá la identidad pitagórica antes de simplificar la raíz.')">
+              ∫ sen(θ) dθ
+            </button>
+          </div>
+        </div>
+      `;
     }
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/aula.js"></script>
 </body>
+
 </html>

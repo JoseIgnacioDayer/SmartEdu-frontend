@@ -1,53 +1,76 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartEdu - Clasificación Elo & Ligas</title>
+  <title>SmartEdu - Clasificación Elo &amp; Ligas</title>
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/aula.css">
 </head>
+
 <body>
 
   <div class="app-container">
-    
+
     <!-- App Shell Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
 
     <!-- Main Content -->
     <div class="main-wrapper">
-      
+
       <!-- Topbar Header -->
       <header class="topbar">
         <div class="topbar-title">
-          <h1>Sistema de Rangos & Ligas Elo (CUR 10)</h1>
+          <h1>Sistema de Rangos &amp; Ligas Elo (CUR 10)</h1>
         </div>
-
-        </header>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="trivia.html" class="btn btn-primary btn-sm">⚔️ Jugar Trivia 1vs1</a>
+        </div>
+      </header>
 
       <!-- Main Body Content -->
       <main class="content-body">
-        
-        <!-- League Banner -->
-        <div class="welcome-banner" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.1)); border-color: rgba(56, 189, 248, 0.4);">
-          <div>
-            <span class="badge badge-secondary" style="margin-bottom: 8px;">Liga de la Semana</span>
-            <h2>Liga Plata - Especialistas Elo 🥈</h2>
-            <p style="color: var(--text-muted); font-size: 13px;">Los 3 primeros puestos ascienden a Liga Oro al finalizar la semana.</p>
-          </div>
-          <div style="text-align: right;">
-            <div style="font-size: 24px; font-weight: 800; color: var(--elo-cyan);">Puesto #4</div>
-            <div style="font-size: 12px; color: var(--text-subtle);">1,240 ELO Acumulado</div>
+
+        <!-- League Header Card -->
+        <div class="card card-glass" style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;">
+            <div>
+              <span class="badge badge-secondary" style="margin-bottom: 8px;">Liga de la Semana</span>
+              <h2 class="card-title" id="league-heading" style="font-size: 21px; margin: 0 0 6px;">Liga Plata - Clasificación
+                Elo 🥈</h2>
+              <p style="color: var(--text-muted); font-size: 13px; margin: 0 0 6px;">
+                Los 3 primeros puestos ascienden de liga al cierre del ciclo; las derrotas reinician la racha si no tenés
+                protección activa.
+              </p>
+              <p id="privacy-ranking-note" style="color: var(--text-subtle); font-size: 12px; margin: 0;"></p>
+            </div>
+            <div
+              style="text-align: right; padding: 10px 16px; border-radius: var(--radius-md); background: rgba(0, 0, 0, 0.22); border: 1px solid var(--border-color);">
+              <div style="font-size: 24px; font-weight: 800; color: var(--elo-cyan);" id="banner-user-rank">Puesto #4</div>
+              <div style="font-size: 12px; color: var(--text-subtle);" id="banner-user-elo">1.240 ELO Acumulado</div>
+            </div>
           </div>
         </div>
 
         <!-- Leaderboard Table -->
         <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">🏆 Tabla de Posiciones Globales</h3>
-            <span class="badge badge-gold">Actualizado en vivo</span>
+          <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h3 class="card-title">🏆 Tabla de Posiciones Globales</h3>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <button type="button" class="btn btn-secondary btn-sm" id="filter-all"
+                onclick="setLeaderboardFilter('all')">Todos</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="filter-top3"
+                onclick="setLeaderboardFilter('top3')">Top 3</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="filter-near"
+                onclick="setLeaderboardFilter('near')">Cerca de mi ELO</button>
+              <span class="badge badge-gold">Actualizado en vivo</span>
+            </div>
           </div>
 
           <table class="leaderboard-table">
@@ -60,40 +83,50 @@
                 <th>Racha</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="leaderboard-tbody">
               <tr>
-                <td><div class="rank-pill rank-1">1</div></td>
+                <td>
+                  <div class="rank-pill rank-1">1</div>
+                </td>
                 <td><strong style="color: var(--xp-gold);">Francisca Gramaglia</strong></td>
                 <td>Maestro Diamante I</td>
-                <td><strong style="color: var(--elo-cyan);">1,450 ELO</strong></td>
+                <td><strong style="color: var(--elo-cyan);">1.450 ELO</strong></td>
                 <td>🔥 14 días</td>
               </tr>
               <tr>
-                <td><div class="rank-pill rank-2">2</div></td>
+                <td>
+                  <div class="rank-pill rank-2">2</div>
+                </td>
                 <td><strong>José Ignacio Dayer</strong></td>
                 <td>Plata III</td>
-                <td><strong style="color: var(--elo-cyan);">1,380 ELO</strong></td>
+                <td><strong style="color: var(--elo-cyan);">1.380 ELO</strong></td>
                 <td>🔥 9 días</td>
               </tr>
               <tr>
-                <td><div class="rank-pill rank-3">3</div></td>
+                <td>
+                  <div class="rank-pill rank-3">3</div>
+                </td>
                 <td><strong>Mario Bressano</strong></td>
                 <td>Plata II</td>
-                <td><strong style="color: var(--elo-cyan);">1,290 ELO</strong></td>
+                <td><strong style="color: var(--elo-cyan);">1.290 ELO</strong></td>
                 <td>🔥 5 días</td>
               </tr>
               <tr style="background: rgba(99, 102, 241, 0.1); border-left: 4px solid var(--primary);">
-                <td><div class="rank-pill" style="background: var(--primary); color: #fff;">4</div></td>
-                <td><strong style="color: #A5B4FC;">Milton Borsato (Tú)</strong></td>
-                <td>Plata II</td>
-                <td><strong style="color: var(--elo-cyan);" id="table-user-elo">1,240 ELO</strong></td>
-                <td>🔥 7 días</td>
+                <td>
+                  <div class="rank-pill" style="background: var(--primary); color: #fff;">4</div>
+                </td>
+                <td><strong style="color: #A5B4FC;" id="table-user-name">Milton Borsato (Tú)</strong></td>
+                <td id="table-user-rank">Plata II</td>
+                <td><strong style="color: var(--elo-cyan);" id="table-user-elo">1.240 ELO</strong></td>
+                <td id="table-user-streak">🔥 7 días</td>
               </tr>
               <tr>
-                <td><div class="rank-pill">5</div></td>
+                <td>
+                  <div class="rank-pill">5</div>
+                </td>
                 <td><span>Lucas Fernández</span></td>
                 <td>Bronce I</td>
-                <td><strong style="color: var(--elo-cyan);">1,120 ELO</strong></td>
+                <td><strong style="color: var(--elo-cyan);">1.120 ELO</strong></td>
                 <td>🔥 3 días</td>
               </tr>
             </tbody>
@@ -108,9 +141,130 @@
   <script src="assets/js/state.js"></script>
   <script src="assets/js/navigation.js"></script>
   <script>
+    let currentFilter = 'all';
+
+    function getRankByElo(elo, fallbackRank) {
+      if (elo >= 1450) return 'Maestro Diamante I';
+      if (elo >= 1380) return 'Plata III';
+      if (elo >= 1200) return fallbackRank || 'Plata II';
+      return 'Bronce I';
+    }
+
+    function buildRankingRows() {
+      const u = window.SmartState?.data?.user || {
+        name: 'Milton Borsato',
+        username: 'milton_edtech',
+        elo: 1240,
+        rankTitle: 'Plata II',
+        streakDays: 7
+      };
+      const prefs = window.SmartState?.data?.preferences || {};
+      const visibility = prefs.rankingVisibility || 'public';
+
+      let displayedName = `${u.name} (Tú)`;
+      let privacyNote = 'Visibilidad pública en clasificación (Ley 25.326).';
+      if (visibility === 'pseudonym') {
+        displayedName = `@${u.username || 'estudiante'} (Tú · Pseudónimo)`;
+        privacyNote = 'Mostrándote con pseudónimo según tus ajustes de privacidad (Ley 25.326).';
+      } else if (visibility === 'private') {
+        displayedName = 'Estudiante Privado (Tú)';
+        privacyNote = 'Visibilidad privada activa: tu identidad está oculta en el ranking (Ley 25.326).';
+      }
+
+      const noteEl = document.getElementById('privacy-ranking-note');
+      if (noteEl) noteEl.textContent = privacyNote;
+
+      const userElo = Number(u.elo) || 1240;
+      const userRank = getRankByElo(userElo, u.rankTitle);
+      const userStreak = Number(u.streakDays) || 0;
+
+      const rivals = [
+        { name: 'Francisca Gramaglia', rank: 'Maestro Diamante I', elo: 1450, streak: 14, isUser: false },
+        { name: 'José Ignacio Dayer', rank: 'Plata III', elo: 1380, streak: 9, isUser: false },
+        { name: 'Mario Bressano', rank: 'Plata II', elo: 1290, streak: 5, isUser: false },
+        { name: displayedName, rank: userRank, elo: userElo, streak: userStreak, isUser: true },
+        { name: 'Lucas Fernández', rank: 'Bronce I', elo: 1120, streak: 3, isUser: false }
+      ];
+
+      return rivals
+        .sort((a, b) => b.elo - a.elo)
+        .map((row, idx) => ({ ...row, position: idx + 1 }));
+    }
+
+    function setLeaderboardFilter(mode) {
+      currentFilter = mode;
+      ['all', 'top3', 'near'].forEach((m) => {
+        const btn = document.getElementById(`filter-${m}`);
+        if (!btn) return;
+        btn.className = m === mode ? 'btn btn-secondary btn-sm' : 'btn btn-ghost btn-sm';
+      });
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const allRows = buildRankingRows();
+      const meRow = allRows.find(r => r.isUser) || allRows[0];
+
+      const bannerRank = document.getElementById('banner-user-rank');
+      const bannerElo = document.getElementById('banner-user-elo');
+      const leagueHeading = document.getElementById('league-heading');
+      if (bannerRank) bannerRank.textContent = `Puesto #${meRow.position}`;
+      if (bannerElo) bannerElo.textContent = `${meRow.elo.toLocaleString('es-AR')} ELO Acumulado`;
+      if (leagueHeading) leagueHeading.textContent = `Liga ${meRow.rank} - Clasificación Elo 🥈`;
+
+      let filtered = allRows;
+      if (currentFilter === 'top3') {
+        filtered = allRows.slice(0, 3);
+      } else if (currentFilter === 'near') {
+        filtered = allRows.filter(r => Math.abs(r.elo - meRow.elo) <= 160);
+      }
+
+      const tbody = document.getElementById('leaderboard-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = filtered.map((row) => {
+        const pillClass = row.position === 1
+          ? 'rank-pill rank-1'
+          : row.position === 2
+            ? 'rank-pill rank-2'
+            : row.position === 3
+              ? 'rank-pill rank-3'
+              : 'rank-pill';
+
+        const rowStyle = row.isUser
+          ? 'style="background: rgba(99, 102, 241, 0.1); border-left: 4px solid var(--primary);"'
+          : '';
+
+        const pillStyle = row.isUser && row.position > 3
+          ? 'style="background: var(--primary); color: #fff;"'
+          : '';
+
+        const nameHtml = row.isUser
+          ? `<strong style="color: #A5B4FC;" id="table-user-name">${row.name}</strong>`
+          : row.position === 1
+            ? `<strong style="color: var(--xp-gold);">${row.name}</strong>`
+            : `<strong>${row.name}</strong>`;
+
+        const eloCellId = row.isUser ? ' id="table-user-elo"' : '';
+
+        return `
+          <tr ${rowStyle}>
+            <td><div class="${pillClass}" ${pillStyle}>${row.position}</div></td>
+            <td>${nameHtml}</td>
+            <td>${row.rank}</td>
+            <td><strong style="color: var(--elo-cyan);"${eloCellId}>${row.elo.toLocaleString('es-AR')} ELO</strong></td>
+            <td>🔥 ${row.streak} ${row.streak === 1 ? 'día' : 'días'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById('table-user-elo').innerText = `${window.SmartState.data.user.elo} ELO`;
+      renderLeaderboard();
     });
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/aula.js"></script>
 </body>
+
 </html>

@@ -1,400 +1,539 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SmartEdu — Dashboard</title>
-  <meta name="description" content="Tu espacio de aprendizaje personalizado en SmartEdu. Misiones, progreso y roadmap adaptativo.">
+  <meta name="description"
+    content="Tu espacio de aprendizaje personalizado en SmartEdu. Misiones, progreso y roadmap adaptativo.">
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/aula.css">
 </head>
-<body>
-<div class="app-container">
 
-  <!-- ═══════════════════════════════════════
+<body>
+  <div class="app-container">
+
+    <!-- ═══════════════════════════════════════
        SIDEBAR
   ════════════════════════════════════════ -->
-  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
-    <div class="sidebar-logo">
-      <div class="logo-badge" aria-hidden="true">SE</div>
-      <span class="logo-text">SmartEdu</span>
-    </div>
-
-    <nav class="sidebar-nav" aria-label="Menú principal">
-      <span class="nav-section-title">Principal</span>
-      <a href="dashboard.html" class="nav-item active" id="nav-dashboard">
-        <span class="nav-icon" aria-hidden="true">🏠</span> Dashboard
-      </a>
-      <a href="resumidor.html" class="nav-item" id="nav-resumidor">
-        <span class="nav-icon" aria-hidden="true">✨</span> Resumen de IA
-      </a>
-      <a href="roadmap.html" class="nav-item" id="nav-roadmap">
-        <span class="nav-icon" aria-hidden="true">🗺️</span> Roadmap Adaptativo
-      </a>
-      <a href="trivia.html" class="nav-item" id="nav-trivia">
-        <span class="nav-icon" aria-hidden="true">⚔️</span> Trivia 1vs1
-      </a>
-
-      <span class="nav-section-title">Comunidad</span>
-      <a href="tienda.html" class="nav-item" id="nav-tienda">
-        <span class="nav-icon" aria-hidden="true">🛒</span> Tienda de Puntos
-      </a>
-      <a href="leaderboard.html" class="nav-item" id="nav-leaderboard">
-        <span class="nav-icon" aria-hidden="true">🏆</span> Clasificación ELO
-      </a>
-      <a href="comunidad.html" class="nav-item" id="nav-comunidad">
-        <span class="nav-icon" aria-hidden="true">👥</span> Comunidad
-      </a>
-
-      <span class="nav-section-title">Cuenta</span>
-      <a href="cuenta.html" class="nav-item" id="nav-cuenta">
-        <span class="nav-icon" aria-hidden="true">👤</span> Mi Cuenta
-      </a>
-      <a href="suscripciones.html" class="nav-item" id="nav-suscripcion">
-        <span class="nav-icon" aria-hidden="true">💳</span> Suscripción
-      </a>
-      <a href="ajustes.html" class="nav-item" id="nav-ajustes">
-        <span class="nav-icon" aria-hidden="true">⚙️</span> Ajustes
-      </a>
-    </nav>
-
-    <a href="cuenta.html" class="sidebar-user" style="text-decoration:none;cursor:pointer;" title="Ver Mi Cuenta">
-      <div class="avatar" id="user-avatar-badge" aria-label="Avatar del usuario">MB</div>
-      <div class="user-info">
-        <div class="user-name" id="user-display-name">Milton Borsato</div>
-        <div class="user-level" id="user-display-rank">Plan Freemium</div>
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-logo">
+        <div class="logo-badge" aria-hidden="true">SE</div>
+        <span class="logo-text">SmartEdu</span>
       </div>
-    </a>
-  </aside>
 
-  <!-- ═══════════════════════════════════════
+      <nav class="sidebar-nav" aria-label="Menú principal">
+        <span class="nav-section-title">Principal</span>
+        <a href="dashboard.html" class="nav-item active" id="nav-dashboard">
+          <span class="nav-icon" aria-hidden="true">🏠</span> Dashboard
+        </a>
+        <a href="resumidor.html" class="nav-item" id="nav-resumidor">
+          <span class="nav-icon" aria-hidden="true">✨</span> Resumen de IA
+        </a>
+        <a href="roadmap.html" class="nav-item" id="nav-roadmap">
+          <span class="nav-icon" aria-hidden="true">🗺️</span> Roadmap Adaptativo
+        </a>
+        <a href="trivia.html" class="nav-item" id="nav-trivia">
+          <span class="nav-icon" aria-hidden="true">⚔️</span> Trivia 1vs1
+        </a>
+        <a href="analitica.html" class="nav-item" id="nav-analitica">
+          <span class="nav-icon" aria-hidden="true">📊</span> Analítica y Brechas
+        </a>
+
+        <span class="nav-section-title">Comunidad</span>
+        <a href="tienda.html" class="nav-item" id="nav-tienda">
+          <span class="nav-icon" aria-hidden="true">🛒</span> Tienda de Puntos
+        </a>
+        <a href="leaderboard.html" class="nav-item" id="nav-leaderboard">
+          <span class="nav-icon" aria-hidden="true">🏆</span> Clasificación ELO
+        </a>
+        <a href="comunidad.html" class="nav-item" id="nav-comunidad">
+          <span class="nav-icon" aria-hidden="true">👥</span> Comunidad
+        </a>
+
+        <span class="nav-section-title">Cuenta</span>
+        <a href="cuenta.html" class="nav-item" id="nav-cuenta">
+          <span class="nav-icon" aria-hidden="true">👤</span> Mi Cuenta
+        </a>
+        <a href="suscripciones.html" class="nav-item" id="nav-suscripcion">
+          <span class="nav-icon" aria-hidden="true">💳</span> Suscripción
+        </a>
+        <a href="ajustes.html" class="nav-item" id="nav-ajustes">
+          <span class="nav-icon" aria-hidden="true">⚙️</span> Ajustes
+        </a>
+      </nav>
+
+      <a href="cuenta.html" class="sidebar-user" style="text-decoration:none;cursor:pointer;" title="Ver Mi Cuenta">
+        <div class="avatar" id="user-avatar-badge" aria-label="Avatar del usuario">MB</div>
+        <div class="user-info">
+          <div class="user-name" id="user-display-name">Milton Borsato</div>
+          <div class="user-level" id="user-display-rank">Plan Freemium</div>
+        </div>
+      </a>
+    </aside>
+
+    <!-- ═══════════════════════════════════════
        MAIN CONTENT
   ════════════════════════════════════════ -->
-  <div class="main-wrapper">
-    <main class="content-body" id="main-content">
-
-      <!-- ── 1. HUD DE ESTADÍSTICAS ── -->
-      <section class="stats-hud" aria-label="Estadísticas del estudiante">
-
-        <div class="stat-chip">
-          <div class="stat-chip-icon fire" aria-hidden="true">🔥</div>
-          <div>
-            <div class="stat-chip-val" id="stat-streak">7</div>
-            <div class="stat-chip-lbl">Días de racha</div>
+    <div class="main-wrapper">
+      <main class="content-body" id="main-content">
+      
+        <!-- ── 1. HUD DE ESTADÍSTICAS ── -->
+        <section class="stats-hud" id="stats-hud" aria-label="Estadísticas del estudiante">
+      
+          <div class="stat-chip" id="chip-streak">
+            <div class="stat-chip-icon fire" aria-hidden="true">🔥</div>
+            <div>
+              <div class="stat-chip-val" id="stat-streak">7</div>
+              <div class="stat-chip-lbl">Días de racha</div>
+            </div>
           </div>
-        </div>
-
-        <div class="stat-chip">
-          <div class="stat-chip-icon cyan" aria-hidden="true">⚔️</div>
-          <div>
-            <div class="stat-chip-val" id="stat-elo">1240</div>
-            <div class="stat-chip-lbl">ELO Actual</div>
+      
+          <div class="stat-chip" id="chip-elo">
+            <div class="stat-chip-icon cyan" aria-hidden="true">⚔️</div>
+            <div>
+              <div class="stat-chip-val" id="stat-elo">1240</div>
+              <div class="stat-chip-lbl" id="stat-rank-label">ELO · Plata II</div>
+            </div>
           </div>
-        </div>
-
-        <div class="stat-chip">
-          <div class="stat-chip-icon gold" aria-hidden="true">⭐</div>
-          <div>
-            <div class="stat-chip-val" id="stat-xp">3.850</div>
-            <div class="stat-chip-lbl">XP · Nivel <strong id="stat-level">14</strong></div>
+      
+          <div class="stat-chip" id="chip-xp">
+            <div class="stat-chip-icon gold" aria-hidden="true">⭐</div>
+            <div>
+              <div class="stat-chip-val" id="stat-xp">3.850</div>
+              <div class="stat-chip-lbl">XP · Nivel <strong id="stat-level">14</strong></div>
+            </div>
           </div>
-        </div>
-
-        <div class="stat-chip">
-          <div class="stat-chip-icon violet" aria-hidden="true">🪙</div>
-          <div>
-            <div class="stat-chip-val" id="stat-coins">450</div>
-            <div class="stat-chip-lbl">Puntos</div>
+      
+          <div class="stat-chip" id="chip-coins">
+            <div class="stat-chip-icon violet" aria-hidden="true">🪙</div>
+            <div>
+              <div class="stat-chip-val" id="stat-coins">450</div>
+              <div class="stat-chip-lbl">Puntos</div>
+            </div>
           </div>
-        </div>
-
-        <!-- Academic Level Chip (Aligned Top-Right) -->
-        <div class="stat-chip stat-chip-academic" style="margin-left: auto; border: 1px solid var(--border-active); background: rgba(99, 102, 241, 0.08);">
-          <div class="stat-chip-icon violet" aria-hidden="true">🎓</div>
-          <div>
-            <div class="stat-chip-val" id="stat-academic-level" style="font-size: 15px; color: var(--primary);">Universitario</div>
-            <div class="stat-chip-lbl">Nivel Académico</div>
+      
+          <!-- Academic Level Chip (Aligned Top-Right) -->
+          <div class="stat-chip stat-chip-academic" id="chip-academic"
+            style="margin-left: auto; border: 1px solid var(--border-active); background: rgba(99, 102, 241, 0.08);">
+            <div class="stat-chip-icon violet" aria-hidden="true">🎓</div>
+            <div>
+              <div class="stat-chip-val" id="stat-academic-level" style="font-size: 15px; color: var(--primary);">
+                Universitario</div>
+              <div class="stat-chip-lbl">Nivel Académico</div>
+            </div>
           </div>
-        </div>
-
-      </section>
-
-      <!-- ── 2. HERO — MISIÓN PRINCIPAL ── -->
-      <section class="hero-mission" aria-label="Misión principal de aprendizaje">
-        <div class="hero-content">
-          <p class="hero-greeting">¡Bienvenido de vuelta!</p>
-          <h1 class="hero-title" id="hero-greeting-name">Hola, Milton 👋</h1>
-          <p class="hero-subtitle" style="margin-bottom: 0;">Estás en racha de <strong style="color:#fff;">7 días</strong>. Tu próxima misión te espera.</p>
-        </div>
-
-        <!-- Astronauta vectorial SVG inline -->
-        <div class="hero-astronaut" aria-hidden="true">
-          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Astronauta SmartEdu">
-            <!-- Planeta base -->
-            <ellipse cx="100" cy="178" rx="55" ry="14" fill="rgba(59,130,246,0.18)"/>
-            <circle cx="100" cy="168" r="20" fill="url(#planetGrad)"/>
-            <ellipse cx="100" cy="168" rx="34" ry="6" fill="none" stroke="rgba(6,182,212,0.6)" stroke-width="2.5"/>
-            <!-- Cuerpo del traje -->
-            <rect x="68" y="104" width="64" height="58" rx="22" fill="url(#suitGrad)"/>
-            <!-- Mangas -->
-            <rect x="46" y="110" width="26" height="18" rx="10" fill="url(#suitGrad)"/>
-            <rect x="128" y="110" width="26" height="18" rx="10" fill="url(#suitGrad)"/>
-            <!-- Guantes -->
-            <circle cx="52" cy="130" r="10" fill="#B0C4DE"/>
-            <circle cx="148" cy="130" r="10" fill="#B0C4DE"/>
-            <!-- Piernas -->
-            <rect x="78" y="154" width="18" height="22" rx="8" fill="url(#suitGrad)"/>
-            <rect x="104" y="154" width="18" height="22" rx="8" fill="url(#suitGrad)"/>
-            <!-- Botas -->
-            <rect x="74" y="170" width="26" height="10" rx="6" fill="#8BA0C8"/>
-            <rect x="100" y="170" width="26" height="10" rx="6" fill="#8BA0C8"/>
-            <!-- Cabeza / casco -->
-            <circle cx="100" cy="86" r="36" fill="url(#helmetGrad)"/>
-            <circle cx="100" cy="86" r="26" fill="url(#visorGrad)"/>
-            <!-- Reflejo en visor -->
-            <ellipse cx="90" cy="76" rx="7" ry="4" fill="rgba(255,255,255,0.35)" transform="rotate(-20 90 76)"/>
-            <!-- Detalle pecho -->
-            <rect x="82" y="120" width="36" height="24" rx="8" fill="rgba(255,255,255,0.12)"/>
-            <circle cx="100" cy="130" r="5" fill="rgba(6,182,212,0.8)"/>
-            <!-- Antena -->
-            <line x1="100" y1="50" x2="100" y2="38" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="100" cy="35" r="4" fill="var(--color-cyan)"/>
-            <!-- Stars around -->
-            <circle cx="40" cy="55" r="2" fill="rgba(255,255,255,0.6)"/>
-            <circle cx="155" cy="70" r="1.5" fill="rgba(255,255,255,0.5)"/>
-            <circle cx="165" cy="110" r="1" fill="rgba(255,255,255,0.4)"/>
-            <circle cx="35" cy="130" r="1.5" fill="rgba(255,255,255,0.4)"/>
-            <!-- Gradients -->
-            <defs>
-              <linearGradient id="planetGrad" x1="80" y1="148" x2="120" y2="188" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#3B82F6"/>
-                <stop offset="100%" stop-color="#1E3A5F"/>
-              </linearGradient>
-              <linearGradient id="suitGrad" x1="68" y1="104" x2="132" y2="176" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#C8D8F0"/>
-                <stop offset="100%" stop-color="#8BA0C8"/>
-              </linearGradient>
-              <linearGradient id="helmetGrad" x1="64" y1="50" x2="136" y2="122" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#D6E4F7"/>
-                <stop offset="100%" stop-color="#A0B8D8"/>
-              </linearGradient>
-              <linearGradient id="visorGrad" x1="74" y1="60" x2="126" y2="112" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#1E3A6F" stop-opacity="0.95"/>
-                <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.7"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-      </section>
-
-      <!-- ── 3. 3 CARDS VERTICALES ── -->
-      <div class="grid-3" style="margin-bottom:32px; align-items: stretch;">
-
-        <!-- Card 1: Misiones Diarias (Vertical) -->
-        <div class="card" id="missions-card" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div class="card-header" style="margin-bottom: 16px;">
-              <div class="card-title">
-                <span aria-hidden="true">🎯</span> Misiones Diarias
+      
+        </section>
+      
+        <!-- ── 2. HERO — MISIÓN PRINCIPAL ── -->
+        <section class="hero-mission" aria-label="Misión principal de aprendizaje">
+          <div class="hero-content">
+            <p class="hero-greeting">¡Bienvenido de vuelta!</p>
+            <h1 class="hero-title" id="hero-greeting-name">Hola, Milton 👋</h1>
+            <p class="hero-subtitle" style="margin-bottom: 14px;" id="hero-streak-sub">
+              Estás en racha de <strong style="color:#fff;">7 días</strong>. Tu próxima misión te espera.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="resumidor.html" class="btn btn-primary btn-sm">✨ Nuevo Resumen IA</a>
+            </div>
+          </div>
+      
+          <!-- Astronauta vectorial SVG inline -->
+          <div class="hero-astronaut" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+              aria-label="Astronauta SmartEdu">
+              <ellipse cx="100" cy="178" rx="55" ry="14" fill="rgba(59,130,246,0.18)" />
+              <circle cx="100" cy="168" r="20" fill="url(#planetGrad)" />
+              <ellipse cx="100" cy="168" rx="34" ry="6" fill="none" stroke="rgba(6,182,212,0.6)" stroke-width="2.5" />
+              <rect x="68" y="104" width="64" height="58" rx="22" fill="url(#suitGrad)" />
+              <rect x="46" y="110" width="26" height="18" rx="10" fill="url(#suitGrad)" />
+              <rect x="128" y="110" width="26" height="18" rx="10" fill="url(#suitGrad)" />
+              <circle cx="52" cy="130" r="10" fill="#B0C4DE" />
+              <circle cx="148" cy="130" r="10" fill="#B0C4DE" />
+              <rect x="78" y="154" width="18" height="22" rx="8" fill="url(#suitGrad)" />
+              <rect x="104" y="154" width="18" height="22" rx="8" fill="url(#suitGrad)" />
+              <rect x="74" y="170" width="26" height="10" rx="6" fill="#8BA0C8" />
+              <rect x="100" y="170" width="26" height="10" rx="6" fill="#8BA0C8" />
+              <circle cx="100" cy="86" r="36" fill="url(#helmetGrad)" />
+              <circle cx="100" cy="86" r="26" fill="url(#visorGrad)" />
+              <ellipse cx="90" cy="76" rx="7" ry="4" fill="rgba(255,255,255,0.35)" transform="rotate(-20 90 76)" />
+              <rect x="82" y="120" width="36" height="24" rx="8" fill="rgba(255,255,255,0.12)" />
+              <circle cx="100" cy="130" r="5" fill="rgba(6,182,212,0.8)" />
+              <line x1="100" y1="50" x2="100" y2="38" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"
+                stroke-linecap="round" />
+              <circle cx="100" cy="35" r="4" fill="var(--color-cyan)" />
+              <circle cx="40" cy="55" r="2" fill="rgba(255,255,255,0.6)" />
+              <circle cx="155" cy="70" r="1.5" fill="rgba(255,255,255,0.5)" />
+              <circle cx="165" cy="110" r="1" fill="rgba(255,255,255,0.4)" />
+              <circle cx="35" cy="130" r="1.5" fill="rgba(255,255,255,0.4)" />
+              <defs>
+                <linearGradient id="planetGrad" x1="80" y1="148" x2="120" y2="188" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#1E3A5F" />
+                </linearGradient>
+                <linearGradient id="suitGrad" x1="68" y1="104" x2="132" y2="176" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#C8D8F0" />
+                  <stop offset="100%" stop-color="#8BA0C8" />
+                </linearGradient>
+                <linearGradient id="helmetGrad" x1="64" y1="50" x2="136" y2="122" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#D6E4F7" />
+                  <stop offset="100%" stop-color="#A0B8D8" />
+                </linearGradient>
+                <linearGradient id="visorGrad" x1="74" y1="60" x2="126" y2="112" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1E3A6F" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.7" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </section>
+      
+        <!-- ── 3. 3 CARDS VERTICALES ── -->
+        <div class="grid-3" style="margin-bottom:32px; align-items: stretch;">
+      
+          <!-- Card 1: Misiones Diarias (Vertical) -->
+          <div class="card" id="missions-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="card-header" style="margin-bottom: 16px;">
+                <div class="card-title">
+                  <span aria-hidden="true">🎯</span> Misiones Diarias
+                </div>
+                <span class="missions-reset" aria-label="Tiempo para reinicio de misiones">Reinicia en 14h</span>
               </div>
-              <span class="missions-reset" aria-label="Tiempo para reinicio de misiones">Reinicia en 14h</span>
+              <div id="missions-list" aria-label="Lista de misiones"></div>
             </div>
-            <div id="missions-list" aria-label="Lista de misiones">
-              <!-- Renderizado por JS -->
+            <div
+              style="margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 12px; color: var(--text-muted);">Completa para ganar XP</span>
+              <span class="badge badge-primary" id="missions-active-badge" style="font-size: 11px;">0 Activas</span>
             </div>
           </div>
-          <div style="margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 12px; color: var(--text-muted);">Completa para ganar XP</span>
-            <span class="badge badge-primary" style="font-size: 11px;">3 Activas</span>
-          </div>
-        </div>
-
-        <!-- Card 2: Desafío 1vs1 Pendiente (Vertical) -->
-        <div class="card card-highlight" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div class="card-header" style="margin-bottom: 16px;">
-              <div class="card-title" style="color:var(--color-cyan);">
-                <span aria-hidden="true">⚔️</span> Desafío 1vs1 Pendiente
+      
+          <!-- Card 2: Desafío 1vs1 Pendiente (Vertical) -->
+          <div class="card card-highlight" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="card-header" style="margin-bottom: 16px;">
+                <div class="card-title" style="color:var(--color-cyan);">
+                  <span aria-hidden="true">⚔️</span> Desafío 1vs1 Pendiente
+                </div>
+                <span class="badge badge-blue">Asincrónico</span>
               </div>
-              <span class="badge badge-blue">Asincrónico</span>
+      
+              <div style="text-align: center; padding: 20px 0;">
+                <div class="avatar"
+                  style="background:linear-gradient(135deg,#EC4899,#8B5CF6); border-color:rgba(236,72,153,0.4); width: 64px; height: 64px; font-size: 22px; margin: 0 auto 12px;"
+                  aria-label="Avatar de José Dayer">JD</div>
+                <div class="duel-player-name" style="font-size: 17px; font-weight: 800;">José Dayer</div>
+                <div class="duel-player-meta" style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">ELO: 1210 ·
+                  Ronda 2/5</div>
+                <span class="badge badge-gold" style="margin-top: 12px; display: inline-block;">Tu Turno en Matemática</span>
+              </div>
             </div>
-
-            <div style="text-align: center; padding: 20px 0;">
-              <div class="avatar" style="background:linear-gradient(135deg,#EC4899,#8B5CF6); border-color:rgba(236,72,153,0.4); width: 64px; height: 64px; font-size: 22px; margin: 0 auto 12px;" aria-label="Avatar de José Dayer">JD</div>
-              <div class="duel-player-name" style="font-size: 17px; font-weight: 800;">José Dayer</div>
-              <div class="duel-player-meta" style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">ELO: 1210 · Ronda 2/5</div>
-              <span class="badge badge-gold" style="margin-top: 12px; display: inline-block;">Tu Turno en Matemática</span>
-            </div>
+      
+            <a href="trivia.html" class="btn btn-primary" id="btn-jugar-turno"
+              style="width: 100%; justify-content: center; margin-top: 12px;">
+              Jugar turno ⚔️
+            </a>
           </div>
-
-          <a href="trivia.html" class="btn btn-primary" id="btn-jugar-turno" style="width: 100%; justify-content: center; margin-top: 12px;">
-            Jugar turno ⚔️
-          </a>
-        </div>
-
-        <!-- Card 3: Progreso de Nivel (Vertical) -->
-        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div class="card-header" style="margin-bottom: 16px;">
-              <div class="card-title"><span aria-hidden="true">🪐</span> Progreso de Nivel</div>
-              <span class="badge badge-violet">Nivel <span id="level-badge-num">14</span></span>
-            </div>
-
-            <div style="display: flex; flex-direction: column; align-items: center; padding: 10px 0;">
-              <div class="orbit-ring-outer" style="position:relative;width:100px;height:100px;flex-shrink:0; margin-bottom: 14px;" aria-label="Progreso de nivel: 77%">
-                <!-- SVG inline del anillo orbital -->
-                <svg width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Anillo de progreso orbital">
-                  <defs>
-                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#3B82F6"/>
-                      <stop offset="50%" stop-color="#8B5CF6"/>
-                      <stop offset="100%" stop-color="#06B6D4"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="50" cy="50" r="42" transform="rotate(-90 50 50)" fill="none" stroke="#E2E8F0" stroke-width="7"/>
-                  <circle id="orbit-fill" cx="50" cy="50" r="42" transform="rotate(-90 50 50)" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round"
-                    stroke-dasharray="263.9"
-                    stroke-dashoffset="61"/>
-                </svg>
-                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
-                  <span style="font-family:var(--font-heading);font-size:22px;font-weight:800;background:var(--grad-cosmic);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;" id="orbit-level-num">14</span>
-                  <span style="font-size:9px;font-weight:700;color:var(--text-subtle);text-transform:uppercase;letter-spacing:0.5px;">Nivel</span>
+      
+          <!-- Card 3: Progreso de Nivel (Vertical) -->
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="card-header" style="margin-bottom: 16px;">
+                <div class="card-title"><span aria-hidden="true">🪐</span> Progreso de Nivel</div>
+                <span class="badge badge-violet">Nivel <span id="level-badge-num">14</span></span>
+              </div>
+      
+              <div style="display: flex; flex-direction: column; align-items: center; padding: 10px 0;">
+                <div class="orbit-ring-outer"
+                  style="position:relative;width:100px;height:100px;flex-shrink:0; margin-bottom: 14px;"
+                  aria-label="Progreso de nivel: 77%">
+                  <svg width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Anillo de progreso orbital">
+                    <defs>
+                      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#3B82F6" />
+                        <stop offset="50%" stop-color="#8B5CF6" />
+                        <stop offset="100%" stop-color="#06B6D4" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="42" transform="rotate(-90 50 50)" fill="none" stroke="#E2E8F0"
+                      stroke-width="7" />
+                    <circle id="orbit-fill" cx="50" cy="50" r="42" transform="rotate(-90 50 50)" fill="none"
+                      stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.9"
+                      stroke-dashoffset="61" />
+                  </svg>
+                  <div
+                    style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
+                    <span
+                      style="font-family:var(--font-heading);font-size:22px;font-weight:800;background:var(--grad-cosmic);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;"
+                      id="orbit-level-num">14</span>
+                    <span
+                      style="font-size:9px;font-weight:700;color:var(--text-subtle);text-transform:uppercase;letter-spacing:0.5px;">Nivel</span>
+                  </div>
+                </div>
+      
+                <div style="text-align: center; width: 100%;">
+                  <div class="level-name" id="level-rank-title"
+                    style="font-size: 15px; font-weight: 700; color: var(--text-heading);">Especialista Plata III</div>
+                  <div class="progress-track" style="margin: 10px 0 6px;" aria-label="Barra de XP">
+                    <div class="progress-fill progress-cosmic" id="xp-bar" style="width:77%;"></div>
+                  </div>
+                  <div class="level-xp-row"
+                    style="font-size: 12px; display: flex; justify-content: space-between; color: var(--text-muted);">
+                    <span><strong id="xp-current" style="color:var(--text-heading);">3.850</strong> XP</span>
+                    <span id="xp-next">5.000 XP meta</span>
+                  </div>
                 </div>
               </div>
-
-              <div style="text-align: center; width: 100%;">
-                <div class="level-name" style="font-size: 15px; font-weight: 700; color: var(--text-heading);">Especialista Plata III</div>
-                <div class="progress-track" style="margin: 10px 0 6px;" aria-label="Barra de XP">
-                  <div class="progress-fill progress-cosmic" id="xp-bar" style="width:77%;"></div>
-                </div>
-                <div class="level-xp-row" style="font-size: 12px; display: flex; justify-content: space-between; color: var(--text-muted);">
-                  <span><strong id="xp-current" style="color:var(--text-heading);">3.850</strong> XP</span>
-                  <span id="xp-next">5.000 XP meta</span>
-                </div>
-              </div>
+            </div>
+      
+            <div style="margin-top: 12px; border-top: 1px solid var(--border-color); padding-top: 10px; text-align: center;">
+              <span id="xp-remaining-label" style="font-size: 11px; color: var(--text-subtle);">Faltan 1.150 XP para Nivel
+                15</span>
             </div>
           </div>
-
-          <div style="margin-top: 12px; border-top: 1px solid var(--border-color); padding-top: 10px; text-align: center;">
-            <span style="font-size: 11px; color: var(--text-subtle);">Faltan 1.150 XP para Nivel 15</span>
+      
+        </div><!-- /grid-3 -->
+      
+        <!-- ── 4. DIAGNÓSTICO DE BRECHAS Y REPASO DESTACADO (CUR 15 & CUR 16) ── -->
+        <div class="card card-highlight"
+          style="margin-bottom: 32px; border: 1.5px solid var(--primary); background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(6, 182, 212, 0.06)); padding: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;">
+            <div style="max-width: 660px;">
+              <span class="badge badge-gold" style="margin-bottom: 8px;">📊 CUR 15 &amp; CUR 16 · Diagnóstico y Repaso
+                Automático</span>
+              <h2 class="card-title" style="font-size: 21px; margin: 0 0 6px;">Analítica de Rendimiento, Brechas y Refuerzo
+              </h2>
+              <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                Compará tu dominio por unidad frente a la media comunitaria, detectá brechas y generá un cuestionario de
+                repaso automático para reforzar los temas pendientes.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="analitica.html" class="btn btn-primary">
+                Abrir Analítica y Repaso →
+              </a>
+            </div>
           </div>
         </div>
-
-      </div><!-- /grid-3 -->
-
-      <!-- ── 5. ACTIVIDAD RECIENTE ── -->
-      <div class="section-header">
-        <h2 class="section-title">Actividad Reciente</h2>
-        <a href="#" class="section-link">Ver todo →</a>
-      </div>
-
-      <div class="card" id="activity-card">
-        <div id="activity-list" aria-label="Actividad reciente del estudiante">
-          <div class="activity-item">
-            <div class="activity-dot success" aria-hidden="true">✅</div>
-            <div class="activity-text">Completaste la misión <em>"Procesar 1 apunte con IA"</em></div>
-            <span class="activity-xp">+150 XP</span>
-            <span class="activity-time">Hace 1h</span>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot blue" aria-hidden="true">📖</div>
-            <div class="activity-text">Estudiaste el nodo <em>"Derivadas Parciales"</em> en el Roadmap</div>
-            <span class="activity-xp">+100 XP</span>
-            <span class="activity-time">Hace 3h</span>
-          </div>
-          <div class="activity-item">
-            <div class="activity-dot gold" aria-hidden="true">⚔️</div>
-            <div class="activity-text">Ganaste una ronda de Trivia 1vs1 contra <em>Francisca G.</em></div>
-            <span class="activity-xp">+200 XP</span>
-            <span class="activity-time">Ayer</span>
+      
+        <!-- ── 5. ACTIVIDAD RECIENTE ── -->
+        <div class="section-header">
+          <h2 class="section-title">Actividad Reciente</h2>
+          <a href="#activity-card" class="section-link" id="toggle-activity-btn" onclick="toggleMoreActivity(event)">Ver todo
+            →</a>
+        </div>
+      
+        <div class="card" id="activity-card">
+          <div id="activity-list" aria-label="Actividad reciente del estudiante">
+            <div class="activity-item">
+              <div class="activity-dot success" aria-hidden="true">✅</div>
+              <div class="activity-text">Completaste la misión <em>"Procesar 1 apunte con IA"</em></div>
+              <span class="activity-xp">+150 XP</span>
+              <span class="activity-time">Hace 1h</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot blue" aria-hidden="true">📖</div>
+              <div class="activity-text">Estudiaste el nodo <em>"Derivadas Parciales"</em> en el Roadmap</div>
+              <span class="activity-xp">+100 XP</span>
+              <span class="activity-time">Hace 3h</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot gold" aria-hidden="true">⚔️</div>
+              <div class="activity-text">Ganaste una ronda de Trivia 1vs1 contra <em>Francisca G.</em></div>
+              <span class="activity-xp">+200 XP</span>
+              <span class="activity-time">Ayer</span>
+            </div>
           </div>
         </div>
-      </div>
+      
+      </main>
+    </div><!-- /main-wrapper -->
+  </div><!-- /app-container -->
 
-    </main>
-  </div><!-- /main-wrapper -->
-</div><!-- /app-container -->
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-<!-- Toast Container -->
-<div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script>
+    const defaultFallbackMissions = [
+      { id: 1, title: 'Procesar 1 apunte con IA', xp: 150, coins: 40, completed: false },
+      { id: 2, title: 'Completar 1 duelo de Trivia 1vs1', xp: 200, coins: 60, completed: false },
+      { id: 3, title: 'Avanzar 1 nodo en tu Roadmap', xp: 120, coins: 35, completed: false }
+    ];
 
-<script src="assets/js/state.js"></script>
-<script src="assets/js/navigation.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const state = window.SmartState.data;
-  const u = state.user;
+    function deduplicateStatChips() {
+      const hud = document.getElementById('stats-hud');
+      if (!hud) return;
+      const seenLabels = new Set();
+      hud.querySelectorAll('.stat-chip').forEach((chip) => {
+        const lbl = (chip.querySelector('.stat-chip-lbl')?.textContent || '').trim().toLowerCase();
+        if (!lbl) return;
+        if (seenLabels.has(lbl)) {
+          chip.remove();
+        } else {
+          seenLabels.add(lbl);
+        }
+      });
+    }
 
-  // Populate user info
-  document.getElementById('user-display-name').textContent = u.name;
-  document.getElementById('user-display-rank').textContent = `Plan ${u.plan}`;
-  document.getElementById('user-avatar-badge').textContent = u.avatar || 'MB';
+    document.addEventListener("DOMContentLoaded", () => {
+      deduplicateStatChips();
 
-  // Hero greeting
-  const firstName = u.name.split(' ')[0];
-  document.getElementById('hero-greeting-name').innerHTML = `Hola, ${firstName} 👋`;
+      const state = window.SmartState?.data || {};
+      const u = state.user || {
+        name: 'Milton Borsato',
+        plan: 'Freemium',
+        avatar: 'MB',
+        streakDays: 7,
+        elo: 1240,
+        rankTitle: 'Plata II',
+        xp: 3850,
+        nextLevelXp: 5000,
+        level: 14,
+        coins: 450,
+        academicLevel: 'Universitario'
+      };
 
-  // Stats HUD
-  document.getElementById('stat-streak').textContent = u.streakDays;
-  document.getElementById('stat-elo').textContent = u.elo.toLocaleString('es-AR');
-  document.getElementById('stat-xp').textContent = u.xp.toLocaleString('es-AR');
-  document.getElementById('stat-level').textContent = u.level;
-  document.getElementById('stat-coins').textContent = u.coins.toLocaleString('es-AR');
-  const acadEl = document.getElementById('stat-academic-level');
-  if (acadEl) acadEl.textContent = u.academicLevel || 'Universitario';
+      if (!Array.isArray(state.missions) || state.missions.length === 0) {
+        state.missions = defaultFallbackMissions.map(m => ({ ...m }));
+      }
 
-  // Level / Orbit ring
-  document.getElementById('level-badge-num').textContent = u.level;
-  document.getElementById('orbit-level-num').textContent = u.level;
-  document.getElementById('xp-current').textContent = u.xp.toLocaleString('es-AR');
-  document.getElementById('xp-next').textContent = `${u.nextLevelXp.toLocaleString('es-AR')} XP meta`;
+      document.getElementById('user-display-name').textContent = u.name;
+      document.getElementById('user-display-rank').textContent = `Plan ${u.plan}`;
+      document.getElementById('user-avatar-badge').textContent = u.avatar || 'MB';
 
-  const pct = Math.min(u.xp / u.nextLevelXp, 1);
-  const circ = 2 * Math.PI * 42;
-  document.getElementById('orbit-fill').setAttribute('stroke-dashoffset', circ * (1 - pct));
-  document.getElementById('xp-bar').style.width = `${pct * 100}%`;
+      const firstName = u.name.split(' ')[0];
+      document.getElementById('hero-greeting-name').innerHTML = `Hola, ${firstName} 👋`;
+      const streakSub = document.getElementById('hero-streak-sub');
+      if (streakSub) {
+        streakSub.innerHTML = `Estás en racha de <strong style="color:#fff;">${u.streakDays} días</strong>. Tu próxima misión te espera.`;
+      }
 
-  // Missions
-  renderMissions(state.missions);
-});
+      document.getElementById('stat-streak').textContent = u.streakDays;
+      document.getElementById('stat-elo').textContent = u.elo.toLocaleString('es-AR');
+      const rankLabel = document.getElementById('stat-rank-label');
+      if (rankLabel && u.rankTitle) {
+        rankLabel.textContent = `ELO · ${u.rankTitle}`;
+      }
+      document.getElementById('stat-xp').textContent = u.xp.toLocaleString('es-AR');
+      document.getElementById('stat-level').textContent = u.level;
+      document.getElementById('stat-coins').textContent = u.coins.toLocaleString('es-AR');
+      const acadEl = document.getElementById('stat-academic-level');
+      if (acadEl) acadEl.textContent = u.academicLevel || 'Universitario';
 
-function renderMissions(missions) {
-  const icons = ['blue', 'violet', 'gold'];
-  const emojis = ['✨', '⚔️', '🗺️'];
-  const container = document.getElementById('missions-list');
-  container.innerHTML = missions.map((m, i) => `
-    <div class="mission-item ${m.completed ? 'completed' : ''}" id="mission-${m.id}" onclick="toggleMission(${m.id})" role="button" tabindex="0" aria-label="${m.title}${m.completed ? ' — Completada' : ''}">
-      <div class="mission-left">
-        <div class="mission-icon-wrap ${icons[i % icons.length]}" aria-hidden="true">${emojis[i % emojis.length]}</div>
-        <div>
-          <div class="mission-name ${m.completed ? 'done' : ''}">${m.title}</div>
-          <div class="mission-rewards">+<strong>${m.xp} XP</strong> · +${m.coins} Pts</div>
+      updateLevelProgressUI(u);
+      renderMissions(state.missions);
+    });
+
+    function updateLevelProgressUI(u) {
+      const nextXp = u.nextLevelXp || 5000;
+      const remaining = Math.max(0, nextXp - u.xp);
+
+      document.getElementById('level-badge-num').textContent = u.level;
+      document.getElementById('orbit-level-num').textContent = u.level;
+      document.getElementById('xp-current').textContent = u.xp.toLocaleString('es-AR');
+      document.getElementById('xp-next').textContent = `${nextXp.toLocaleString('es-AR')} XP meta`;
+
+      const rankTitleEl = document.getElementById('level-rank-title');
+      if (rankTitleEl && u.rankTitle) {
+        rankTitleEl.textContent = u.rankTitle;
+      }
+
+      const remainingLabel = document.getElementById('xp-remaining-label');
+      if (remainingLabel) {
+        remainingLabel.textContent = `Faltan ${remaining.toLocaleString('es-AR')} XP para Nivel ${u.level + 1}`;
+      }
+
+      const pct = Math.min(u.xp / nextXp, 1);
+      const circ = 2 * Math.PI * 42;
+      document.getElementById('orbit-fill').setAttribute('stroke-dashoffset', circ * (1 - pct));
+      document.getElementById('xp-bar').style.width = `${pct * 100}%`;
+    }
+
+    function renderMissions(missions) {
+      const list = Array.isArray(missions) && missions.length > 0 ? missions : defaultFallbackMissions;
+      const icons = ['blue', 'violet', 'gold'];
+      const emojis = ['✨', '⚔️', '🗺️'];
+      const container = document.getElementById('missions-list');
+      const pendingCount = list.filter(m => !m.completed).length;
+      const badgeEl = document.getElementById('missions-active-badge');
+      if (badgeEl) {
+        badgeEl.textContent = `${pendingCount} ${pendingCount === 1 ? 'Activa' : 'Activas'}`;
+      }
+
+      container.innerHTML = list.map((m, i) => `
+      <div class="mission-item ${m.completed ? 'completed' : ''}" id="mission-${m.id}" onclick="toggleMission(${m.id})" role="button" tabindex="0" aria-label="${m.title}${m.completed ? ' — Completada' : ''}">
+        <div class="mission-left">
+          <div class="mission-icon-wrap ${icons[i % icons.length]}" aria-hidden="true">${emojis[i % emojis.length]}</div>
+          <div>
+            <div class="mission-name ${m.completed ? 'done' : ''}">${m.title}</div>
+            <div class="mission-rewards">+<strong>${m.xp} XP</strong> · +${m.coins} Pts</div>
+          </div>
+        </div>
+        <div class="mission-check ${m.completed ? 'done' : ''}" aria-hidden="true">
+          ${m.completed ? '✓' : ''}
         </div>
       </div>
-      <div class="mission-check ${m.completed ? 'done' : ''}" aria-hidden="true">
-        ${m.completed ? '✓' : ''}
-      </div>
-    </div>
-  `).join('');
-}
+    `).join('');
+    }
 
-function toggleMission(id) {
-  const mission = window.SmartState.data.missions.find(m => m.id === id);
-  if (mission && !mission.completed) {
-    mission.completed = true;
-    window.SmartState.addXp(mission.xp);
-    window.SmartState.addCoins(mission.coins);
-    window.SmartState.save();
-    renderMissions(window.SmartState.data.missions);
-    window.SmartEduUI.showToast(`¡Misión completada! +${mission.xp} XP ganados 🎉`);
-    // Actualizar stats HUD
-    const u = window.SmartState.data.user;
-    document.getElementById('stat-xp').textContent = u.xp.toLocaleString('es-AR');
-    document.getElementById('stat-coins').textContent = u.coins.toLocaleString('es-AR');
-  }
-}
-</script>
+    function toggleMission(id) {
+      const missions = window.SmartState?.data?.missions || defaultFallbackMissions;
+      const mission = missions.find(m => m.id === id);
+      if (mission && !mission.completed) {
+        mission.completed = true;
+        window.SmartState?.addXp?.(mission.xp);
+        window.SmartState?.addCoins?.(mission.coins);
+        window.SmartState?.save?.();
+        renderMissions(missions);
+        window.SmartEduUI?.showToast(`¡Misión completada! +${mission.xp} XP ganados 🎉`);
+
+        const u = window.SmartState?.data?.user;
+        if (u) {
+          document.getElementById('stat-xp').textContent = u.xp.toLocaleString('es-AR');
+          document.getElementById('stat-coins').textContent = u.coins.toLocaleString('es-AR');
+          updateLevelProgressUI(u);
+        }
+      }
+    }
+
+    let showingAllActivity = false;
+
+    function toggleMoreActivity(e) {
+      e.preventDefault();
+      const list = document.getElementById('activity-list');
+      const btn = document.getElementById('toggle-activity-btn');
+      if (!list || !btn) return;
+
+      showingAllActivity = !showingAllActivity;
+
+      if (showingAllActivity) {
+        const extraItem = document.createElement('div');
+        extraItem.className = 'activity-item';
+        extraItem.id = 'extra-activity-item';
+        extraItem.innerHTML = `
+        <div class="activity-dot violet" aria-hidden="true">🧪</div>
+        <div class="activity-text">Completaste un repaso en <em>"Sustitución Trigonométrica"</em></div>
+        <span class="activity-xp">+100 XP</span>
+        <span class="activity-time">Hace 2 días</span>
+      `;
+        list.appendChild(extraItem);
+        btn.textContent = 'Ver menos ↑';
+      } else {
+        document.getElementById('extra-activity-item')?.remove();
+        btn.textContent = 'Ver todo →';
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/aula.js"></script>
 </body>
+
 </html>

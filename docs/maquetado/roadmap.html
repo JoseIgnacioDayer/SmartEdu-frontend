@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,63 +9,53 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/aula.css">
 </head>
+
 <body>
 
   <div class="app-container">
-    
+
     <!-- App Shell Sidebar (populated by navigation.js) -->
     <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
 
     <!-- Main Content -->
     <div class="main-wrapper">
-      
+
       <!-- Topbar -->
       <header class="topbar">
         <div class="topbar-title">
-          <span style="font-size:20px;" aria-hidden="true">🗺️</span>
-          <h1>Roadmap Adaptativo</h1>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <!-- View Toggle Pills -->
-          <div style="display:flex;background:rgba(0,0,0,0.25);border-radius:var(--radius-full);padding:3px;border:1px solid var(--border-color);">
-            <button id="btn-view-lobby" class="btn btn-sm" style="background:var(--primary);color:#fff;border-radius:var(--radius-full);padding:5px 14px;font-size:12px;" onclick="showRoadmapView('lobby')">
-              Mis Roadmaps
-            </button>
-            <button id="btn-view-detail" class="btn btn-ghost btn-sm" style="color:var(--text-muted);border-radius:var(--radius-full);padding:5px 14px;font-size:12px;" onclick="showRoadmapView('detail')">
-              Detalle de Ruta
-            </button>
-          </div>
-          <span class="badge badge-violet" id="top-progress-badge">65% dominado</span>
+          <h1 id="topbar-roadmap-title">🗺️ Roadmap Adaptativo</h1>
         </div>
       </header>
 
       <!-- Main Body Content -->
       <main class="content-body">
-        
+
         <!-- ══════════════════════════════════════════════
-             VISTA 1: PRE-PESTAÑA / MIS ROADMAPS (LOBBY DE CÍRCULOS)
+             VISTA 1: MIS ROADMAPS (LOBBY DE CÍRCULOS)
         ══════════════════════════════════════════════ -->
         <div id="view-roadmaps-lobby">
           <div class="card" style="margin-bottom: 24px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
               <div>
-                <span class="badge badge-primary" style="margin-bottom: 6px;">Tus Rutas Activas</span>
+                <span class="badge badge-primary" style="margin-bottom: 6px;">CUR 4 – CUR 7</span>
                 <h2 class="card-title" style="font-size: 22px;">Mis Roadmaps de Aprendizaje</h2>
                 <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">
-                  Visualizá tu progreso en cada materia. Seleccioná una para explorar sus nodos o agregá un nuevo roadmap con IA.
+                  Elegí una materia para ver sus nodos y materiales, o creá una ruta nueva.
                 </p>
               </div>
 
-              <button class="btn btn-accent" onclick="window.SmartEduUI.openModal('modal-new-roadmap')">
-                ✨ + Nuevo Roadmap con IA
+              <button type="button" class="btn btn-primary" onclick="window.SmartEduUI.openModal('modal-new-roadmap')">
+                + Crear Roadmap
               </button>
             </div>
           </div>
 
           <!-- Grid de Círculos de Progreso -->
-          <div id="roadmaps-circles-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; margin-bottom: 32px;">
-            <!-- Renderizado dinámico por JS (Círculos SVG + Tarjeta +) -->
+          <div id="roadmaps-circles-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; margin-bottom: 32px;">
+            <!-- Renderizado dinámico por JS -->
           </div>
         </div>
 
@@ -72,74 +63,92 @@
              VISTA 2: DETALLE DEL ROADMAP (ÁRBOL DE NODOS)
         ══════════════════════════════════════════════ -->
         <div id="view-roadmap-detail" style="display: none;">
-          
-          <!-- Controls Header: Subject Selector & Actions -->
+
+          <!-- Controls Header -->
           <div class="card" style="margin-bottom: 24px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <button class="btn btn-secondary btn-sm" onclick="showRoadmapView('lobby')">
+            <div
+              style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+              <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="showRoadmapView('lobby')">
                   ← Volver a Mis Roadmaps
                 </button>
                 <div>
-                  <span class="badge badge-primary" style="margin-bottom: 4px;">Ruta Activa Calibrada por IA</span>
-                  <h2 class="card-title" id="detail-roadmap-title" style="font-size: 20px;">Matemática Superior - Integrales & Derivadas</h2>
+                  <h2 class="card-title" id="detail-roadmap-title" style="font-size: 20px;">Matemática Superior -
+                    Integrales &amp; Derivadas</h2>
                 </div>
               </div>
 
-              <div style="display: flex; gap: 10px;">
-                <button class="btn btn-secondary" onclick="window.SmartEduUI.openModal('modal-diagnostic')">
-                  📝 Test Diagnóstico
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" style="justify-content: center;"
+                  onclick="window.SmartEduUI.openModal('modal-diagnostic')">
+                  Diagnóstico
                 </button>
-                <button class="btn btn-accent" onclick="recalibrateRoadmap()">
-                  🔄 Recalibrar con IA
+                <button type="button" class="btn btn-primary btn-sm" onclick="recalibrateRoadmap()">
+                  Recalibrar Ruta
                 </button>
               </div>
             </div>
           </div>
 
           <!-- Interactive Node Tree (CUR 6) -->
-          <div class="card" style="min-height: 520px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;">
-            <div style="position:absolute;top:20px;left:24px;display:flex;align-items:center;gap:10px;">
-              <span style="font-size:13px;color:var(--text-muted);">Dominio global:</span>
-              <strong style="color:var(--color-success);font-size:14px;" id="detail-dominio-pct">65%</strong>
+          <div class="card"
+            style="min-height: 500px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;">
+            <div style="position:absolute;top:20px;left:24px;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:var(--radius-md);background:rgba(16, 185, 129, 0.12);border:1px solid rgba(16, 185, 129, 0.4);">
+              <span style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;">Dominio de la ruta</span>
+              <div style="width:84px;height:7px;border-radius:999px;background:rgba(255,255,255,0.12);overflow:hidden;">
+                <div id="detail-dominio-bar" style="width:65%;height:100%;background:var(--color-success);border-radius:999px;transition:width 0.3s ease;"></div>
+              </div>
+              <strong style="color:var(--color-success);font-size:16px;font-weight:800;" id="detail-dominio-pct">65%</strong>
             </div>
             <div style="position:absolute;top:20px;right:24px;">
-              <span class="badge badge-gold">⭐ En progreso</span>
+              <span class="badge badge-gold">En progreso</span>
             </div>
 
             <!-- Mapa de Constelaciones de Nodos -->
-            <div class="constellation-area" id="constellation-nodes-container" aria-label="Mapa de aprendizaje del Roadmap">
+            <div class="constellation-area" id="constellation-nodes-container"
+              aria-label="Mapa de aprendizaje del Roadmap">
 
               <div class="constellation-node-wrap">
-                <div class="constellation-node completed" onclick="openMaterialDrawer('Límites Continuos','Completado (100% dominio)', 'n1')" role="button" tabindex="0" aria-label="Límites Continuos — Completado">✓
+                <div class="constellation-node completed"
+                  onclick="openMaterialDrawer('Límites Continuos','Completado (100% dominio)', 'n1')" role="button"
+                  tabindex="0" aria-label="Límites Continuos — Completado">✓
                   <span class="node-label">1. Límites Continuos</span>
                 </div>
                 <div class="constellation-connector completed"></div>
               </div>
 
               <div class="constellation-node-wrap">
-                <div class="constellation-node completed" onclick="openMaterialDrawer('Derivadas Parciales','Completado (92% dominio)', 'n2')" role="button" tabindex="0" aria-label="Derivadas Parciales — Completado">✓
+                <div class="constellation-node completed"
+                  onclick="openMaterialDrawer('Derivadas Parciales','Completado (92% dominio)', 'n2')" role="button"
+                  tabindex="0" aria-label="Derivadas Parciales — Completado">✓
                   <span class="node-label">2. Derivadas Parciales</span>
                 </div>
                 <div class="constellation-connector completed"></div>
               </div>
 
               <div class="constellation-node-wrap">
-                <div class="constellation-node active" onclick="openMaterialDrawer('Integrales Indefinidas','En Progreso', 'n3')" role="button" tabindex="0" aria-label="Integrales Indefinidas — Nodo actual">⚡
-                  <span class="node-label" style="color:var(--color-blue);font-weight:800;">3. Integrales Indefinidas</span>
+                <div class="constellation-node active"
+                  onclick="openMaterialDrawer('Integrales Indefinidas','En Progreso', 'n3')" role="button" tabindex="0"
+                  aria-label="Integrales Indefinidas — Nodo actual">⚡
+                  <span class="node-label" style="color:var(--color-blue);font-weight:800;">3. Integrales
+                    Indefinidas</span>
                 </div>
                 <div class="constellation-connector"></div>
               </div>
 
               <div class="constellation-node-wrap">
-                <div class="constellation-node locked" onclick="openMaterialDrawer('Sustitución Trigonométrica','Bloqueado', 'n4')" role="button" tabindex="0" aria-label="Sustitución Trigonométrica — Bloqueado">🔒
+                <div class="constellation-node locked"
+                  onclick="openMaterialDrawer('Sustitución Trigonométrica','Bloqueado', 'n4')" role="button"
+                  tabindex="0" aria-label="Sustitución Trigonométrica — Bloqueado">🔒
                   <span class="node-label">4. Sust. Trigonométrica</span>
                 </div>
                 <div class="constellation-connector"></div>
               </div>
 
               <div class="constellation-node-wrap">
-                <div class="constellation-node locked" onclick="openMaterialDrawer('Ecuaciones Diferenciales','Bloqueado', 'n5')" role="button" tabindex="0" aria-label="Ecuaciones Diferenciales — Bloqueado">🔒
+                <div class="constellation-node locked"
+                  onclick="openMaterialDrawer('Ecuaciones Diferenciales','Bloqueado', 'n5')" role="button" tabindex="0"
+                  aria-label="Ecuaciones Diferenciales — Bloqueado">🔒
                   <span class="node-label">5. Ecuaciones Diferenciales</span>
                 </div>
               </div>
@@ -154,44 +163,32 @@
 
   </div>
 
-  <!-- Modal 1: Nuevo Roadmap Popup -->
+  <!-- Modal 1: Nuevo Roadmap (Simple y directo) -->
   <div class="modal-overlay" id="modal-new-roadmap">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 class="modal-title">🗺️ Crear Nuevo Roadmap Adaptativo</h3>
-        <button class="modal-close">&times;</button>
+        <h3 class="modal-title">Nuevo Roadmap</h3>
+        <button type="button" class="modal-close">&times;</button>
       </div>
 
-      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
-        Ingresá la materia o disciplina que deseas aprender. La IA diseñará un grafo adaptativo de prerrequisitos conceptuales.
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 18px;">
+        Ingresá la materia o tema principal para armar tu ruta de estudio.
       </p>
 
       <div class="form-group">
-        <label class="form-label">Nombre de la Materia / Contenido</label>
-        <input type="text" id="new-roadmap-title" class="form-input" placeholder="Ej: Inteligencia Artificial, Bioquímica, Historia Argentina" value="Inteligencia Artificial & Machine Learning">
+        <label class="form-label" for="new-roadmap-title">Materia o Tema</label>
+        <input type="text" id="new-roadmap-title" class="form-input" placeholder="Ej: Física II, Álgebra, Programación">
       </div>
 
       <div class="form-group">
-        <label class="form-label">Subtítulo o Especialidad</label>
-        <input type="text" id="new-roadmap-sub" class="form-input" placeholder="Ej: Redes Neuronales y NLP" value="Redes Neuronales y Modelos Predictivos">
+        <label class="form-label" for="new-roadmap-syllabus">Temas clave (opcional)</label>
+        <textarea id="new-roadmap-syllabus" class="form-input" rows="2"
+          placeholder="Ej: Cinemática, Dinámica, Energía..."></textarea>
       </div>
 
-      <div class="form-group">
-        <label class="form-label">Nivel Académico</label>
-        <select id="new-roadmap-level" class="form-select">
-          <option value="Secundario">Secundario (Introductorio)</option>
-          <option value="Universitario" selected>Universitario / Terciario (Riguroso)</option>
-          <option value="Profesional">Especialización Profesional</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Programa de Estudio o Temas Clave (Opcional)</label>
-        <textarea id="new-roadmap-syllabus" class="form-input" rows="3" placeholder="Pega el programa de tu materia o temas a incluir...">1. Regresión Lineal, 2. Descenso de Gradiente, 3. Perceptrón Multicapa, 4. Transformers</textarea>
-      </div>
-
-      <button class="btn btn-accent" style="width: 100%; justify-content: center; font-weight: 700;" onclick="createNewRoadmap()">
-        🚀 Generar Ruta con IA (+50 XP)
+      <button type="button" class="btn btn-primary" style="width: 100%; justify-content: center;"
+        onclick="createNewRoadmap()">
+        Crear Ruta
       </button>
     </div>
   </div>
@@ -200,71 +197,78 @@
   <div class="modal-overlay" id="modal-diagnostic">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 class="modal-title">📝 Test Diagnóstico Adaptativo Inicial</h3>
-        <button class="modal-close">&times;</button>
+        <h3 class="modal-title">Test Diagnóstico</h3>
+        <button type="button" class="modal-close">&times;</button>
       </div>
 
-      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
-        Evaluaremos tus conocimientos previos para saltar nodos básicos si corresponde.
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 18px;">
+        Respondé esta pregunta inicial para calibrar tu punto de partida en la ruta.
       </p>
 
       <div class="form-group">
-        <label class="form-label">Pregunta Diagnóstica 1: ¿Cuál es el límite cuando x→0 de (sin x)/x?</label>
+        <label class="form-label">¿Cuál es el límite cuando x→0 de (sin x)/x?</label>
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
-          <label style="font-size: 14px; cursor: pointer;"><input type="radio" name="diag" value="1"> 1 (Correcto)</label>
+          <label style="font-size: 14px; cursor: pointer;"><input type="radio" name="diag" value="1"> 1</label>
           <label style="font-size: 14px; cursor: pointer;"><input type="radio" name="diag" value="0"> 0</label>
           <label style="font-size: 14px; cursor: pointer;"><input type="radio" name="diag" value="inf"> Infinito</label>
         </div>
       </div>
 
-      <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="submitDiagnostic()">
-        Enviar Diagnóstico & Ajustar Ruta 🚀
+      <button type="button" class="btn btn-primary" style="width: 100%; justify-content: center;"
+        onclick="submitDiagnostic()">
+        Enviar y Calibrar
       </button>
     </div>
   </div>
 
-  <!-- Modal 3: Drawer / Modal: Recommended Materials (CUR 7) -->
+  <!-- Modal 3: Recommended Materials (CUR 7) -->
   <div class="modal-overlay" id="modal-materials">
     <div class="modal-content">
       <div class="modal-header">
         <h3 class="modal-title" id="drawer-node-title">Integrales Indefinidas</h3>
-        <button class="modal-close">&times;</button>
+        <button type="button" class="modal-close">&times;</button>
       </div>
 
       <span class="badge badge-primary" id="drawer-node-status" style="margin-bottom: 16px;">En Progreso</span>
-      
-      <!-- CTA Principal: Rendir Examen del Nodo -->
-      <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(99, 102, 241, 0.1)); border: 1px solid var(--xp-gold); border-radius: var(--radius-md); padding: 16px; margin-bottom: 20px; text-align: center;">
-        <h4 style="font-size: 15px; font-weight: 800; color: var(--xp-gold); margin-bottom: 4px;">🎯 Evaluación del Nodo</h4>
+
+      <div
+        style="background: rgba(99, 102, 241, 0.08); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 16px; margin-bottom: 20px;">
+        <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 4px;">Evaluación del Nodo</h4>
         <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
-          Rendí el examen sobre este tema para acreditar tu conocimiento y desbloquear el siguiente nodo en tu ruta.
+          Completá la evaluación rápida para acreditar este tema y sumar +200 XP.
         </p>
-        <button class="btn btn-gold" style="width: 100%; justify-content: center; font-weight: 700;" onclick="openNodeExamFromDrawer()">
-          📝 Rendir Examen de este Nodo (+200 XP)
+        <button type="button" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;"
+          onclick="openNodeExamFromDrawer()">
+          Rendir Examen del Nodo (+200 XP)
         </button>
       </div>
 
-      <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--secondary);">📚 Materiales Personalizados Recomendados por IA</h4>
+      <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--secondary);">Materiales
+        Recomendados</h4>
 
       <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
-        <div style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: var(--radius-md); border-left: 3px solid #FF0000; display: flex; align-items: center; gap: 12px;">
-          <span style="font-size: 24px;">▶️</span>
+        <div
+          style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: var(--radius-md); border-left: 3px solid var(--primary); display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 20px;">▶️</span>
           <div>
-            <div style="font-weight: 700; font-size: 13px;">Video Explicativo: Regla de Integración por Partes (12 min)</div>
-            <div style="font-size: 11px; color: var(--text-subtle);">Recomendado para afianzar conceptos clave.</div>
+            <div style="font-weight: 700; font-size: 13px;">Video Explicativo: Regla de Integración por Partes (12 min)
+            </div>
+            <div style="font-size: 11px; color: var(--text-subtle);">Repaso guiado del concepto.</div>
           </div>
         </div>
 
-        <div style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: var(--radius-md); border-left: 3px solid var(--primary); display: flex; align-items: center; gap: 12px;">
-          <span style="font-size: 24px;">📄</span>
+        <div
+          style="padding: 12px; background: rgba(0,0,0,0.3); border-radius: var(--radius-md); border-left: 3px solid var(--secondary); display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 20px;">📄</span>
           <div>
             <div style="font-weight: 700; font-size: 13px;">Guía Resumida: Tabla de Integrales Inmediatas</div>
-            <div style="font-size: 11px; color: var(--text-subtle);">Lectura recomendada de 5 minutos.</div>
+            <div style="font-size: 11px; color: var(--text-subtle);">Lectura breve de 5 minutos.</div>
           </div>
         </div>
       </div>
 
-      <button class="btn btn-secondary" style="width: 100%; justify-content: center;" onclick="window.SmartEduUI.closeModal('modal-materials')">
+      <button type="button" class="btn btn-ghost" style="width: 100%; justify-content: center;"
+        onclick="window.SmartEduUI.closeModal('modal-materials')">
         Cerrar
       </button>
     </div>
@@ -274,27 +278,28 @@
   <div class="modal-overlay" id="modal-node-exam">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 class="modal-title" id="node-exam-title">📝 Examen del Nodo: Integrales Indefinidas</h3>
-        <button class="modal-close">&times;</button>
+        <h3 class="modal-title" id="node-exam-title">Examen del Nodo: Integrales Indefinidas</h3>
+        <button type="button" class="modal-close">&times;</button>
       </div>
 
-      <span class="badge badge-gold" style="margin-bottom: 14px;">Evaluación de Dominio Conceptual</span>
-      
       <p id="node-exam-question" style="font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 16px;">
         ¿Cuál es el valor de la integral ∫ (2x + 5) dx?
       </p>
 
       <div id="node-exam-options" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
-        <div class="option-btn" onclick="checkNodeExamAnswer(this, true, 0)">A) x² + 5x + C</div>
-        <div class="option-btn" onclick="checkNodeExamAnswer(this, false, 1)">B) 2x² + 5 + C</div>
-        <div class="option-btn" onclick="checkNodeExamAnswer(this, false, 2)">C) 2 + C</div>
-        <div class="option-btn" onclick="checkNodeExamAnswer(this, false, 3)">D) x² + C</div>
+        <div class="option-btn" onclick="checkNodeExamAnswer(this, true)">A) x² + 5x + C</div>
+        <div class="option-btn" onclick="checkNodeExamAnswer(this, false)">B) 2x² + 5 + C</div>
+        <div class="option-btn" onclick="checkNodeExamAnswer(this, false)">C) 2 + C</div>
+        <div class="option-btn" onclick="checkNodeExamAnswer(this, false)">D) x² + C</div>
       </div>
 
-      <div id="node-exam-feedback" style="display: none; padding: 12px 16px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 16px;"></div>
+      <div id="node-exam-feedback"
+        style="display: none; padding: 12px 16px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 16px;">
+      </div>
 
-      <button id="btn-node-exam-finish" class="btn btn-primary" style="width: 100%; justify-content: center; display: none;" onclick="finishNodeExam()">
-        ¡Completar y Guardar Progreso! 🏆
+      <button type="button" id="btn-node-exam-finish" class="btn btn-primary"
+        style="width: 100%; justify-content: center; display: none;" onclick="finishNodeExam()">
+        Guardar Progreso
       </button>
     </div>
   </div>
@@ -306,39 +311,36 @@
     let currentNodeForExam = 'Integrales Indefinidas';
     let currentNodeId = 'n3';
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       renderRoadmapsLobby();
     });
 
-    /* ── VISTAS: LOBBY VS DETALLE ── */
     function showRoadmapView(view) {
       const lobbyEl = document.getElementById('view-roadmaps-lobby');
       const detailEl = document.getElementById('view-roadmap-detail');
-      const btnLobby = document.getElementById('btn-view-lobby');
-      const btnDetail = document.getElementById('btn-view-detail');
 
       if (view === 'lobby') {
         lobbyEl.style.display = 'block';
         detailEl.style.display = 'none';
-        btnLobby.style.background = 'var(--primary)';
-        btnLobby.style.color = '#fff';
-        btnDetail.style.background = 'transparent';
-        btnDetail.style.color = 'var(--text-muted)';
         renderRoadmapsLobby();
       } else {
         lobbyEl.style.display = 'none';
         detailEl.style.display = 'block';
-        btnDetail.style.background = 'var(--primary)';
-        btnDetail.style.color = '#fff';
-        btnLobby.style.background = 'transparent';
-        btnLobby.style.color = 'var(--text-muted)';
       }
     }
 
-    /* ── RENDERIZAR CÍRCULOS DE PROGRESO ── */
     function renderRoadmapsLobby() {
       const container = document.getElementById('roadmaps-circles-grid');
-      const roadmaps = window.SmartState.data.roadmaps;
+      const roadmaps = window.SmartState?.data?.roadmaps || {};
 
       const colors = [
         { stroke: 'url(#gradViolet)', badge: 'badge-violet' },
@@ -351,13 +353,15 @@
       let i = 0;
       for (const [key, rm] of Object.entries(roadmaps)) {
         const color = colors[i % colors.length];
-        const pct = rm.progress || 0;
+        const pct = Number(rm.progress) || 0;
         const circ = 2 * Math.PI * 40;
         const offset = circ * (1 - pct / 100);
+        const safeKey = escapeHtml(key);
+        const safeTitle = escapeHtml(rm.title);
+        const safeSub = escapeHtml(rm.subtitle || 'Ruta adaptativa');
 
         html += `
-          <div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; cursor: pointer; transition: all 0.25s ease;" onclick="openRoadmapDetail('${key}')">
-            <!-- Anillo circular de progreso -->
+          <div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; cursor: pointer; transition: all 0.25s ease;" onclick="openRoadmapDetail('${safeKey}')">
             <div style="position: relative; width: 96px; height: 96px; margin-bottom: 16px;">
               <svg width="96" height="96" viewBox="0 0 96 96">
                 <defs>
@@ -390,10 +394,10 @@
             </div>
 
             <span class="badge ${color.badge}" style="font-size: 11px; margin-bottom: 8px;">${pct >= 100 ? 'Dominado' : 'En Progreso'}</span>
-            <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; margin: 0 0 4px;">${rm.title}</h4>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 16px; line-height: 1.3;">${rm.subtitle || 'Ruta adaptativa'}</p>
+            <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; margin: 0 0 4px;">${safeTitle}</h4>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 16px; line-height: 1.3;">${safeSub}</p>
             
-            <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center;">
+            <button type="button" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center;">
               Ver Roadmap →
             </button>
           </div>
@@ -401,7 +405,6 @@
         i++;
       }
 
-      // Círculo interactivo "+" para agregar nuevo roadmap
       html += `
         <div class="card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; border: 2px dashed var(--border-active); background: rgba(99, 102, 241, 0.05); cursor: pointer; transition: all 0.25s ease;" onclick="window.SmartEduUI.openModal('modal-new-roadmap')">
           <div style="width: 96px; height: 96px; border-radius: 50%; border: 2px dashed var(--primary); display: flex; align-items: center; justify-content: center; font-size: 38px; color: var(--primary); margin-bottom: 16px; background: rgba(99, 102, 241, 0.1);">
@@ -409,8 +412,8 @@
           </div>
           <span class="badge badge-primary" style="margin-bottom: 8px;">Nuevo</span>
           <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; margin: 0 0 6px;">Crear Roadmap</h4>
-          <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 14px;">Generá una nueva ruta personalizada con IA</p>
-          <button class="btn btn-accent btn-sm">
+          <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 14px;">Agregá una nueva ruta de estudio</p>
+          <button type="button" class="btn btn-secondary btn-sm">
             + Agregar Ruta
           </button>
         </div>
@@ -421,56 +424,65 @@
 
     function openRoadmapDetail(key) {
       activeRoadmapKey = key;
-      const rm = window.SmartState.data.roadmaps[key];
+      const rm = window.SmartState?.data?.roadmaps?.[key];
       if (rm) {
-        document.getElementById('detail-roadmap-title').textContent = `${rm.title} — ${rm.subtitle || ''}`;
-        document.getElementById('detail-dominio-pct').textContent = `${rm.progress}%`;
-        document.getElementById('top-progress-badge').textContent = `${rm.progress}% dominado`;
+        const pct = Number(rm.progress) || 0;
+        document.getElementById('detail-roadmap-title').textContent = `${rm.title}${rm.subtitle ? ' — ' + rm.subtitle : ''}`;
+        document.getElementById('detail-dominio-pct').textContent = `${pct}%`;
+        const bar = document.getElementById('detail-dominio-bar');
+        if (bar) bar.style.width = `${pct}%`;
       }
       showRoadmapView('detail');
     }
 
     function createNewRoadmap() {
       const title = document.getElementById('new-roadmap-title').value.trim();
-      const sub = document.getElementById('new-roadmap-sub').value.trim();
-      if (!title) return;
+      const syllabus = document.getElementById('new-roadmap-syllabus').value.trim();
+      if (!title) {
+        window.SmartEduUI?.showToast("Ingresá un nombre de materia o tema.");
+        return;
+      }
 
       const key = 'rm_' + Date.now();
       window.SmartState.data.roadmaps[key] = {
         id: key,
         title: title,
-        subtitle: sub || 'Ruta generada por IA',
+        subtitle: syllabus ? syllabus.slice(0, 60) : 'Ruta adaptativa',
         progress: 10,
         nodes: [
-          { id: "x1", title: "Fundamentos & Definiciones", status: "completed", xp: 100 },
-          { id: "x2", title: "Aplicaciones Prácticas", status: "active", xp: 150 },
-          { id: "x3", title: "Problemas Avanzados", status: "locked", xp: 200 }
+          { id: "x1", title: "Fundamentos", status: "completed", xp: 100 },
+          { id: "x2", title: "Práctica Guiada", status: "active", xp: 150 },
+          { id: "x3", title: "Aplicación", status: "locked", xp: 200 }
         ]
       };
-      window.SmartState.addXp(50);
-      window.SmartState.save();
+      if (window.SmartState?.addXp) window.SmartState.addXp(50);
+      if (window.SmartState?.save) window.SmartState.save();
 
-      window.SmartEduUI.closeModal('modal-new-roadmap');
-      window.SmartEduUI.showToast(`🎉 ¡Roadmap "${title}" creado exitosamente! (+50 XP)`);
+      document.getElementById('new-roadmap-title').value = '';
+      document.getElementById('new-roadmap-syllabus').value = '';
+      window.SmartEduUI?.closeModal('modal-new-roadmap');
+      window.SmartEduUI?.showToast(`Roadmap "${title}" creado (+50 XP)`);
       renderRoadmapsLobby();
       openRoadmapDetail(key);
     }
 
-    /* ── DETALLE DEL NODO & EXAMEN POR NODO ── */
     function openMaterialDrawer(nodeTitle, statusText, nodeId) {
       currentNodeForExam = nodeTitle;
       currentNodeId = nodeId || 'n3';
       document.getElementById('drawer-node-title').innerText = nodeTitle;
       document.getElementById('drawer-node-status').innerText = statusText;
-      window.SmartEduUI.openModal('modal-materials');
+      window.SmartEduUI?.openModal('modal-materials');
     }
 
     function openNodeExamFromDrawer() {
-      window.SmartEduUI.closeModal('modal-materials');
-      document.getElementById('node-exam-title').textContent = `📝 Examen del Nodo: ${currentNodeForExam}`;
-      document.getElementById('node-exam-question').textContent = `¿Cuál es el valor de la integral indefinida ∫ (2x + 5) dx relacionada con ${currentNodeForExam}?`;
+      window.SmartEduUI?.closeModal('modal-materials');
+      document.getElementById('node-exam-title').textContent = `Examen: ${currentNodeForExam}`;
+      document.getElementById('node-exam-question').textContent = `¿Cuál es el valor de la integral indefinida ∫ (2x + 5) dx?`;
       document.getElementById('node-exam-feedback').style.display = 'none';
-      document.getElementById('btn-node-exam-finish').style.display = 'none';
+      const finishBtn = document.getElementById('btn-node-exam-finish');
+      finishBtn.style.display = 'none';
+      finishBtn.textContent = 'Guardar Progreso';
+      finishBtn.onclick = finishNodeExam;
 
       const opts = document.querySelectorAll('#node-exam-options .option-btn');
       opts.forEach(o => {
@@ -478,61 +490,68 @@
         o.style.pointerEvents = 'auto';
       });
 
-      window.SmartEduUI.openModal('modal-node-exam');
+      window.SmartEduUI?.openModal('modal-node-exam');
     }
 
-    function checkNodeExamAnswer(btnEl, isCorrect, idx) {
+    function checkNodeExamAnswer(btnEl, isCorrect) {
       const opts = document.querySelectorAll('#node-exam-options .option-btn');
       opts.forEach(o => o.style.pointerEvents = 'none');
 
       const fb = document.getElementById('node-exam-feedback');
       fb.style.display = 'block';
+      const finishBtn = document.getElementById('btn-node-exam-finish');
 
       if (isCorrect) {
         btnEl.classList.add('correct');
         fb.style.background = 'rgba(16, 185, 129, 0.15)';
         fb.style.border = '1px solid var(--success)';
-        fb.innerHTML = `<strong style="color:var(--success);">¡Respuesta Correcta! 🏆</strong><p style="margin:4px 0 0;color:var(--text-muted);">La integral de 2x es x², y la integral de 5 es 5x. Por lo tanto, el resultado es x² + 5x + C.</p>`;
-        document.getElementById('btn-node-exam-finish').style.display = 'inline-flex';
+        fb.innerHTML = `<strong style="color:var(--success);">¡Respuesta Correcta!</strong><p style="margin:4px 0 0;color:var(--text-muted);">La integral de 2x es x², y la de 5 es 5x, más la constante C.</p>`;
+        finishBtn.style.display = 'inline-flex';
+        finishBtn.textContent = 'Guardar Progreso';
+        finishBtn.onclick = finishNodeExam;
       } else {
         btnEl.classList.add('incorrect');
         opts[0].classList.add('correct');
         fb.style.background = 'rgba(244, 63, 94, 0.15)';
         fb.style.border = '1px solid var(--error)';
-        fb.innerHTML = `<strong style="color:var(--error);">Respuesta Incorrecta ❌</strong><p style="margin:4px 0 0;color:var(--text-muted);">Recordá aplicar la regla de la potencia a cada término y sumar la constante C.</p>`;
-        document.getElementById('btn-node-exam-finish').style.display = 'inline-flex';
-        document.getElementById('btn-node-exam-finish').textContent = 'Reintentar Examen';
-        document.getElementById('btn-node-exam-finish').onclick = openNodeExamFromDrawer;
+        fb.innerHTML = `<strong style="color:var(--error);">Respuesta Incorrecta</strong><p style="margin:4px 0 0;color:var(--text-muted);">Recordá aplicar la regla de la potencia a cada término y sumar C.</p>`;
+        finishBtn.style.display = 'inline-flex';
+        finishBtn.textContent = 'Reintentar';
+        finishBtn.onclick = openNodeExamFromDrawer;
       }
     }
 
     function finishNodeExam() {
-      window.SmartState.addXp(200);
-      window.SmartState.data.roadmaps.matematica.progress = Math.min(100, (window.SmartState.data.roadmaps.matematica.progress || 65) + 10);
-      window.SmartState.save();
+      if (window.SmartState?.addXp) window.SmartState.addXp(200);
+      const rm = window.SmartState?.data?.roadmaps?.[activeRoadmapKey];
+      const nextPct = rm ? Math.min(100, (Number(rm.progress) || 65) + 10) : 75;
+      if (rm) rm.progress = nextPct;
+      if (window.SmartState?.save) window.SmartState.save();
 
-      window.SmartEduUI.closeModal('modal-node-exam');
-      window.SmartEduUI.showToast(`🎉 ¡Examen aprobado! Nodo "${currentNodeForExam}" completado (+200 XP)`);
-      
-      // Actualizar vista
-      document.getElementById('detail-dominio-pct').textContent = `${window.SmartState.data.roadmaps.matematica.progress}%`;
-      document.getElementById('top-progress-badge').textContent = `${window.SmartState.data.roadmaps.matematica.progress}% dominado`;
-    }
+      window.SmartEduUI?.closeModal('modal-node-exam');
+      window.SmartEduUI?.showToast(`Nodo "${currentNodeForExam}" completado (+200 XP)`);
 
-    function completeNode() {
-      window.SmartState.addXp(200);
-      window.SmartEduUI.closeModal('modal-materials');
-      window.SmartEduUI.showToast("¡Nodo completado! +200 XP ganados 🎉");
+      document.getElementById('detail-dominio-pct').textContent = `${nextPct}%`;
+      const bar = document.getElementById('detail-dominio-bar');
+      if (bar) bar.style.width = `${nextPct}%`;
     }
 
     function submitDiagnostic() {
-      window.SmartEduUI.closeModal('modal-diagnostic');
-      window.SmartEduUI.showToast("Diagnóstico procesado. La IA recalibró tu roadmap adaptativo.");
+      const selected = document.querySelector('input[name="diag"]:checked');
+      window.SmartEduUI?.closeModal('modal-diagnostic');
+      if (!selected) {
+        window.SmartEduUI?.showToast("Diagnóstico registrado desde fundamentos.");
+        return;
+      }
+      window.SmartEduUI?.showToast("Diagnóstico procesado y ruta calibrada.");
     }
 
     function recalibrateRoadmap() {
-      window.SmartEduUI.showToast("Analizando tu tasa de aciertos... La ruta fue reordenada según tus prerequisitos.");
+      window.SmartEduUI?.showToast("Ruta recalibrada según tu avance y prerrequisitos.");
     }
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/aula.js"></script>
 </body>
+
 </html>

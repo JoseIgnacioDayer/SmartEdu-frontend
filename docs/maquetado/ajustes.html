@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/aula.css">
 </head>
 <body>
 
@@ -88,9 +89,10 @@
 
               <div class="form-group">
                 <label class="form-label" style="font-weight: 700;">Edad Configurada</label>
-                <input type="number" id="pref-age" class="form-input" min="10" max="99" value="21" style="font-weight: 700;">
+                <!-- En el input de edad: -->
+                <input type="number" id="pref-age" class="form-input" min="13" max="99" value="21" style="font-weight: 700;">
                 <span style="font-size: 11px; color: var(--text-subtle); margin-top: 4px; display: block;">
-                  Utilizada para el cumplimiento de protección de menores.
+                  Requisito del MVP: edad mínima de 13 años (Ley 25.326).
                 </span>
               </div>
 
@@ -158,10 +160,11 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
               <div class="form-group">
                 <label class="form-label" style="font-weight: 700;">Tema Visual</label>
+                <!-- En el selector de Tema Visual: -->
                 <select id="pref-theme" class="form-select">
-                  <option value="cosmic-dark" selected>Cosmic Explorer Dark (Predeterminado)</option>
-                  <option value="light">Cosmic Light Mode</option>
+                  <option value="aula-chalk" selected>Pizarrón Aula (Predeterminado)</option>
                   <option value="high-contrast">Alto Contraste (a11y)</option>
+                  <option value="soft-read">Lectura Suave</option>
                 </select>
               </div>
 
@@ -242,25 +245,88 @@
   <script src="assets/js/navigation.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const u = window.SmartState.data.user;
-      document.getElementById('badge-plan-status').textContent = `Plan ${u.plan}`;
-      document.getElementById('pref-age').value = u.age || 21;
+      const state = window.SmartState?.data || {};
+      const u = state.user || {};
+      const prefs = state.preferences || {};
+
+      const planBadge = document.getElementById('badge-plan-status');
+      if (planBadge && u.plan) {
+        planBadge.textContent = `Plan ${u.plan}`;
+      }
+
+      const ageInput = document.getElementById('pref-age');
+      if (ageInput) {
+        ageInput.value = u.age >= 13 ? u.age : 21;
+      }
+
       if (u.academicLevel) {
         document.getElementById('pref-academic-level').value = u.academicLevel;
+      }
+      if (prefs.defaultMode) {
+        document.getElementById('pref-default-mode').value = prefs.defaultMode;
+      }
+      if (prefs.tone) {
+        document.getElementById('pref-tone').value = prefs.tone;
+      }
+      if (typeof prefs.streakAlert === 'boolean') {
+        document.getElementById('check-streak-alert').checked = prefs.streakAlert;
+      }
+      if (typeof prefs.duelsAlert === 'boolean') {
+        document.getElementById('check-duels-alert').checked = prefs.duelsAlert;
+      }
+      if (typeof prefs.digestAlert === 'boolean') {
+        document.getElementById('check-digest-alert').checked = prefs.digestAlert;
+      }
+      if (prefs.theme) {
+        document.getElementById('pref-theme').value = prefs.theme;
+      }
+      if (prefs.fontSize) {
+        document.getElementById('pref-fontsize').value = prefs.fontSize;
+      }
+      if (prefs.animations) {
+        document.getElementById('pref-animations').value = prefs.animations;
+      }
+      if (prefs.eloVisibility) {
+        document.getElementById('pref-elo-visibility').value = prefs.eloVisibility;
       }
     });
 
     function saveSettings() {
-      const age = parseInt(document.getElementById('pref-age').value, 10) || 21;
+      const rawAge = parseInt(document.getElementById('pref-age').value, 10);
+      if (Number.isNaN(rawAge) || rawAge < 13) {
+        window.SmartEduUI?.showToast("⚠️ La edad mínima requerida para usar SmartEdu en el MVP es de 13 años.");
+        return;
+      }
+
       const academicLevel = document.getElementById('pref-academic-level').value;
       const defaultMode = document.getElementById('pref-default-mode').value;
+      const tone = document.getElementById('pref-tone').value;
+      const streakAlert = document.getElementById('check-streak-alert').checked;
+      const duelsAlert = document.getElementById('check-duels-alert').checked;
+      const digestAlert = document.getElementById('check-digest-alert').checked;
+      const theme = document.getElementById('pref-theme').value;
+      const fontSize = document.getElementById('pref-fontsize').value;
+      const animations = document.getElementById('pref-animations').value;
+      const eloVisibility = document.getElementById('pref-elo-visibility').value;
 
-      window.SmartState.data.user.age = age;
-      window.SmartState.data.user.academicLevel = academicLevel;
-      window.SmartState.data.user.role = `Estudiante ${academicLevel}`;
+      const data = window.SmartState.data;
+      data.user.age = rawAge;
+      data.user.academicLevel = academicLevel;
+      data.user.role = `Estudiante ${academicLevel}`;
+      data.preferences = {
+        defaultMode,
+        tone,
+        streakAlert,
+        duelsAlert,
+        digestAlert,
+        theme,
+        fontSize,
+        animations,
+        eloVisibility,
+      };
+
       window.SmartState.save();
-
-      window.SmartEduUI.showToast("✅ ¡Ajustes guardados correctamente!");
+      window.SmartEduUI?.showToast("✅ ¡Ajustes guardados correctamente!");
     }
 
     function resetDefaults() {
@@ -271,25 +337,31 @@
       document.getElementById('check-streak-alert').checked = true;
       document.getElementById('check-duels-alert').checked = true;
       document.getElementById('check-digest-alert').checked = true;
-      window.SmartEduUI.showToast("Configuración restablecida a los valores predeterminados.");
+      document.getElementById('pref-theme').value = 'aula-chalk';
+      document.getElementById('pref-fontsize').value = 'normal';
+      document.getElementById('pref-animations').value = 'enabled';
+      document.getElementById('pref-elo-visibility').value = 'public';
+      window.SmartEduUI?.showToast("Configuración restablecida a los valores predeterminados.");
     }
 
     function exportUserData() {
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(window.SmartState.data, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `smartedu_datos_${window.SmartState.data.user.username}.json`);
+      downloadAnchor.setAttribute("download", `smartedu_datos_${window.SmartState.data.user.username || 'usuario'}.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
-      window.SmartEduUI.showToast("📥 Archivo de datos personales descargado conforme Ley 25.326.");
+      window.SmartEduUI?.showToast("📥 Archivo de datos personales descargado conforme Ley 25.326.");
     }
 
     function confirmDataDeletion() {
       if (confirm("¿Estás seguro de solicitar la supresión de tus datos? Esta acción bloqueará tu cuenta conforme art. 16 de la Ley 25.326.")) {
-        window.SmartEduUI.showToast("⚠️ Solicitud de supresión de datos registrada. Plazo de ejecución: 5 días hábiles.");
+        window.SmartEduUI?.showToast("⚠️ Solicitud de supresión de datos registrada. Plazo de ejecución: 5 días hábiles.");
       }
     }
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/aula.js"></script>
 </body>
 </html>

@@ -1,113 +1,167 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartEdu - Resumidor Inteligente & Práctica IA</title>
+  <title>SmartEdu - Resumidor Inteligente &amp; Práctica IA</title>
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/aula.css">
 </head>
+
 <body>
 
   <div class="app-container">
-    
+
     <!-- App Shell Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
 
     <!-- Main Content -->
     <div class="main-wrapper">
-      
+
       <!-- Topbar Header -->
       <header class="topbar">
         <div class="topbar-title">
-          <h1>Resumidor Inteligente & Práctica con IA (CUR 2 & CUR 3)</h1>
+          <h1>Resumidor Inteligente &amp; Práctica con IA (CUR 2 &amp; CUR 3)</h1>
         </div>
-
-        </header>
+      </header>
 
       <!-- Main Body Content -->
       <main class="content-body">
-        
-        <!-- Step 1: Upload Dropzone (CUR 2) -->
-        <div class="card" style="margin-bottom: 32px;">
-          <div class="card-header">
-            <h2 class="card-title">📄 Cargar Apunte o Documento de Estudio</h2>
-            <span class="badge badge-primary">LangChain + GPT-4 Generativo</span>
-          </div>
-          
-          <div class="upload-dropzone" id="dropzone" onclick="simulateUpload()">
-            <div style="font-size: 48px; margin-bottom: 12px;">📤</div>
-            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 6px;">Haz clic o arrastra tu archivo (PDF, DOCX, TXT)</h3>
-            <p style="color: var(--text-muted); font-size: 13px;">Máximo 50 MB o 100 páginas. La IA analizará el texto para extraer conceptos clave y preguntas de entrenamiento.</p>
+
+        <!-- Step 1: Upload Dropzone & Biblioteca de Apuntes (CUR 2) -->
+        <div id="upload-section">
+          <div class="card" style="margin-bottom: 28px;">
+            <div class="card-header">
+              <h2 class="card-title">📄 Cargar Apunte o Documento de Estudio</h2>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <span class="badge badge-gold" id="plan-quota-badge">Plan Free · 1/3 docs/mes</span>
+                <span class="badge badge-primary">CUR 02</span>
+              </div>
+            </div>
+
+            <div id="quota-exhausted-box"
+              style="display: none; background: rgba(244, 63, 94, 0.12); border: 1px solid var(--error); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;">
+              <strong style="color: var(--error); display: block; margin-bottom: 4px;">Cupo mensual de documentos
+                alcanzado</strong>
+              <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 10px;">
+                Superaste el límite de procesamiento de documentos de tu plan actual. Mejorá tu plan para seguir
+                procesando apuntes.
+              </p>
+              <a href="suscripciones.html" class="btn btn-primary btn-sm">Ver Planes y Suscripciones</a>
+            </div>
+
+            <div class="upload-dropzone" id="dropzone" onclick="simulateUpload()">
+              <div style="font-size: 44px; margin-bottom: 10px;">📤</div>
+              <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 6px;">Hacé clic o arrastrá tu archivo (PDF,
+                DOCX, TXT)</h3>
+              <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Máximo 50 MB o 100 páginas. La IA
+                extraerá el resumen estructurado, el glosario y preguntas de práctica.</p>
+            </div>
+
+            <!-- Loading Indicator (Hidden initially) -->
+            <div id="ai-loading" style="display: none; text-align: center; padding: 32px;">
+              <div style="font-size: 36px; animation: spin 1s infinite linear; display: inline-block;">⚙️</div>
+              <h3 style="font-family: var(--font-heading); margin-top: 12px;">Procesando documento con IA...</h3>
+              <p style="color: var(--text-muted); font-size: 13px;">Extrayendo conceptos clave, definiciones y preguntas
+                de entrenamiento...</p>
+            </div>
           </div>
 
-          <!-- Loading Indicator (Hidden initially) -->
-          <div id="ai-loading" style="display: none; text-align: center; padding: 32px;">
-            <div style="font-size: 36px; animation: spin 1s infinite linear; display: inline-block;">⚙️</div>
-            <h3 style="font-family: var(--font-heading); margin-top: 12px;">Procesando documento con IA...</h3>
-            <p style="color: var(--text-muted); font-size: 13px;">Dividiendo texto en chunks, extrayendo definiciones y vectorizando conceptos...</p>
+          <!-- Mis Apuntes Guardados -->
+          <div class="card" id="saved-docs-card" style="margin-bottom: 28px;">
+            <div class="card-header">
+              <h2 class="card-title">📚 Mis Apuntes Guardados</h2>
+              <span class="badge badge-secondary" id="saved-docs-count">1 guardado</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 13px; margin: 0 0 16px;">
+              Retomá cualquier resumen guardado para repasarlo, consultar al chat o rendir un examen sin consumir cupo
+              extra.
+            </p>
+            <div id="saved-docs-list" style="display: flex; flex-direction: column; gap: 12px;">
+              <!-- Renderizado dinámico por JS -->
+            </div>
           </div>
         </div>
 
-        <!-- Step 2: AI Result & Practice Tabs (Visible after upload) -->
+        <!-- Step 2: AI Result & Practice Tabs (Visible when studying a document) -->
         <div class="card" id="ai-results" style="display: none;">
-          
+
+          <!-- Barra superior de acciones del documento activo -->
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border-color);">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="closeActiveSummary()">
+                ← Mis Apuntes
+              </button>
+              <span class="badge badge-primary" id="active-doc-status">Guardado</span>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-save-doc" onclick="saveCurrentDocument()">
+                💾 Guardar Resumen
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="prepareNewUpload()">
+                + Cargar Otro Archivo
+              </button>
+            </div>
+          </div>
+
           <!-- AI Navigation Tabs -->
           <div class="ai-tab-nav">
-            <div class="ai-tab active" onclick="switchTab('tab-summary')">📑 Resumen Estructurado</div>
-            <div class="ai-tab" onclick="switchTab('tab-glossary')">📖 Glosario Técnico</div>
-            <div class="ai-tab" onclick="switchTab('tab-practice')">💬 Chat del Resumidor</div>
+            <div class="ai-tab active" onclick="switchTab('tab-summary', this)">📑 Resumen Estructurado</div>
+            <div class="ai-tab" onclick="switchTab('tab-glossary', this)">📖 Glosario Técnico</div>
+            <div class="ai-tab" onclick="switchTab('tab-practice', this)">💬 Chat del Resumidor</div>
           </div>
 
           <!-- Tab 1: Summary -->
           <div id="tab-summary">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-              <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 700;">Apunte: Integrales Definidas e Indefinidas.pdf</h3>
-              <button class="btn btn-secondary btn-sm" onclick="window.SmartEduUI.showToast('Resumen exportado a PDF')">📥 Exportar PDF</button>
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+              <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; margin: 0;"
+                id="active-doc-title">
+                Apunte: Integrales Definidas e Indefinidas.pdf
+              </h3>
+              <button type="button" class="btn btn-secondary btn-sm"
+                onclick="window.SmartEduUI?.showToast('Resumen exportado a PDF')">📥 Exportar PDF</button>
             </div>
 
-            <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); font-size: 14px; line-height: 1.7;">
-              <h4 style="color: var(--primary); margin-bottom: 8px;">1. Concepto Fundamental de Integración</h4>
-              <p style="color: var(--text-muted); margin-bottom: 16px;">
-                La integración es el proceso inverso a la derivación. Mientras la derivada mide la tasa de cambio instantánea de una función, la integral representa la acumulación continua de cantidades (área bajo la curva).
-              </p>
-
-              <h4 style="color: var(--primary); margin-bottom: 8px;">2. Teorema Fundamental del Cálculo</h4>
-              <p style="color: var(--text-muted);">
-                Vincula la diferenciación con la integración. Si <i>f</i> es continua en [a, b], entonces la función F definida por F(x) = ∫ f(t)dt es diferenciable y F'(x) = f(x).
-              </p>
+            <div id="active-doc-summary-body"
+              style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); font-size: 14px; line-height: 1.7;">
+              <!-- Contenido dinámico del resumen -->
             </div>
           </div>
 
           <!-- Tab 2: Glossary -->
           <div id="tab-glossary" style="display: none;">
-            <div class="grid-2">
-              <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: var(--radius-md); border-left: 3px solid var(--secondary);">
-                <div style="font-weight: 700; color: var(--secondary);">Integrando</div>
-                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">La función que se va a integrar.</div>
-              </div>
-              <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: var(--radius-md); border-left: 3px solid var(--secondary);">
-                <div style="font-weight: 700; color: var(--secondary);">Constante de Integración (C)</div>
-                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Término genérico sumado al evaluar integrales indefinidas.</div>
-              </div>
+            <div class="grid-2" id="active-doc-glossary-body">
+              <!-- Contenido dinámico del glosario -->
             </div>
           </div>
 
           <!-- Tab 3: Chat del Resumidor & Modos (Normal / Tutor Socrático / Examen) -->
           <div id="tab-practice" style="display: none;">
-            
+
             <!-- Header with Mode Selector in Top-Right -->
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color);">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color);">
               <div>
-                <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; margin: 0;" id="chat-mode-heading">💬 Chat del Resumidor</h3>
-                <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0;" id="chat-mode-caption">Modo actual: Respuestas claras y directas sobre el apunte.</p>
+                <h3 style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; margin: 0;"
+                  id="chat-mode-heading">💬 Chat del Resumidor</h3>
+                <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0;" id="chat-mode-caption">Modo
+                  actual: Respuestas claras y directas sobre el apunte.</p>
               </div>
 
-              <div style="display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.25); padding: 6px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-                <label for="chat-mode-selector" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Modo:</label>
-                <select id="chat-mode-selector" class="form-select" style="width: auto; padding: 4px 10px; font-size: 13px; font-weight: 700;" onchange="onChatModeChange(this.value)">
+              <div
+                style="display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.25); padding: 6px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <label for="chat-mode-selector"
+                  style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Modo:</label>
+                <select id="chat-mode-selector" class="form-select"
+                  style="width: auto; padding: 4px 10px; font-size: 13px; font-weight: 700;"
+                  onchange="onChatModeChange(this.value)">
                   <option value="normal" selected>Normal</option>
                   <option value="socratico">Tutor Socrático</option>
                   <option value="examen">Examen</option>
@@ -117,39 +171,54 @@
 
             <!-- View A: Chat Interface (for Normal & Tutor Socrático) -->
             <div id="chat-container-view">
-              <div id="chat-messages" style="height: 300px; overflow-y: auto; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
-                <div class="chat-bubble-ai" id="chat-ai-intro" style="background: rgba(99, 102, 241, 0.12); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 12px 16px; font-size: 13px; line-height: 1.6; max-width: 85%;">
+              <div id="chat-messages"
+                style="height: 300px; overflow-y: auto; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+                <div class="chat-bubble-ai" id="chat-ai-intro"
+                  style="background: rgba(99, 102, 241, 0.12); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 12px 16px; font-size: 13px; line-height: 1.6; max-width: 85%;">
                   <strong>🤖 SmartEdu IA (Modo Normal):</strong><br>
-                  Hola Milton, he analizado tu documento <em>"Integrales Definidas e Indefinidas.pdf"</em>. Podés preguntarme definiciones, pedirme ejemplos resueltos o consultar dudas teóricas.
+                  Hola Milton, he analizado tu documento. Podés preguntarme definiciones, pedirme ejemplos resueltos o
+                  consultar dudas teóricas.
                 </div>
               </div>
 
               <!-- Quick prompts -->
               <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-                <button class="btn btn-secondary btn-sm" onclick="sendQuickPrompt('¿Cuál es la diferencia entre integral definida e indefinida?')">❓ Definida vs Indefinida</button>
-                <button class="btn btn-secondary btn-sm" onclick="sendQuickPrompt('¿Cómo se resuelve ∫ 3x² dx paso a paso?')">📐 Resolver ∫ 3x² dx</button>
-                <button class="btn btn-secondary btn-sm" onclick="sendQuickPrompt('Dame un ejemplo de sustitución trigonométrica')">⚡ Sustitución Trigonométrica</button>
+                <button type="button" class="btn btn-secondary btn-sm"
+                  onclick="sendQuickPrompt('¿Cuál es la idea principal del apunte?')">❓ Idea principal</button>
+                <button type="button" class="btn btn-secondary btn-sm"
+                  onclick="sendQuickPrompt('Dame un ejemplo práctico paso a paso')">📐 Ejemplo práctico</button>
+                <button type="button" class="btn btn-secondary btn-sm"
+                  onclick="sendQuickPrompt('Resumime los puntos clave para un parcial')">⚡ Puntos de parcial</button>
               </div>
 
               <!-- Chat Input Bar -->
               <div style="display: flex; gap: 10px;">
-                <input type="text" id="chat-input" class="form-input" placeholder="Pregúntale a la IA sobre este apunte..." onkeydown="if(event.key==='Enter') sendChatMessage()">
-                <button class="btn btn-primary" onclick="sendChatMessage()">Enviar ➔</button>
+                <input type="text" id="chat-input" class="form-input"
+                  placeholder="Pregúntale a la IA sobre este apunte..."
+                  onkeydown="if(event.key==='Enter') sendChatMessage()">
+                <button type="button" class="btn btn-primary" onclick="sendChatMessage()">Enviar ➔</button>
               </div>
             </div>
 
             <!-- View B: Exam Flow (for Examen mode) -->
             <div id="exam-container-view" style="display: none;">
-              
+
               <!-- Exam Configuration Screen (Pre-examen) -->
-              <div id="exam-config-card" style="background: rgba(99, 102, 241, 0.08); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 24px; text-align: center;">
+              <div id="exam-config-card"
+                style="background: rgba(99, 102, 241, 0.08); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 24px; text-align: center;">
                 <span class="badge badge-gold" style="margin-bottom: 10px;">Modo Examen con IA</span>
-                <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; margin-bottom: 6px;">Evaluación Personalizada del Apunte</h3>
-                <p style="font-size: 13px; color: var(--text-muted); max-width: 540px; margin: 0 auto 24px;">
-                  Configurá los parámetros de la evaluación. La IA generará preguntas de opción múltiple calibradas a tu nivel.
+                <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; margin-bottom: 6px;">
+                  Evaluación Personalizada del Apunte</h3>
+                <p style="font-size: 13px; color: var(--text-muted); max-width: 540px; margin: 0 auto 8px;">
+                  Configurá los parámetros de la evaluación. La IA generará preguntas de opción múltiple calibradas a tu
+                  nivel.
+                </p>
+                <p style="font-size: 12px; color: var(--text-subtle); margin: 0 auto 24px;" id="exam-plan-limit-note">
+                  Límite por cuestionario en tu plan: hasta 10 preguntas.
                 </p>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 480px; margin: 0 auto 24px; text-align: left;">
+                <div
+                  style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 480px; margin: 0 auto 24px; text-align: left;">
                   <div class="form-group">
                     <label class="form-label" style="font-weight: 700;">Selector de Dificultad</label>
                     <select id="exam-difficulty" class="form-select">
@@ -169,60 +238,65 @@
                   </div>
                 </div>
 
-                <button class="btn btn-gold btn-lg" onclick="startExamSession()">
+                <button type="button" class="btn btn-gold btn-lg" onclick="startExamSession()">
                   🚀 Comenzar Examen Ahora
                 </button>
               </div>
 
               <!-- Exam Active Test Session -->
-              <div id="exam-session-card" style="display: none; background: rgba(0,0,0,0.25); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 24px;">
-                
-                <!-- Progress Bar: Respuestas respondidas / totales -->
+              <div id="exam-session-card"
+                style="display: none; background: rgba(0,0,0,0.25); border: 1px solid var(--border-active); border-radius: var(--radius-md); padding: 24px;">
+
                 <div style="margin-bottom: 20px;">
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                    <span style="font-size: 13px; font-weight: 700; color: var(--text-heading);" id="exam-progress-label">
+                    <span style="font-size: 13px; font-weight: 700; color: var(--text-heading);"
+                      id="exam-progress-label">
                       Pregunta 1 de 5
                     </span>
                     <span class="badge badge-primary" id="exam-progress-pct">20% completado</span>
                   </div>
                   <div class="progress-track" style="height: 8px;">
-                    <div id="exam-progress-fill" class="progress-fill progress-cosmic" style="width: 20%; transition: width 0.3s ease;"></div>
+                    <div id="exam-progress-fill" class="progress-fill progress-cosmic"
+                      style="width: 20%; transition: width 0.3s ease;"></div>
                   </div>
                 </div>
 
-                <!-- Question Text -->
                 <div style="margin-bottom: 20px;">
-                  <span class="badge badge-secondary" id="exam-badge-difficulty" style="margin-bottom: 8px;">Dificultad: Intermedio</span>
+                  <span class="badge badge-secondary" id="exam-badge-difficulty" style="margin-bottom: 8px;">Dificultad:
+                    Intermedio</span>
                   <h3 id="exam-question-title" style="font-size: 17px; font-weight: 700; line-height: 1.5;">
                     ¿Cuál es la antiderivada general de la función f(x) = 3x²?
                   </h3>
                 </div>
 
-                <!-- Options -->
-                <div id="exam-options-list" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
-                  <!-- Dynamically populated -->
+                <div id="exam-options-list"
+                  style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;"></div>
+
+                <div id="exam-feedback"
+                  style="display: none; padding: 14px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 16px;">
                 </div>
 
-                <!-- Immediate Feedback -->
-                <div id="exam-feedback" style="display: none; padding: 14px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 16px;"></div>
-
                 <div style="display: flex; justify-content: flex-end;">
-                  <button id="btn-next-question" class="btn btn-primary" style="display: none;" onclick="nextExamQuestion()">
+                  <button type="button" id="btn-next-question" class="btn btn-primary" style="display: none;"
+                    onclick="nextExamQuestion()">
                     Siguiente Pregunta ➔
                   </button>
                 </div>
               </div>
 
               <!-- Exam Final Result Screen -->
-              <div id="exam-result-card" style="display: none; text-align: center; padding: 32px; background: rgba(99, 102, 241, 0.1); border: 1px solid var(--border-active); border-radius: var(--radius-md);">
+              <div id="exam-result-card"
+                style="display: none; text-align: center; padding: 32px; background: rgba(99, 102, 241, 0.1); border: 1px solid var(--border-active); border-radius: var(--radius-md);">
                 <div style="font-size: 48px; margin-bottom: 10px;">🏆</div>
-                <h3 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800; margin-bottom: 8px;" id="result-title">¡Examen Completado!</h3>
+                <h3 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800; margin-bottom: 8px;"
+                  id="result-title">¡Examen Completado!</h3>
                 <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;" id="result-score-text">
                   Acertaste 4 de 5 preguntas (80% de dominio).
                 </p>
-                <div style="display: flex; justify-content: center; gap: 16px;">
-                  <button class="btn btn-secondary" onclick="resetExam()">🔄 Rendir Otro Examen</button>
-                  <button class="btn btn-primary" onclick="onChatModeChange('normal')">💬 Volver al Chat Normal</button>
+                <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-secondary" onclick="resetExam()">🔄 Rendir Otro Examen</button>
+                  <button type="button" class="btn btn-primary" onclick="onChatModeChange('normal')">💬 Volver al Chat
+                    Normal</button>
                 </div>
               </div>
 
@@ -238,27 +312,297 @@
   </div>
 
   <style>
-    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
   </style>
 
   <script src="assets/js/state.js"></script>
   <script src="assets/js/navigation.js"></script>
   <script>
+    const SAMPLE_NEW_DOCS = [
+      {
+        title: 'Integrales Definidas e Indefinidas.pdf',
+        subject: 'Matemática Superior',
+        date: 'Hoy',
+        sections: [
+          {
+            heading: '1. Concepto Fundamental de Integración',
+            body: 'La integración es el proceso inverso a la derivación. Mientras la derivada mide la tasa de cambio instantánea de una función, la integral representa la acumulación continua de cantidades (área bajo la curva).'
+          },
+          {
+            heading: '2. Teorema Fundamental del Cálculo',
+            body: "Vincula la diferenciación con la integración. Si f es continua en [a, b], entonces la función F definida por F(x) = ∫ f(t)dt es diferenciable y F'(x) = f(x)."
+          }
+        ],
+        glossary: [
+          { term: 'Integrando', def: 'La función que se va a integrar.' },
+          { term: 'Constante de Integración (C)', def: 'Término genérico sumado al evaluar integrales indefinidas.' }
+        ]
+      },
+      {
+        title: 'Estructuras de Datos y Complejidad Algorítmica.pdf',
+        subject: 'Algoritmos y Programación',
+        date: 'Hoy',
+        sections: [
+          {
+            heading: '1. Notación Asintótica Big-O',
+            body: 'Permite acotar el crecimiento del tiempo de ejecución o uso de memoria de un algoritmo a medida que aumenta el tamaño de la entrada n.'
+          },
+          {
+            heading: '2. Árboles Balanceados y Tablas Hash',
+            body: 'Los árboles AVL y Rojo-Negro garantizan búsquedas en O(log n), mientras que las tablas hash ofrecen acceso promedio en O(1) mediante funciones de dispersión.'
+          }
+        ],
+        glossary: [
+          { term: 'Complejidad O(n log n)', def: 'Orden típico de algoritmos eficientes de ordenamiento como MergeSort.' },
+          { term: 'Colisión Hash', def: 'Ocurre cuando dos claves distintas producen el mismo índice en la tabla.' }
+        ]
+      },
+      {
+        title: 'Metabolismo Celular y Respiración Aeróbica.docx',
+        subject: 'Biología Celular',
+        date: 'Hoy',
+        sections: [
+          {
+            heading: '1. Glucólisis y Ciclo de Krebs',
+            body: 'La glucosa se degrada en el citosol hasta piruvato, generando ATP y NADH que luego ingresan a la mitocondria para completar su oxidación.'
+          },
+          {
+            heading: '2. Fosforilación Oxidativa',
+            body: 'La cadena transportadora de electrones genera un gradiente de protones que impulsa la síntesis de ATP mediante la ATP sintasa.'
+          }
+        ],
+        glossary: [
+          { term: 'ATP (Adenosín Trifosfato)', def: 'Principal molécula transportadora de energía química en la célula.' },
+          { term: 'Mitocondria', def: 'Organela donde ocurre el ciclo de Krebs y la fosforilación oxidativa.' }
+        ]
+      }
+    ];
+
+    let uploadCounter = 0;
+    let activeDocument = null;
+
+    function getSavedSummariesStore() {
+      if (!window.SmartState) return [];
+      if (!window.SmartState.data) window.SmartState.data = {};
+      if (!Array.isArray(window.SmartState.data.savedSummaries)) {
+        window.SmartState.data.savedSummaries = [
+          {
+            id: 'doc_initial_1',
+            saved: true,
+            ...SAMPLE_NEW_DOCS[0],
+            date: 'Ayer'
+          }
+        ];
+      }
+      return window.SmartState.data.savedSummaries;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getPlanLimits() {
+      const rawPlan = window.SmartState?.data?.user?.plan || 'Free';
+      const plan = rawPlan === 'Freemium' ? 'Free' : rawPlan === 'Pro IA' ? 'Pro' : rawPlan;
+      if (plan === 'Pro+') return { plan, maxDocs: Infinity, maxQuestions: 50 };
+      if (plan === 'Pro') return { plan, maxDocs: 15, maxQuestions: 25 };
+      return { plan, maxDocs: 3, maxQuestions: 10 };
+    }
+
+    function updateQuotaUI() {
+      const { plan, maxDocs, maxQuestions } = getPlanLimits();
+      const docsCount = getSavedSummariesStore().length;
+      const badge = document.getElementById('plan-quota-badge');
+      const exhaustedBox = document.getElementById('quota-exhausted-box');
+      const dropzone = document.getElementById('dropzone');
+      const limitNote = document.getElementById('exam-plan-limit-note');
+
+      const docText = Number.isFinite(maxDocs)
+        ? `${docsCount}/${maxDocs} docs/mes`
+        : `${docsCount} docs (ilimitados)`;
+
+      if (badge) badge.textContent = `Plan ${plan} · ${docText}`;
+      if (limitNote) limitNote.textContent = `Límite por cuestionario en tu plan ${plan}: hasta ${maxQuestions} preguntas.`;
+
+      const reachedLimit = Number.isFinite(maxDocs) && docsCount >= maxDocs;
+      if (exhaustedBox) exhaustedBox.style.display = reachedLimit ? 'block' : 'none';
+      if (dropzone) {
+        dropzone.style.opacity = reachedLimit ? '0.55' : '1';
+      }
+    }
+
+    function renderSavedDocumentsList() {
+      const listEl = document.getElementById('saved-docs-list');
+      const countEl = document.getElementById('saved-docs-count');
+      const docs = getSavedSummariesStore();
+
+      if (countEl) {
+        countEl.textContent = `${docs.length} ${docs.length === 1 ? 'guardado' : 'guardados'}`;
+      }
+      if (!listEl) return;
+
+      if (docs.length === 0) {
+        listEl.innerHTML = `<div style="font-size: 13px; color: var(--text-muted);">Todavía no tenés apuntes guardados. Subí un archivo arriba para generar tu primer resumen.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = docs.map((doc) => `
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 16px; border-radius: var(--radius-md); background: rgba(0,0,0,0.22); border: 1px solid var(--border-color);">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">📄 ${escapeHtml(doc.title)}</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+              ${escapeHtml(doc.subject)} · Procesado: ${escapeHtml(doc.date)}
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openSavedDocument('${escapeHtml(doc.id)}')">
+              Abrir Resumen
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="deleteSavedDocument('${escapeHtml(doc.id)}')" title="Eliminar apunte">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function simulateUpload() {
+      const { maxDocs } = getPlanLimits();
+      const docs = getSavedSummariesStore();
+      if (Number.isFinite(maxDocs) && docs.length >= maxDocs) {
+        updateQuotaUI();
+        window.SmartEduUI?.showToast('⚠️ Alcanzaste el límite de documentos de tu plan actual.');
+        return;
+      }
+
       document.getElementById('dropzone').style.display = 'none';
       document.getElementById('ai-loading').style.display = 'block';
 
       setTimeout(() => {
+        uploadCounter++;
+        const template = SAMPLE_NEW_DOCS[uploadCounter % SAMPLE_NEW_DOCS.length];
+        const newDoc = {
+          id: 'doc_' + Date.now(),
+          saved: true,
+          ...template,
+          date: 'Recién'
+        };
+
+        docs.unshift(newDoc);
+        if (typeof window.SmartState?.save === 'function') window.SmartState.save();
+        if (typeof window.SmartState?.addXp === 'function') window.SmartState.addXp(150);
+
         document.getElementById('ai-loading').style.display = 'none';
-        document.getElementById('ai-results').style.display = 'block';
-        window.SmartState.addXp(150);
-        window.SmartEduUI.showToast("¡Documento procesado con éxito! +150 XP 🚀");
-      }, 1500);
+        document.getElementById('dropzone').style.display = 'block';
+
+        updateQuotaUI();
+        renderSavedDocumentsList();
+        openDocumentView(newDoc);
+        window.SmartEduUI?.showToast(`¡Documento procesado y guardado! +150 XP 🚀`);
+      }, 1200);
     }
 
-    function switchTab(tabId) {
+    function openSavedDocument(docId) {
+      const docs = getSavedSummariesStore();
+      const found = docs.find((d) => d.id === docId);
+      if (found) {
+        openDocumentView(found);
+      }
+    }
+
+    function deleteSavedDocument(docId) {
+      const docs = getSavedSummariesStore();
+      const idx = docs.findIndex((d) => d.id === docId);
+      if (idx !== -1) {
+        docs.splice(idx, 1);
+        if (typeof window.SmartState?.save === 'function') window.SmartState.save();
+        updateQuotaUI();
+        renderSavedDocumentsList();
+        window.SmartEduUI?.showToast('Apunte eliminado de tu lista.');
+      }
+    }
+
+    function openDocumentView(doc) {
+      activeDocument = doc;
+      document.getElementById('upload-section').style.display = 'none';
+      document.getElementById('ai-results').style.display = 'block';
+
+      document.getElementById('active-doc-title').textContent = `Apunte: ${doc.title}`;
+      const statusBadge = document.getElementById('active-doc-status');
+      const saveBtn = document.getElementById('btn-save-doc');
+      if (statusBadge) statusBadge.textContent = doc.saved ? 'Guardado en Mis Apuntes' : 'Sin guardar';
+      if (saveBtn) saveBtn.textContent = doc.saved ? '✓ Guardado' : '💾 Guardar Resumen';
+
+      const summaryBody = document.getElementById('active-doc-summary-body');
+      if (summaryBody) {
+        summaryBody.innerHTML = doc.sections.map((s) => `
+          <h4 style="color: var(--primary); margin-bottom: 8px;">${escapeHtml(s.heading)}</h4>
+          <p style="color: var(--text-muted); margin-bottom: 16px;">${escapeHtml(s.body)}</p>
+        `).join('') + `
+          <p style="font-size: 12px; color: var(--text-subtle); margin: 0;">
+            Contenido generado y sintetizado por IA a modo de apoyo de estudio; contrastá siempre con tu bibliografía oficial.
+          </p>
+        `;
+      }
+
+      const glossaryBody = document.getElementById('active-doc-glossary-body');
+      if (glossaryBody) {
+        glossaryBody.innerHTML = doc.glossary.map((g) => `
+          <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: var(--radius-md); border-left: 3px solid var(--secondary);">
+            <div style="font-weight: 700; color: var(--secondary);">${escapeHtml(g.term)}</div>
+            <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">${escapeHtml(g.def)}</div>
+          </div>
+        `).join('');
+      }
+
+      const intro = document.getElementById('chat-ai-intro');
+      if (intro) {
+        intro.innerHTML = `<strong>🤖 SmartEdu IA (Modo Normal):</strong><br>He analizado tu documento <em>"${escapeHtml(doc.title)}"</em>. Podés preguntarme definiciones, ejemplos o pasar a Modo Examen.`;
+      }
+
+      const firstTab = document.querySelector('.ai-tab');
+      switchTab('tab-summary', firstTab);
+    }
+
+    function saveCurrentDocument() {
+      if (!activeDocument) return;
+      activeDocument.saved = true;
+      if (typeof window.SmartState?.save === 'function') window.SmartState.save();
+      const statusBadge = document.getElementById('active-doc-status');
+      const saveBtn = document.getElementById('btn-save-doc');
+      if (statusBadge) statusBadge.textContent = 'Guardado en Mis Apuntes';
+      if (saveBtn) saveBtn.textContent = '✓ Guardado';
+      renderSavedDocumentsList();
+      window.SmartEduUI?.showToast(`Resumen "${activeDocument.title}" guardado en tu biblioteca.`);
+    }
+
+    function closeActiveSummary() {
+      document.getElementById('ai-results').style.display = 'none';
+      document.getElementById('upload-section').style.display = 'block';
+      document.getElementById('dropzone').style.display = 'block';
+      document.getElementById('ai-loading').style.display = 'none';
+      updateQuotaUI();
+      renderSavedDocumentsList();
+    }
+
+    function prepareNewUpload() {
+      closeActiveSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.SmartEduUI?.showToast('Resumen guardado. Ya podés cargar otro documento.');
+    }
+
+    function switchTab(tabId, tabEl) {
       document.querySelectorAll('.ai-tab').forEach(t => t.classList.remove('active'));
-      event.target.classList.add('active');
+      if (tabEl) tabEl.classList.add('active');
 
       document.getElementById('tab-summary').style.display = tabId === 'tab-summary' ? 'block' : 'none';
       document.getElementById('tab-glossary').style.display = tabId === 'tab-glossary' ? 'block' : 'none';
@@ -290,11 +634,11 @@
         if (mode === 'socratico') {
           heading.textContent = '🦉 Tutor Socrático';
           caption.textContent = 'Modo pedagógico: La IA te desafía con preguntas guía para que pienses.';
-          appendAiMessage("🦉 <strong>Tutor Socrático Activo:</strong> ¡Excelente elección, Milton! No te daré las respuestas servidas. Analizaremos juntos los conceptos fundamentales de tu apunte mediante razonamiento inductivo. ¿Qué concepto de las integrales querés poner a prueba?");
+          appendAiMessage("🦉 <strong>Tutor Socrático Activo:</strong> No te daré las respuestas servidas. Analizaremos juntos los conceptos de este apunte mediante preguntas guía. ¿Con qué tema querés empezar?");
         } else {
           heading.textContent = '💬 Chat del Resumidor';
           caption.textContent = 'Modo Normal: Explicaciones directas, resúmenes y resolución de consultas.';
-          appendAiMessage("🤖 <strong>Modo Normal:</strong> Estoy listo para resolver cualquier duda concreta sobre el texto de integrales.");
+          appendAiMessage("🤖 <strong>Modo Normal:</strong> Estoy listo para resolver cualquier duda concreta sobre el documento actual.");
         }
       }
     }
@@ -325,8 +669,7 @@
       if (!val) return;
 
       const box = document.getElementById('chat-messages');
-      
-      // User message
+
       const userDiv = document.createElement('div');
       userDiv.style.alignSelf = 'flex-end';
       userDiv.style.background = 'var(--primary)';
@@ -340,14 +683,14 @@
       input.value = '';
       box.scrollTop = box.scrollHeight;
 
-      // Simulated AI answer based on mode
+      const docTitle = activeDocument?.title || 'el apunte';
       setTimeout(() => {
         if (currentChatMode === 'socratico') {
-          appendAiMessage(`🦉 <strong>Tutor Socrático:</strong> Planteas un gran punto sobre <em>"${val}"</em>. Antes de darte la regla formal, reflexionemos: si la derivada de x³ es 3x², ¿qué ocurre cuando invertimos el proceso infinitesimal? ¿Qué significado físico tiene sumar una constante arbitraria 'C'?`);
+          appendAiMessage(`🦉 <strong>Tutor Socrático:</strong> Buen planteo sobre <em>"${escapeHtml(val)}"</em> en <em>${escapeHtml(docTitle)}</em>. Antes de darte la definición cerrada, ¿cómo lo relacionarías con los conceptos principales que aparecen en el resumen?`);
         } else {
-          appendAiMessage(`🤖 <strong>SmartEdu IA:</strong> Con respecto a <em>"${val}"</em>: En el apunte de cálculo, la antiderivada general representa a toda la familia de funciones cuya derivada coincide con el integrando. Por ejemplo, ∫ f'(x) dx = f(x) + C.`);
+          appendAiMessage(`🤖 <strong>SmartEdu IA:</strong> Sobre <em>"${escapeHtml(val)}"</em> en <em>${escapeHtml(docTitle)}</em>: el documento destaca la relación entre la definición teórica y su aplicación práctica para resolver ejercicios paso a paso.`);
         }
-      }, 700);
+      }, 650);
     }
 
     /* ── EXAM ENGINE (Modo Examen con Barra de Progreso) ── */
@@ -390,9 +733,12 @@
     let examQuestions = [];
 
     function startExamSession() {
-      const size = parseInt(document.getElementById('exam-size').value, 10) || 5;
+      const requested = parseInt(document.getElementById('exam-size').value, 10) || 5;
+      const { maxQuestions } = getPlanLimits();
+      const allowedSize = Math.min(requested, maxQuestions);
       const diff = document.getElementById('exam-difficulty').value;
-      examTotal = Math.min(size, EXAM_BANK.length);
+
+      examTotal = Math.min(allowedSize, EXAM_BANK.length);
       examQuestions = EXAM_BANK.slice(0, examTotal);
       examCurrentIndex = 0;
       examScore = 0;
@@ -449,7 +795,6 @@
         feedback.innerHTML = `<strong style="color:var(--error);">Incorrecto ❌</strong><p style="color:var(--text-muted);margin:4px 0 0;">${q.exp}</p>`;
       }
 
-      // Update progress bar to include this answered question
       const answeredNow = examCurrentIndex + 1;
       const pctNow = Math.round((answeredNow / examTotal) * 100);
       document.getElementById('exam-progress-label').textContent = `Pregunta ${answeredNow} de ${examTotal} (${answeredNow} respondidas)`;
@@ -479,14 +824,14 @@
 
       const pct = Math.round((examScore / examTotal) * 100);
       const earnedXp = examScore * 40;
-      window.SmartState.addXp(earnedXp);
+      if (typeof window.SmartState?.addXp === 'function') window.SmartState.addXp(earnedXp);
 
       document.getElementById('result-title').textContent = pct >= 60 ? '🎉 ¡Examen Aprobado!' : '📚 Examen Finalizado';
       document.getElementById('result-score-text').innerHTML = `
         Puntuación: <strong>${examScore} de ${examTotal}</strong> aciertos (${pct}% de dominio).<br>
         <span style="color:var(--xp-gold);font-weight:700;margin-top:6px;display:inline-block;">+${earnedXp} XP Ganados</span>
       `;
-      window.SmartEduUI.showToast(`Examen completado: ${examScore}/${examTotal} aciertos (+${earnedXp} XP)`);
+      window.SmartEduUI?.showToast(`Examen completado: ${examScore}/${examTotal} aciertos (+${earnedXp} XP)`);
     }
 
     function resetExam() {
@@ -494,6 +839,14 @@
       document.getElementById('exam-session-card').style.display = 'none';
       document.getElementById('exam-result-card').style.display = 'none';
     }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateQuotaUI();
+      renderSavedDocumentsList();
+    });
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/aula.js"></script>
 </body>
+
 </html>

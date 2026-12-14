@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,11 +9,13 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/aula.css">
 </head>
+
 <body>
 
   <div class="app-container">
-    
+
     <!-- App Shell Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-logo">
@@ -26,7 +29,7 @@
           <span class="icon">📊</span> Dashboard
         </a>
         <a href="resumidor.html" class="nav-item">
-          <span class="icon">⚡</span> Resumidor & IA
+          <span class="icon">⚡</span> Resumidor &amp; IA
         </a>
         <a href="roadmap.html" class="nav-item">
           <span class="icon">🗺️</span> Roadmap Adaptativo
@@ -35,7 +38,7 @@
           <span class="icon">⚔️</span> Trivia 1vs1
         </a>
 
-        <div class="nav-section-title">Gamificación & Social</div>
+        <div class="nav-section-title">Gamificación &amp; Social</div>
         <a href="tienda.html" class="nav-item">
           <span class="icon">🛒</span> Tienda de Puntos
         </a>
@@ -43,10 +46,10 @@
           <span class="icon">🏆</span> Clasificación Elo
         </a>
         <a href="comunidad.html" class="nav-item">
-          <span class="icon">👥</span> Comunidad & Votos
+          <span class="icon">👥</span> Comunidad &amp; Votos
         </a>
 
-        <div class="nav-section-title">Académico & Cuenta</div>
+        <div class="nav-section-title">Académico &amp; Cuenta</div>
         <a href="analitica.html" class="nav-item">
           <span class="icon">🎯</span> Analítica de Errores
         </a>
@@ -56,59 +59,94 @@
       </nav>
 
       <div class="sidebar-user">
-        <div class="avatar">MB</div>
+        <div class="avatar" id="mod-user-avatar">MB</div>
         <div class="user-info">
-          <div class="user-name">Milton Borsato</div>
-          <div class="user-level">Plan Freemium</div>
+          <div class="user-name" id="mod-user-name">Milton Borsato</div>
+          <div class="user-level" id="mod-user-plan">Plan Freemium</div>
         </div>
       </div>
     </aside>
 
     <!-- Main Content -->
     <div class="main-wrapper">
-      
+
       <!-- Topbar Header -->
       <header class="topbar">
         <div class="topbar-title">
-          <h1>Panel de Moderación & Auditoría de Contenido (CUR 14)</h1>
+          <h1>Panel de Moderación &amp; Auditoría de Contenido (CUR 14)</h1>
         </div>
-
-        <div class="gamification-bar">
-          <div class="stat-pill streak">🔥 <span id="stat-streak">7 días🔥</span></div>
-          <div class="stat-pill elo">⚔️ <span id="stat-elo">1240 ELO</span></div>
-          <div class="stat-pill xp">✨ <span id="stat-xp">3850 XP</span></div>
-          <div class="stat-pill coins">🪙 <span id="stat-coins">450 Pts</span></div>
+      
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <a href="comunidad.html" class="btn btn-secondary btn-sm">← Volver a Comunidad</a>
         </div>
       </header>
 
       <!-- Main Body Content -->
       <main class="content-body">
-        
+
         <div class="card" style="margin-bottom: 24px;">
-          <span class="badge badge-gold" style="margin-bottom: 8px;">Rol Administrador / Moderador</span>
-          <h2 class="card-title" style="font-size: 22px;">Gestión de Contenido Reportado por la Comunidad</h2>
-          <p style="color: var(--text-muted); font-size: 13px;">Revisá las preguntas marcadas por supuestos errores conceptuales o typos.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <span class="badge badge-gold" style="margin-bottom: 8px;" id="mod-role-badge">Rol Administrador /
+                Moderador</span>
+              <h2 class="card-title" style="font-size: 22px;">Gestión de Contenido Reportado por la Comunidad</h2>
+              <p style="color: var(--text-muted); font-size: 13px;">
+                Revisá las preguntas reportadas: podés desestimar, editar conservando estadísticas o dar de baja.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-role" onclick="toggleModeratorRole()">
+              Cambiar Rol (Moderador / Estudiante)
+            </button>
+          </div>
+        </div>
+
+        <!-- Aviso si no tiene permisos de moderación -->
+        <div class="card" id="mod-restricted-alert"
+          style="display: none; margin-bottom: 24px; border-color: var(--error);">
+          <h3 class="card-title" style="margin-bottom: 6px;">🔒 Acceso Restringido (CUR 14)</h3>
+          <p style="color: var(--text-muted); font-size: 13px; margin: 0;">
+            Solo usuarios con rol <strong>Moderador</strong> o <strong>Administrador</strong> pueden ejecutar acciones
+            de moderación sobre contenido reportado.
+          </p>
         </div>
 
         <!-- Moderation Queue -->
         <div class="card">
-          <h3 class="card-title" style="margin-bottom: 16px;">Cola de Auditoría (1 Pendiente)</h3>
+          <h3 class="card-title" style="margin-bottom: 16px;" id="mod-queue-title">Cola de Auditoría (1 Pendiente)</h3>
 
-          <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: rgba(0,0,0,0.2);" id="mod-item-1">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-              <span class="badge badge-error">Motivo: Respuesta Incorrecta</span>
+          <div
+            style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: rgba(0,0,0,0.2);"
+            id="mod-item-1">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <span class="badge badge-error">Motivo: Respuesta Incorrecta</span>
+                <span class="badge badge-primary" id="mod-status-1">Pendiente</span>
+              </div>
               <span style="font-size: 12px; color: var(--text-subtle);">Reportado por 3 usuarios</span>
             </div>
 
-            <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 6px;">Pregunta: ¿Cuál es el límite cuando x→0 de (sin x)/x?</h4>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Respuesta registrada actual: 0 (El usuario afirma que la respuesta correcta es 1).</p>
+            <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 6px;" id="mod-question-1">
+              Pregunta: ¿Cuál es el límite cuando x→0 de (sin x)/x?
+            </h4>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;" id="mod-answer-1">
+              Respuesta registrada actual: 0 (El usuario afirma que la respuesta correcta es 1).
+            </p>
+            <p style="font-size: 12px; color: var(--text-subtle); margin-bottom: 16px;">
+              Estadísticas conservadas: <strong id="mod-stats-1">+14 votos · 42 usos en trivia</strong>
+            </p>
 
-            <div style="display: flex; gap: 12px;">
-              <button class="btn btn-primary btn-sm" onclick="resolveReport('Aprobado y Editado')">
-                ✅ Aprobar Corrección (Respuesta = 1)
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-edit-1" onclick="editPreservingStats()">
+                ✏️ Editar (Conserva Estadísticas)
               </button>
-              <button class="btn btn-secondary btn-sm" onclick="resolveReport('Desestimado')">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dismiss-1"
+                onclick="resolveReport('Desestimado')">
                 ❌ Desestimar Reporte
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-remove-1"
+                onclick="resolveReport('Dado de baja')">
+                🗑️ Dar de Baja
               </button>
             </div>
           </div>
@@ -122,11 +160,120 @@
   <script src="assets/js/state.js"></script>
   <script src="assets/js/navigation.js"></script>
   <script>
-    function resolveReport(status) {
-      document.getElementById('mod-item-1').style.opacity = '0.4';
-      document.getElementById('mod-item-1').style.pointerEvents = 'none';
-      window.SmartEduUI.showToast(`Estado actualizado: ${status}`);
+    function getSystemRole() {
+      return window.SmartState?.data?.user?.systemRole || 'Estudiante';
     }
+
+    function setSystemRole(nextRole) {
+      if (!window.SmartState) return;
+      if (!window.SmartState.data) window.SmartState.data = {};
+      if (!window.SmartState.data.user) window.SmartState.data.user = {};
+      window.SmartState.data.user.systemRole = nextRole;
+      if (typeof window.SmartState.save === 'function') {
+        window.SmartState.save();
+      }
+    }
+
+    function canModerate() {
+      const role = getSystemRole().toLowerCase();
+      return role === 'moderador' || role === 'administrador';
+    }
+
+    function updateRoleUI() {
+      const role = getSystemRole();
+      const allowed = canModerate();
+      const badge = document.getElementById('mod-role-badge');
+      const alertBox = document.getElementById('mod-restricted-alert');
+
+      if (badge) badge.textContent = `Rol actual: ${role}`;
+      if (alertBox) alertBox.style.display = allowed ? 'none' : 'block';
+
+      ['btn-edit-1', 'btn-dismiss-1', 'btn-remove-1'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.disabled = !allowed;
+      });
+    }
+
+    function toggleModeratorRole() {
+      const current = getSystemRole();
+      const next = current === 'Estudiante'
+        ? 'Moderador'
+        : current === 'Moderador'
+          ? 'Administrador'
+          : 'Estudiante';
+      setSystemRole(next);
+      updateRoleUI();
+      window.SmartEduUI?.showToast(`Rol actualizado en sesión: ${next}`);
+    }
+
+    function editPreservingStats() {
+      if (!canModerate()) {
+        window.SmartEduUI?.showToast('⚠️ Se requiere rol Moderador o Administrador para editar.');
+        return;
+      }
+      const qEl = document.getElementById('mod-question-1');
+      const aEl = document.getElementById('mod-answer-1');
+      const sEl = document.getElementById('mod-status-1');
+      const tEl = document.getElementById('mod-queue-title');
+
+      if (qEl) qEl.textContent = 'Pregunta: ¿Cuál es el límite cuando x→0 de (sin x)/x?';
+      if (aEl) aEl.textContent = 'Respuesta oficial actualizada: 1 (corrección aplicada conservando votos y usos).';
+      if (sEl) {
+        sEl.textContent = 'Editado · Estadísticas Conservadas';
+        sEl.className = 'badge badge-gold';
+      }
+      if (tEl) tEl.textContent = 'Cola de Auditoría (0 Pendientes)';
+      window.SmartEduUI?.showToast('✅ Pregunta editada manteniendo intactas sus estadísticas.');
+    }
+
+    function resolveReport(status) {
+      if (!canModerate()) {
+        window.SmartEduUI?.showToast('⚠️ Se requiere rol Moderador o Administrador para moderar.');
+        return;
+      }
+
+      const item = document.getElementById('mod-item-1');
+      const statusBadge = document.getElementById('mod-status-1');
+      const queueTitle = document.getElementById('mod-queue-title');
+
+      if (statusBadge) {
+        statusBadge.textContent = status;
+        statusBadge.className = status === 'Dado de baja' ? 'badge badge-error' : 'badge badge-secondary';
+      }
+      if (queueTitle) {
+        queueTitle.textContent = 'Cola de Auditoría (0 Pendientes)';
+      }
+      if (status === 'Dado de baja' && item) {
+        item.style.opacity = '0.45';
+      }
+
+      window.SmartEduUI?.showToast(`Estado actualizado: ${status}`);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const u = window.SmartState?.data?.user;
+      if (u) {
+        const nameEl = document.getElementById('mod-user-name');
+        const planEl = document.getElementById('mod-user-plan');
+        const avatarEl = document.getElementById('mod-user-avatar');
+        const streakEl = document.getElementById('stat-streak');
+        const eloEl = document.getElementById('stat-elo');
+        const xpEl = document.getElementById('stat-xp');
+        const coinsEl = document.getElementById('stat-coins');
+
+        if (u.name && nameEl) nameEl.textContent = u.name;
+        if (u.plan && planEl) planEl.textContent = `Plan ${u.plan}`;
+        if (u.avatar && avatarEl) avatarEl.textContent = u.avatar;
+        if (typeof u.streakDays === 'number' && streakEl) streakEl.textContent = `${u.streakDays} días🔥`;
+        if (typeof u.elo === 'number' && eloEl) eloEl.textContent = `${u.elo.toLocaleString('es-AR')} ELO`;
+        if (typeof u.xp === 'number' && xpEl) xpEl.textContent = `${u.xp.toLocaleString('es-AR')} XP`;
+        if (typeof u.coins === 'number' && coinsEl) coinsEl.textContent = `${u.coins.toLocaleString('es-AR')} Pts`;
+      }
+      updateRoleUI();
+    });
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/aula.js"></script>
 </body>
+
 </html>

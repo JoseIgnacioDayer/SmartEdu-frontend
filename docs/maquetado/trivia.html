@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,37 +9,25 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/aula.css">
 </head>
+
 <body>
 
   <div class="app-container">
-    
+
     <!-- App Shell Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
 
     <!-- Main Content -->
     <div class="main-wrapper">
-      
+
+      <!-- Topbar Header -->
       <!-- Topbar Header -->
       <header class="topbar">
-        <div class="topbar-title">
-          <span style="font-size:20px;" aria-hidden="true">⚔️</span>
-          <h1>Trivia 1vs1 Asincrónica</h1>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <!-- Navigation Steps -->
-          <div style="display:flex;background:rgba(0,0,0,0.25);border-radius:var(--radius-full);padding:3px;border:1px solid var(--border-color);">
-            <button id="btn-trivia-lobby" class="btn btn-sm" style="background:var(--primary);color:#fff;border-radius:var(--radius-full);padding:5px 12px;font-size:12px;" onclick="showTriviaStep('lobby')">
-              1. Mis Partidas
-            </button>
-            <button id="btn-trivia-wheel" class="btn btn-ghost btn-sm" style="color:var(--text-muted);border-radius:var(--radius-full);padding:5px 12px;font-size:12px;" onclick="showTriviaStep('wheel')">
-              2. Materia
-            </button>
-            <button id="btn-trivia-arena" class="btn btn-ghost btn-sm" style="color:var(--text-muted);border-radius:var(--radius-full);padding:5px 12px;font-size:12px;" onclick="showTriviaStep('arena')">
-              3. Duelo 1vs1
-            </button>
-          </div>
-          <span class="badge badge-blue">ELO: 1.240</span>
+        <div class="topbar-title" style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;">
+          <span style="font-size:20px;line-height:1;flex-shrink:0;" aria-hidden="true">⚔️</span>
+          <h1 style="margin:0;white-space:nowrap;">Trivia 1vs1 Asincrónica</h1>
         </div>
       </header>
 
@@ -46,35 +35,53 @@
       <main class="content-body">
 
         <!-- ══════════════════════════════════════════════
-             PASO 1: LOBBY DE TRIVIAS ACTIVAS (ESTILO PREGUNTADOS)
+             PASO 1: LOBBY DE TRIVIAS ACTIVAS (CUR 08)
         ══════════════════════════════════════════════ -->
         <div id="step-trivia-lobby">
-          
+
           <div class="card" style="margin-bottom: 24px;">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
               <div>
-                <span class="badge badge-gold" style="margin-bottom: 6px;">Lobby Estilo Preguntados</span>
+                <span class="badge badge-primary" style="margin-bottom: 6px;">CUR 08 · Duelos Asincrónicos</span>
                 <h2 class="card-title" style="font-size: 22px;">Tus Desafíos 1vs1</h2>
                 <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">
                   Partidas asincrónicas por turnos. Respondé a tiempo para sumar puntos ELO y mantener tu racha.
                 </p>
               </div>
-
-              <button class="btn btn-accent btn-lg" onclick="startNewTriviaMatch()">
-                ⚔️ Nueva Partida Elo
-              </button>
+          
+              <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                <div
+                  style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--radius-md);background:linear-gradient(135deg,rgba(6,182,212,0.16),rgba(99,102,241,0.16));border:1px solid rgba(6,182,212,0.45);">
+                  <span style="font-size:20px;" aria-hidden="true">🏅</span>
+                  <div>
+                    <div
+                      style="font-size:10px;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted);font-weight:700;">
+                      Tu Rating</div>
+                    <div style="font-family:var(--font-heading);font-size:16px;font-weight:800;color:var(--elo-cyan);"
+                      id="lobby-elo-display">1.240 ELO</div>
+                  </div>
+                </div>
+          
+                <button type="button" class="btn btn-primary" onclick="startNewTriviaMatch()">
+                  Nueva Partida ELO
+                </button>
+              </div>
             </div>
           </div>
 
           <!-- Section: Tu Turno -->
           <div style="margin-bottom: 24px;">
-            <h3 style="font-size: 16px; font-weight: 700; color: var(--color-cyan); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <h3
+              style="font-size: 16px; font-weight: 700; color: var(--color-cyan); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
               <span>⚡</span> Tu Turno para Jugar (1)
             </h3>
 
-            <div class="card card-highlight" style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div class="card card-highlight"
+              style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
               <div style="display: flex; align-items: center; gap: 16px;">
-                <div class="avatar" style="background:linear-gradient(135deg,#EC4899,#8B5CF6); width: 52px; height: 52px; font-size: 18px;" aria-label="Avatar de José Dayer">JD</div>
+                <div class="avatar"
+                  style="background:linear-gradient(135deg,#EC4899,#8B5CF6); width: 52px; height: 52px; font-size: 18px;"
+                  aria-label="Avatar de José Dayer">JD</div>
                 <div>
                   <div style="font-weight: 800; font-size: 16px;">José Dayer</div>
                   <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
@@ -84,8 +91,8 @@
               </div>
 
               <div style="display: flex; align-items: center; gap: 12px;">
-                <span class="badge badge-gold">⏳ Te toca responder</span>
-                <button class="btn btn-primary" onclick="proceedToSubjectSelection('José Dayer', 1210, 'Matemática')">
+                <span class="badge badge-gold">Te toca responder</span>
+                <button type="button" class="btn btn-primary" onclick="proceedToSubjectSelection('José Dayer', 1210)">
                   Jugar Ronda ➔
                 </button>
               </div>
@@ -94,13 +101,17 @@
 
           <!-- Section: Esperando Rival -->
           <div style="margin-bottom: 24px;">
-            <h3 style="font-size: 16px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <h3
+              style="font-size: 16px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
               <span>🕒</span> Esperando Respuesta del Rival (1)
             </h3>
 
-            <div class="card" style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div class="card"
+              style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
               <div style="display: flex; align-items: center; gap: 16px;">
-                <div class="avatar" style="background:linear-gradient(135deg,#3B82F6,#06B6D4); width: 52px; height: 52px; font-size: 18px;">FG</div>
+                <div class="avatar"
+                  style="background:linear-gradient(135deg,#3B82F6,#06B6D4); width: 52px; height: 52px; font-size: 18px;">
+                  FG</div>
                 <div>
                   <div style="font-weight: 800; font-size: 16px;">Francisca Gramaglia</div>
                   <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
@@ -111,8 +122,9 @@
 
               <div style="display: flex; align-items: center; gap: 12px;">
                 <span class="badge badge-blue">Esperando a Francisca...</span>
-                <button class="btn btn-secondary btn-sm" onclick="window.SmartEduUI.showToast('Recordatorio enviado a Francisca 🔔')">
-                  Recordar 🔔
+                <button type="button" class="btn btn-secondary btn-sm"
+                  onclick="window.SmartEduUI?.showToast('Recordatorio enviado a Francisca')">
+                  Recordar
                 </button>
               </div>
             </div>
@@ -120,11 +132,13 @@
 
           <!-- Section: Historial Reciente -->
           <div>
-            <h3 style="font-size: 16px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <h3
+              style="font-size: 16px; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
               <span>🏆</span> Partidas Finalizadas Recientemente
             </h3>
 
-            <div class="card" style="padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="card"
+              style="padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
               <div style="display: flex; align-items: center; gap: 14px;">
                 <span style="font-size: 24px;">👑</span>
                 <div>
@@ -139,70 +153,79 @@
         </div>
 
         <!-- ══════════════════════════════════════════════
-             PASO 2: CARRUSEL / SELECTOR DE MATERIA O ÁREA
+             PASO 2: CARRUSEL / SELECTOR DE MATERIA
         ══════════════════════════════════════════════ -->
         <div id="step-trivia-wheel" style="display: none;">
-          
-          <div class="card" style="margin-bottom: 24px; text-align: center; padding: 24px;">
-            <button class="btn btn-secondary btn-sm" style="position: absolute; left: 24px; top: 24px;" onclick="showTriviaStep('lobby')">
+
+          <div class="card" style="margin-bottom: 24px; text-align: center; padding: 24px; position: relative;">
+            <button type="button" class="btn btn-secondary btn-sm" style="position: absolute; left: 24px; top: 24px;"
+              onclick="showTriviaStep('lobby')">
               ← Volver al Lobby
             </button>
-            <span class="badge badge-gold" style="margin-bottom: 10px;">Paso 2: Selección Temática</span>
+            <span class="badge badge-primary" style="margin-bottom: 10px;">Paso 2: Selección Temática</span>
             <h2 class="card-title" style="font-size: 24px; font-weight: 800;">¿Qué materia te tocará en este duelo?</h2>
             <p style="color: var(--text-muted); font-size: 14px; max-width: 500px; margin: 6px auto 20px;">
-              Elegí un área temática o dejá que la ruleta estilo Preguntados seleccione una al azar.
+              Elegí un área temática o dejá que la ruleta seleccione una al azar.
             </p>
 
-            <button id="btn-spin-wheel" class="btn btn-accent btn-lg" style="font-size: 16px; padding: 14px 32px; box-shadow: 0 0 20px rgba(139,92,246,0.35);" onclick="spinTriviaWheel()">
-              🎲 ¡Girar Ruleta de Materias!
+            <button type="button" id="btn-spin-wheel" class="btn btn-primary" style="padding: 12px 26px;"
+              onclick="spinTriviaWheel()">
+              🎲 Girar Ruleta de Materias
             </button>
           </div>
 
           <!-- Carrusel de Materias -->
-          <div id="subjects-carousel-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px;">
-            
-            <!-- Materia 1: Matemática -->
-            <div class="card subject-card active-subject" id="subj-mat" style="border: 2px solid var(--primary); background: rgba(99, 102, 241, 0.15); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;" onclick="selectSubject('Matemática Superior', '📐')">
+          <div id="subjects-carousel-container"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px;">
+
+            <div class="card subject-card active-subject" id="subj-mat"
+              style="border: 2px solid var(--primary); background: rgba(99, 102, 241, 0.15); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;"
+              onclick="selectSubject('Matemática Superior', '📐')">
               <div style="font-size: 40px; margin-bottom: 8px;">📐</div>
               <h4 style="font-size: 16px; font-weight: 700; margin: 0 0 4px;">Matemática</h4>
               <p style="font-size: 11px; color: var(--text-muted); margin: 0 0 12px;">Cálculo, Derivadas, Álgebra</p>
               <span class="badge badge-primary" style="font-size: 11px;">Seleccionar</span>
             </div>
 
-            <!-- Materia 2: Historia -->
-            <div class="card subject-card" id="subj-hist" style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;" onclick="selectSubject('Historia & Sociedad', '🏛️')">
+            <div class="card subject-card" id="subj-hist"
+              style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;"
+              onclick="selectSubject('Historia & Sociedad', '🏛️')">
               <div style="font-size: 40px; margin-bottom: 8px;">🏛️</div>
               <h4 style="font-size: 16px; font-weight: 700; margin: 0 0 4px;">Historia</h4>
               <p style="font-size: 11px; color: var(--text-muted); margin: 0 0 12px;">Argentina, Global, Fechas</p>
               <span class="badge badge-gold" style="font-size: 11px;">Seleccionar</span>
             </div>
 
-            <!-- Materia 3: Biología -->
-            <div class="card subject-card" id="subj-bio" style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;" onclick="selectSubject('Biología & Ciencias', '🧬')">
+            <div class="card subject-card" id="subj-bio"
+              style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;"
+              onclick="selectSubject('Biología & Ciencias', '🧬')">
               <div style="font-size: 40px; margin-bottom: 8px;">🧬</div>
               <h4 style="font-size: 16px; font-weight: 700; margin: 0 0 4px;">Biología</h4>
               <p style="font-size: 11px; color: var(--text-muted); margin: 0 0 12px;">Células, Genética, Anatomía</p>
               <span class="badge badge-blue" style="font-size: 11px;">Seleccionar</span>
             </div>
 
-            <!-- Materia 4: Literatura -->
-            <div class="card subject-card" id="subj-lit" style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;" onclick="selectSubject('Literatura & Lengua', '📚')">
+            <div class="card subject-card" id="subj-lit"
+              style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;"
+              onclick="selectSubject('Literatura & Lengua', '📚')">
               <div style="font-size: 40px; margin-bottom: 8px;">📚</div>
               <h4 style="font-size: 16px; font-weight: 700; margin: 0 0 4px;">Literatura</h4>
               <p style="font-size: 11px; color: var(--text-muted); margin: 0 0 12px;">Gramática, Autores, Textos</p>
               <span class="badge badge-violet" style="font-size: 11px;">Seleccionar</span>
             </div>
 
-            <!-- Materia 5: Tecnología -->
-            <div class="card subject-card" id="subj-tech" style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;" onclick="selectSubject('Tecnología & Algoritmos', '💻')">
+            <div class="card subject-card" id="subj-tech"
+              style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;"
+              onclick="selectSubject('Tecnología & Algoritmos', '💻')">
               <div style="font-size: 40px; margin-bottom: 8px;">💻</div>
               <h4 style="font-size: 16px; font-weight: 700; margin: 0 0 4px;">Tecnología</h4>
               <p style="font-size: 11px; color: var(--text-muted); margin: 0 0 12px;">Código, Lógica, Redes</p>
               <span class="badge badge-primary" style="font-size: 11px;">Seleccionar</span>
             </div>
 
-            <!-- Materia 6: Geografía -->
-            <div class="card subject-card" id="subj-geo" style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;" onclick="selectSubject('Geografía Universal', '🌍')">
+            <div class="card subject-card" id="subj-geo"
+              style="border: 1px solid var(--border-color); text-align: center; padding: 20px; cursor: pointer; transition: all 0.25s ease;"
+              onclick="selectSubject('Geografía Universal', '🌍')">
               <div style="font-size: 40px; margin-bottom: 8px;">🌍</div>
               <h4 style="font-size: 16px; font-weight: 700; margin: 0 0 4px;">Geografía</h4>
               <p style="font-size: 11px; color: var(--text-muted); margin: 0 0 12px;">Capitales, Relieves, Clima</p>
@@ -214,27 +237,30 @@
         </div>
 
         <!-- ══════════════════════════════════════════════
-             PASO 3: PANTALLA DE JUEGO 1VS1 (ARENA ACTUAL)
+             PASO 3: PANTALLA DE JUEGO 1VS1 (CUR 08 & CUR 09)
         ══════════════════════════════════════════════ -->
         <div id="step-trivia-arena" style="display: none;">
 
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-            <button class="btn btn-secondary btn-sm" onclick="showTriviaStep('wheel')">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="showTriviaStep('wheel')">
               ← Cambiar Materia
             </button>
             <span class="badge badge-primary" id="arena-current-subject">Materia: Matemática Superior</span>
           </div>
 
-          <!-- 1vs1 Duel Arena (CUR 8) -->
+          <!-- 1vs1 Duel Arena -->
           <div class="card card-glass" id="arena-card">
-            
+
             <!-- Match Scoreboard Header -->
             <div class="trivia-header">
               <!-- Player 1 (You) -->
               <div class="player-card">
-                <div class="avatar" style="background: linear-gradient(135deg, var(--primary), var(--accent-purple)); width: 48px; height: 48px; font-size: 16px;">MB</div>
+                <div class="avatar"
+                  style="background: linear-gradient(135deg, var(--primary), var(--accent-purple)); width: 48px; height: 48px; font-size: 16px;"
+                  id="player1-avatar">MB</div>
                 <div>
-                  <div style="font-weight: 800; font-size: 15px;">Milton (Tú)</div>
+                  <div style="font-weight: 800; font-size: 15px;" id="player1-name">Milton (Tú)</div>
                   <div style="font-size: 12px; color: var(--elo-cyan);" id="player1-elo">1240 ELO</div>
                 </div>
               </div>
@@ -247,7 +273,9 @@
 
               <!-- Player 2 (Opponent) -->
               <div class="player-card" style="flex-direction: row-reverse; text-align: right;">
-                <div class="avatar" style="background: linear-gradient(135deg, #EC4899, #8B5CF6); width: 48px; height: 48px; font-size: 16px;">JD</div>
+                <div class="avatar"
+                  style="background: linear-gradient(135deg, #EC4899, #8B5CF6); width: 48px; height: 48px; font-size: 16px;">
+                  JD</div>
                 <div>
                   <div style="font-weight: 800; font-size: 15px;" id="opponent-name">José Dayer</div>
                   <div style="font-size: 12px; color: var(--elo-cyan);" id="opponent-elo">1210 ELO</div>
@@ -255,18 +283,20 @@
               </div>
             </div>
 
-            <!-- Power-ups Bar (CUR 9) -->
-            <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.3); padding: 12px 20px; border-radius: var(--radius-md); margin-bottom: 24px; flex-wrap: wrap; gap: 10px;">
-              <span style="font-size: 13px; font-weight: 700; color: var(--xp-gold);">⚡ Ayudas de Juego (Power-ups):</span>
-              
-              <div style="display: flex; gap: 10px;">
-                <button class="btn btn-secondary btn-sm" onclick="usePowerup('fiftyFifty')" id="btn-5050">
+            <!-- Power-ups Bar (CUR 09) -->
+            <div
+              style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.3); padding: 12px 20px; border-radius: var(--radius-md); margin-bottom: 24px; flex-wrap: wrap; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--xp-gold);">Ayudas de un solo uso (CUR
+                09):</span>
+
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="usePowerup('fiftyFifty')" id="btn-5050">
                   ✂️ 50/50 (<span id="count-5050">3</span>)
                 </button>
-                <button class="btn btn-secondary btn-sm" onclick="usePowerup('aiHint')" id="btn-hint">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="usePowerup('aiHint')" id="btn-hint">
                   🤖 Pista IA (<span id="count-hint">2</span>)
                 </button>
-                <button class="btn btn-secondary btn-sm" onclick="usePowerup('extraTime')" id="btn-time">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="usePowerup('extraTime')" id="btn-time">
                   ⏳ +10s (<span id="count-time">4</span>)
                 </button>
               </div>
@@ -274,22 +304,34 @@
 
             <!-- Question Content -->
             <div style="text-align: center; margin-bottom: 24px; padding: 0 20px;">
-              <span class="badge badge-gold" style="margin-bottom: 12px;" id="question-subject-badge">Materia: Matemática Superior</span>
+              <span class="badge badge-gold" style="margin-bottom: 12px;" id="question-subject-badge">Materia:
+                Matemática Superior</span>
               <h2 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700;" id="question-text">
                 ¿Cuál es la derivada de la función f(x) = ln(x² + 1)?
               </h2>
+              <p id="trivia-hint-box"
+                style="display: none; margin: 12px auto 0; max-width: 560px; font-size: 13px; color: var(--color-cyan); background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: var(--radius-md); padding: 10px 14px;">
+              </p>
             </div>
 
             <!-- 4 Answer Options -->
             <div class="trivia-options" id="trivia-options">
-              <div class="option-btn" onclick="selectTriviaOption(this, false, 'opt-a')">A) 1 / (x² + 1)</div>
-              <div class="option-btn" onclick="selectTriviaOption(this, true, 'opt-b')">B) 2x / (x² + 1)</div>
-              <div class="option-btn" onclick="selectTriviaOption(this, false, 'opt-c')">C) 2x ln(x² + 1)</div>
-              <div class="option-btn" onclick="selectTriviaOption(this, false, 'opt-d')">D) x / (x² + 1)</div>
+              <div class="option-btn" onclick="selectTriviaOption(this, false)">A) 1 / (x² + 1)</div>
+              <div class="option-btn" onclick="selectTriviaOption(this, true)">B) 2x / (x² + 1)</div>
+              <div class="option-btn" onclick="selectTriviaOption(this, false)">C) 2x ln(x² + 1)</div>
+              <div class="option-btn" onclick="selectTriviaOption(this, false)">D) x / (x² + 1)</div>
             </div>
 
-            <div style="margin-top: 24px; text-align: center;">
-              <button class="btn btn-secondary btn-sm" onclick="showTriviaStep('lobby')">
+            <div id="trivia-round-feedback"
+              style="display: none; margin-top: 18px; padding: 14px 16px; border-radius: var(--radius-md); font-size: 13px; text-align: left;">
+            </div>
+            
+            <div style="margin-top: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-trivia-next" style="display: none;"
+                onclick="nextTriviaRound()">
+                Siguiente Ronda ➔
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="showTriviaStep('lobby')">
                 Volver al Lobby de Partidas
               </button>
             </div>
@@ -309,73 +351,85 @@
     let timerVal = 15;
     let timerInterval;
     let chosenSubject = 'Matemática Superior';
+    let roundAnswered = false;
+    let usedPowerupsInRound = new Set();
 
     const QUESTIONS_BY_SUBJECT = {
       'Matemática Superior': {
         q: '¿Cuál es la derivada de la función f(x) = ln(x² + 1)?',
         opts: ['A) 1 / (x² + 1)', 'B) 2x / (x² + 1)', 'C) 2x ln(x² + 1)', 'D) x / (x² + 1)'],
-        correct: 1
+        correct: 1,
+        hint: 'Aplicá la regla de la cadena: la derivada de ln(u) es u′ / u.'
       },
       'Historia & Sociedad': {
         q: '¿En qué año se sancionó la Constitución Nacional Argentina original?',
         opts: ['A) 1810', 'B) 1816', 'C) 1853', 'D) 1880'],
-        correct: 2
+        correct: 2,
+        hint: 'Ocurrió en Santa Fe décadas después de la Declaración de Independencia.'
       },
       'Biología & Ciencias': {
         q: '¿Cuál es la molécula encargada de almacenar y transmitir la información genética?',
         opts: ['A) ATP', 'B) ADN', 'C) Ribosoma', 'D) Glucosa'],
-        correct: 1
+        correct: 1,
+        hint: 'Tiene estructura de doble hélice y bases nitrogenadas.'
       },
       'Literatura & Lengua': {
         q: '¿Quién es el autor de la obra cumbre "Don Quijote de la Mancha"?',
         opts: ['A) Miguel de Cervantes', 'B) Federico García Lorca', 'C) Jorge Luis Borges', 'D) Gabriel García Márquez'],
-        correct: 0
+        correct: 0,
+        hint: 'Es una de las figuras centrales de las letras españolas del Siglo de Oro.'
       },
       'Tecnología & Algoritmos': {
         q: '¿Cuál es la complejidad temporal promedio del algoritmo QuickSort?',
         opts: ['A) O(n²)', 'B) O(n log n)', 'C) O(log n)', 'D) O(1)'],
-        correct: 1
+        correct: 1,
+        hint: 'Divide el arreglo de forma recursiva y suele comportarse como un ordenamiento eficiente.'
       },
       'Geografía Universal': {
         q: '¿Cuál es la cordillera montañosa más extensa del planeta Tierra?',
         opts: ['A) Los Himalayas', 'B) Los Alpes', 'C) La Cordillera de los Andes', 'D) Las Montañas Rocosas'],
-        correct: 2
+        correct: 2,
+        hint: 'Recorre el oeste de América del Sur de norte a sur.'
       }
     };
 
     document.addEventListener("DOMContentLoaded", () => {
+      syncPlayerHeader();
       showTriviaStep('lobby');
       updatePowerupCounts();
     });
 
-    /* ── STEP NAVIGATION ── */
-    function showTriviaStep(step) {
-      clearInterval(timerInterval);
+    function syncPlayerHeader() {
+        const u = window.SmartState?.data?.user || {};
+        const elo = Number(u.elo) || 1240;
+        const lobbyElo = document.getElementById('lobby-elo-display');
+        const p1Elo = document.getElementById('player1-elo');
+        const p1Name = document.getElementById('player1-name');
+        const p1Avatar = document.getElementById('player1-avatar');
 
-      document.getElementById('step-trivia-lobby').style.display = step === 'lobby' ? 'block' : 'none';
-      document.getElementById('step-trivia-wheel').style.display = step === 'wheel' ? 'block' : 'none';
-      document.getElementById('step-trivia-arena').style.display = step === 'arena' ? 'block' : 'none';
-
-      const btnLobby = document.getElementById('btn-trivia-lobby');
-      const btnWheel = document.getElementById('btn-trivia-wheel');
-      const btnArena = document.getElementById('btn-trivia-arena');
-
-      const setBtn = (btn, active) => {
-        btn.style.background = active ? 'var(--primary)' : 'transparent';
-        btn.style.color = active ? '#fff' : 'var(--text-muted)';
-      };
-
-      setBtn(btnLobby, step === 'lobby');
-      setBtn(btnWheel, step === 'wheel');
-      setBtn(btnArena, step === 'arena');
-
-      if (step === 'arena') {
-        loadQuestionForSubject(chosenSubject);
-        startTimer();
+        if (lobbyElo) lobbyElo.textContent = `${elo.toLocaleString('es-AR')} ELO`;
+        if (p1Elo) p1Elo.textContent = `${elo} ELO`;
+        if (p1Name && u.name) p1Name.textContent = `${u.name.split(' ')[0]} (Tú)`;
+        if (p1Avatar && u.avatar) p1Avatar.textContent = u.avatar;
       }
-    }
 
-    function proceedToSubjectSelection(oppName, oppElo, defaultSubj) {
+      function showTriviaStep(step) {
+        clearInterval(timerInterval);
+
+        document.getElementById('step-trivia-lobby').style.display = step === 'lobby' ? 'block' : 'none';
+        document.getElementById('step-trivia-wheel').style.display = step === 'wheel' ? 'block' : 'none';
+        document.getElementById('step-trivia-arena').style.display = step === 'arena' ? 'block' : 'none';
+
+        if (step === 'arena') {
+          syncPlayerHeader();
+          loadQuestionForSubject(chosenSubject);
+          startTimer();
+        } else if (step === 'lobby') {
+          syncPlayerHeader();
+        }
+      }
+
+    function proceedToSubjectSelection(oppName, oppElo) {
       document.getElementById('opponent-name').textContent = oppName;
       document.getElementById('opponent-elo').textContent = `${oppElo} ELO`;
       showTriviaStep('wheel');
@@ -383,7 +437,7 @@
 
     function selectSubject(subjName, icon) {
       chosenSubject = subjName;
-      window.SmartEduUI.showToast(`Materia seleccionada: ${icon} ${subjName}`);
+      window.SmartEduUI?.showToast(`Materia seleccionada: ${icon} ${subjName}`);
       showTriviaStep('arena');
     }
 
@@ -402,7 +456,7 @@
         });
         const randomCard = cards[Math.floor(Math.random() * cards.length)];
         randomCard.style.border = '2px solid var(--xp-gold)';
-        randomCard.style.transform = 'scale(1.05)';
+        randomCard.style.transform = 'scale(1.03)';
         count++;
 
         if (count > 12) {
@@ -410,95 +464,229 @@
           const chosen = subjects[Math.floor(Math.random() * subjects.length)];
           chosenSubject = chosen;
           spinBtn.disabled = false;
-          spinBtn.textContent = '🎲 ¡Girar Ruleta de Materias!';
-          window.SmartEduUI.showToast(`🎉 ¡Te tocó: ${chosen}!`);
+          spinBtn.textContent = '🎲 Girar Ruleta de Materias';
+          window.SmartEduUI?.showToast(`Te tocó: ${chosen}`);
           setTimeout(() => {
             showTriviaStep('arena');
-          }, 800);
+          }, 600);
         }
       }, 100);
     }
 
-    function loadQuestionForSubject(subj) {
-      const data = QUESTIONS_BY_SUBJECT[subj] || QUESTIONS_BY_SUBJECT['Matemática Superior'];
-      document.getElementById('arena-current-subject').textContent = `Materia: ${subj}`;
-      document.getElementById('question-subject-badge').textContent = `Materia: ${subj}`;
-      document.getElementById('question-text').textContent = data.q;
+    let currentRound = 2;
+      const totalRounds = 5;
 
-      const optsContainer = document.getElementById('trivia-options');
-      optsContainer.innerHTML = data.opts.map((opt, i) => `
-        <div class="option-btn" onclick="selectTriviaOption(this, ${i === data.correct}, 'opt-${i}')">
+      function loadQuestionForSubject(subj) {
+        const data = QUESTIONS_BY_SUBJECT[subj] || QUESTIONS_BY_SUBJECT['Matemática Superior'];
+        roundAnswered = false;
+        usedPowerupsInRound = new Set();
+
+        document.getElementById('arena-current-subject').textContent = `Materia: ${subj}`;
+        document.getElementById('question-subject-badge').textContent = `Materia: ${subj}`;
+        document.getElementById('question-text').textContent = data.q;
+
+        const roundLabel = document.querySelector('#step-trivia-arena .timer-circle')?.nextElementSibling;
+        if (roundLabel) roundLabel.textContent = `Ronda ${currentRound}/${totalRounds}`;
+
+        const hintBox = document.getElementById('trivia-hint-box');
+        if (hintBox) {
+          hintBox.style.display = 'none';
+          hintBox.textContent = '';
+        }
+
+        const fbBox = document.getElementById('trivia-round-feedback');
+        if (fbBox) {
+          fbBox.style.display = 'none';
+          fbBox.innerHTML = '';
+        }
+
+        const nextBtn = document.getElementById('btn-trivia-next');
+        if (nextBtn) nextBtn.style.display = 'none';
+
+        const optsContainer = document.getElementById('trivia-options');
+        optsContainer.innerHTML = data.opts.map((opt, i) => `
+        <div class="option-btn" id="trivia-opt-${i}" onclick="selectTriviaOption(this, ${i === data.correct})">
           ${opt}
         </div>
       `).join('');
-    }
 
-    function startTimer() {
-      clearInterval(timerInterval);
-      timerVal = 15;
-      document.getElementById('timer').innerText = timerVal;
-      timerInterval = setInterval(() => {
-        timerVal--;
+        updatePowerupCounts();
+      }
+
+      function startTimer() {
+        clearInterval(timerInterval);
+        timerVal = 15;
         document.getElementById('timer').innerText = timerVal;
-        if (timerVal <= 0) {
-          clearInterval(timerInterval);
-          window.SmartEduUI.showToast("⏳ Se agotó el tiempo de la ronda.");
+        timerInterval = setInterval(() => {
+          timerVal--;
+          document.getElementById('timer').innerText = timerVal;
+          if (timerVal <= 0) {
+            clearInterval(timerInterval);
+            if (roundAnswered) return;
+            roundAnswered = true;
+            document.querySelectorAll('#trivia-options .option-btn').forEach(b => b.style.pointerEvents = 'none');
+
+            const data = QUESTIONS_BY_SUBJECT[chosenSubject] || QUESTIONS_BY_SUBJECT['Matemática Superior'];
+            const correctEl = document.getElementById(`trivia-opt-${data.correct}`);
+            if (correctEl) correctEl.classList.add('correct');
+
+            if (window.SmartState?.updateElo) window.SmartState.updateElo(-10);
+            syncPlayerHeader();
+            updatePowerupCounts();
+
+            const fbBox = document.getElementById('trivia-round-feedback');
+            if (fbBox) {
+              fbBox.style.display = 'block';
+              fbBox.style.background = 'rgba(244, 63, 94, 0.14)';
+              fbBox.style.border = '1px solid var(--error)';
+              fbBox.innerHTML = `<strong style="color:var(--error);">⏳ Tiempo agotado</strong><p style="margin:4px 0 0;color:var(--text-muted);">No llegaste a responder a tiempo (-10 ELO). Opción correcta: <strong>${data.opts[data.correct]}</strong>.</p>`;
+            }
+
+            const nextBtn = document.getElementById('btn-trivia-next');
+            if (nextBtn) nextBtn.style.display = 'inline-flex';
+            window.SmartEduUI?.showToast("⏳ Se agotó el tiempo de la ronda (-10 ELO).");
+          }
+        }, 1000);
+      }
+
+      function selectTriviaOption(element, isCorrect) {
+        if (roundAnswered) return;
+        roundAnswered = true;
+        clearInterval(timerInterval);
+        document.querySelectorAll('#trivia-options .option-btn').forEach(b => b.style.pointerEvents = 'none');
+        updatePowerupCounts();
+
+        const data = QUESTIONS_BY_SUBJECT[chosenSubject] || QUESTIONS_BY_SUBJECT['Matemática Superior'];
+        const fbBox = document.getElementById('trivia-round-feedback');
+        const nextBtn = document.getElementById('btn-trivia-next');
+
+        if (isCorrect) {
+          element.classList.add('correct');
+          if (window.SmartState?.updateElo) window.SmartState.updateElo(18);
+          if (window.SmartState?.addXp) window.SmartState.addXp(120);
+          syncPlayerHeader();
+
+          if (fbBox) {
+            fbBox.style.display = 'block';
+            fbBox.style.background = 'rgba(16, 185, 129, 0.14)';
+            fbBox.style.border = '1px solid var(--success)';
+            fbBox.innerHTML = `<strong style="color:var(--success);">¡Respuesta correcta!</strong><p style="margin:4px 0 0;color:var(--text-muted);">Sumaste +18 ELO y +120 XP. ${data.hint}</p>`;
+          }
+          window.SmartEduUI?.showToast("¡Respuesta correcta! +18 ELO | +120 XP 🏆");
+        } else {
+          element.classList.add('incorrect');
+          const correctEl = document.getElementById(`trivia-opt-${data.correct}`);
+          if (correctEl) correctEl.classList.add('correct');
+          if (window.SmartState?.updateElo) window.SmartState.updateElo(-10);
+          syncPlayerHeader();
+
+          if (fbBox) {
+            fbBox.style.display = 'block';
+            fbBox.style.background = 'rgba(244, 63, 94, 0.14)';
+            fbBox.style.border = '1px solid var(--error)';
+            fbBox.innerHTML = `<strong style="color:var(--error);">Respuesta incorrecta</strong><p style="margin:4px 0 0;color:var(--text-muted);">Restaste -10 ELO. La opción correcta era <strong>${data.opts[data.correct]}</strong>. ${data.hint}</p>`;
+          }
+          window.SmartEduUI?.showToast("Respuesta incorrecta. -10 ELO.");
         }
-      }, 1000);
-    }
+
+        if (nextBtn) {
+          nextBtn.textContent = currentRound >= totalRounds ? 'Finalizar y Volver al Lobby' : 'Siguiente Ronda ➔';
+          nextBtn.style.display = 'inline-flex';
+        }
+      }
+
+      function nextTriviaRound() {
+        if (currentRound >= totalRounds) {
+          currentRound = 1;
+          showTriviaStep('lobby');
+          window.SmartEduUI?.showToast("Turno completado. ¡Bien jugado!");
+          return;
+        }
+        currentRound++;
+        const subjects = Object.keys(QUESTIONS_BY_SUBJECT);
+        const nextSubj = subjects[(currentRound - 1) % subjects.length];
+        chosenSubject = nextSubj;
+        loadQuestionForSubject(chosenSubject);
+        startTimer();
+      }
 
     function updatePowerupCounts() {
-      const p = window.SmartState.data.user.powerups;
-      document.getElementById('count-5050').innerText = p.fiftyFifty;
-      document.getElementById('count-hint').innerText = p.aiHint;
-      document.getElementById('count-time').innerText = p.extraTime;
+      const p = window.SmartState?.data?.user?.powerups || {};
+      const c50 = Number(p.fiftyFifty) || 0;
+      const cHint = Number(p.aiHint) || 0;
+      const cTime = Number(p.extraTime) || 0;
+
+      document.getElementById('count-5050').innerText = c50;
+      document.getElementById('count-hint').innerText = cHint;
+      document.getElementById('count-time').innerText = cTime;
+
+      const btn50 = document.getElementById('btn-5050');
+      const btnHint = document.getElementById('btn-hint');
+      const btnTime = document.getElementById('btn-time');
+
+      if (btn50) btn50.disabled = roundAnswered || usedPowerupsInRound.has('fiftyFifty');
+      if (btnHint) btnHint.disabled = roundAnswered || usedPowerupsInRound.has('aiHint');
+      if (btnTime) btnTime.disabled = roundAnswered || usedPowerupsInRound.has('extraTime');
     }
 
     function usePowerup(type) {
-      if (window.SmartState.usePowerup(type)) {
+      if (roundAnswered) {
+        window.SmartEduUI?.showToast("⚠️ Ya finalizó el turno o respondiste esta pregunta.");
+        return;
+      }
+      if (usedPowerupsInRound.has(type)) {
+        window.SmartEduUI?.showToast("⚠️ Ya usaste este comodín en la ronda actual.");
+        return;
+      }
+
+      const currentStock = Number(window.SmartState?.data?.user?.powerups?.[type]) || 0;
+      if (currentStock <= 0) {
+        window.SmartEduUI?.showToast("❌ No tenés comodines de este tipo. Podés canjearlos en la Tienda.");
+        return;
+      }
+
+      if (typeof window.SmartState?.usePowerup === 'function' && window.SmartState.usePowerup(type)) {
+        usedPowerupsInRound.add(type);
         updatePowerupCounts();
+
         if (type === 'fiftyFifty') {
-          const opts = document.querySelectorAll('#trivia-options .option-btn');
-          if (opts.length >= 4) {
-            opts[0].style.opacity = '0.2';
-            opts[2].style.opacity = '0.2';
-          }
-          window.SmartEduUI.showToast("✂️ 50/50 Aplicado: Se descartaron 2 opciones incorrectas.");
+          const data = QUESTIONS_BY_SUBJECT[chosenSubject] || QUESTIONS_BY_SUBJECT['Matemática Superior'];
+          const wrongIndices = [0, 1, 2, 3].filter(i => i !== data.correct).slice(0, 2);
+          wrongIndices.forEach((idx) => {
+            const optEl = document.getElementById(`trivia-opt-${idx}`);
+            if (optEl) {
+              optEl.style.opacity = '0.25';
+              optEl.style.pointerEvents = 'none';
+            }
+          });
+          window.SmartEduUI?.showToast("✂️ 50/50 aplicado: se descartaron 2 opciones incorrectas.");
         } else if (type === 'aiHint') {
-          window.SmartEduUI.showToast("🤖 Pista IA: Recordá la propiedad fundamental del tema.");
+          const data = QUESTIONS_BY_SUBJECT[chosenSubject] || QUESTIONS_BY_SUBJECT['Matemática Superior'];
+          const hintBox = document.getElementById('trivia-hint-box');
+          if (hintBox) {
+            hintBox.textContent = `🤖 Pista IA: ${data.hint}`;
+            hintBox.style.display = 'block';
+          }
+          window.SmartEduUI?.showToast("🤖 Pista IA activada.");
         } else if (type === 'extraTime') {
           timerVal += 10;
           document.getElementById('timer').innerText = timerVal;
-          window.SmartEduUI.showToast("⏳ +10 Segundos agregados al reloj.");
+          window.SmartEduUI?.showToast("⏳ +10 segundos agregados al reloj.");
         }
-      } else {
-        window.SmartEduUI.showToast("❌ No te quedan comodines de este tipo. Consíguelos en la tienda.");
-      }
-    }
-
-    function selectTriviaOption(element, isCorrect) {
-      clearInterval(timerInterval);
-      document.querySelectorAll('#trivia-options .option-btn').forEach(b => b.style.pointerEvents = 'none');
-
-      if (isCorrect) {
-        element.classList.add('correct');
-        window.SmartState.updateElo(18);
-        window.SmartState.addXp(120);
-        window.SmartEduUI.showToast("¡Respuesta Correcta! +18 ELO | +120 XP 🏆");
-      } else {
-        element.classList.add('incorrect');
-        window.SmartState.updateElo(-10);
-        window.SmartEduUI.showToast("Respuesta Incorrecta. -10 ELO.");
       }
     }
 
     function startNewTriviaMatch() {
-      window.SmartEduUI.showToast("🔍 Buscando oponente en tu rango de Elo (1240 ± 50)...");
+      const elo = Number(window.SmartState?.data?.user?.elo) || 1240;
+      window.SmartEduUI?.showToast(`🔍 Buscando oponente en tu rango de ELO (${elo} ± 50)...`);
       setTimeout(() => {
-        window.SmartEduUI.showToast("⚔️ ¡Oponente encontrado: Mateo Rossi (1260 ELO)!");
-        proceedToSubjectSelection('Mateo Rossi', 1260, 'Tecnología');
-      }, 1200);
+        window.SmartEduUI?.showToast("⚔️ Oponente encontrado: Mateo Rossi (1260 ELO).");
+        proceedToSubjectSelection('Mateo Rossi', 1260);
+      }, 900);
     }
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/aula.js"></script>
 </body>
+
 </html>

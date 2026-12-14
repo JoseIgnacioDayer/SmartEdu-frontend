@@ -2,292 +2,466 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SmartEdu - Bienvenido al Aprendizaje Adaptativo Gamificado</title>
+  <!-- Se mantienen por compatibilidad (toasts de navigation.js); el diseño de esta página está en el <style> de abajo -->
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
-</head>
-<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:radial-gradient(ellipse at 70% 10%, rgba(139,92,246,0.12),transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(59,130,246,0.10),transparent 50%), var(--bg-app);">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    body.aula{--chalk:#f4f1e4;--cy:#ffe27a;--cp:#f5a9bd;--cb:#a6d8f5;--cg:#9ff0b4;--wood:#a8743c;--wood2:#7b522a;--board:#0f221e;--hd:255px 18px 225px 18px/18px 225px 18px 255px;
+      display:block;margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.07),transparent 60%),#17342e;color:var(--chalk);
+      font:20px/1.45 "Patrick Hand","Comic Sans MS",system-ui,sans-serif;overflow-x:hidden;box-sizing:border-box}
+    .aula *,.aula *::before,.aula *::after{box-sizing:border-box}
+    #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+    .stage{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(30px + env(safe-area-inset-top,0px)) 20px calc(30px + env(safe-area-inset-bottom,0px))}
+    .brand{text-align:center;margin-bottom:26px}
+    .logo-sq{display:inline-block;font:400 28px "Caveat Brush",sans-serif;border:2px solid var(--chalk);border-radius:var(--hd);padding:4px 16px;margin-bottom:8px}
+    .brand h1{font:400 clamp(56px,9vw,84px)/1 "Caveat Brush",sans-serif;margin:0;text-shadow:0 0 3px rgba(244,241,228,.6);animation:write 1s ease-out both}
+    .brand p{margin:6px 0 0;color:rgba(244,241,228,.85);font-size:19px}
+    @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
-  <div style="width: 100%; max-width: 480px; padding: 20px;">
+    /* pizarrón */
+    .board{position:relative;width:100%;max-width:520px;margin-bottom:34px;color:var(--chalk);background:radial-gradient(ellipse at 25% 15%,rgba(255,255,255,.08),transparent 60%),var(--board);border:14px solid var(--wood);border-radius:8px;box-shadow:inset 0 0 0 3px var(--wood2),inset 0 0 50px rgba(0,0,0,.6),0 20px 30px rgba(0,0,0,.4);padding:26px 26px 30px}
+    .board::after{content:"";position:absolute;left:7%;right:7%;bottom:-28px;height:12px;background:var(--wood2);border-radius:0 0 6px 6px;box-shadow:0 6px 8px rgba(0,0,0,.4)}
+    .board::before{content:"";position:absolute;left:13%;bottom:-24px;width:38px;height:9px;background:var(--chalk);border-radius:3px;z-index:1}
+    .step{position:relative}
+    /* transición entre pasos: la goma limpia el pizarrón */
+    .step.enter::after{content:"";position:absolute;inset:-8px;z-index:5;pointer-events:none;background:repeating-linear-gradient(100deg,rgba(244,241,228,.06) 0 14px,transparent 14px 30px),var(--board);animation:wipe .9s ease-in-out forwards}
+    .step.enter::before{content:"";position:absolute;top:35%;left:0;width:110px;height:56px;z-index:6;pointer-events:none;border-radius:8px;background:linear-gradient(90deg,#5d8fc4 0 26%,#f1efe8 26%);box-shadow:0 5px 0 #b8b5a8,0 10px 12px rgba(0,0,0,.4);transform:translate(-50%,-50%) rotate(-8deg);animation:eraser .9s ease-in-out forwards}
+    @keyframes wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+    @keyframes eraser{from{left:0}to{left:100%}}
+
+    .t{font:400 36px/1.1 "Caveat Brush",sans-serif;color:var(--cy);margin:0 0 8px}
+    .sub{margin:0 0 18px;font-size:19px;color:rgba(244,241,228,.88)}
+    .hint{margin:-4px 0 16px;font-size:16px;color:rgba(244,241,228,.7)}
+    .tag{display:inline-block;margin-bottom:10px;padding:2px 14px;font-size:17px;border:2px solid var(--cb);color:var(--cb);border-radius:var(--hd)}
+    .tag.gold{border-color:var(--cy);color:var(--cy)}
+
+    /* botones de aula: lápiz y goma */
+    .pbtn{display:block;width:100%;cursor:pointer;border:0;font:400 24px "Caveat Brush",sans-serif;color:#2b2417;padding:14px 56px 14px 62px;text-align:center;
+      background:linear-gradient(90deg,#f5a9bd 0 11%,#b9bcc2 11% 15%,#ffd84a 15%);clip-path:polygon(0 0,95% 0,100% 50%,95% 100%,0 100%);transition:transform .12s}
+    .pbtn:hover{transform:translateX(5px)}.pbtn:active{transform:translateX(9px)}
+    .pbtn.goma{background:linear-gradient(90deg,#5d8fc4 0 14%,#f1efe8 14%);clip-path:none;border-radius:8px;box-shadow:0 4px 0 #b8b5a8;padding:12px 20px;font-size:22px}
+    .pbtn.goma:hover{transform:translateY(-2px)}.pbtn.goma:active{transform:translateY(3px);box-shadow:0 1px 0 #b8b5a8}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+
+    .tabs{display:flex;gap:12px;margin-bottom:18px}
+    .tab{flex:1;cursor:pointer;background:transparent;color:rgba(244,241,228,.75);border:2px solid rgba(244,241,228,.5);border-radius:var(--hd);padding:6px 10px;font:400 21px "Patrick Hand",sans-serif;transition:.15s}
+    .tab.on{color:var(--cy);border-color:var(--cy);background:rgba(255,226,122,.12)}
+    .or{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:16px;color:rgba(244,241,228,.7)}
+    .or i{flex:1;border-top:2px dashed rgba(244,241,228,.35)}
+
+    .fg{margin-bottom:14px}
+    .fg label{display:block;margin-bottom:2px;font-size:17px;color:var(--cb)}
+    .fg input,.fg select{width:100%;background:rgba(255,255,255,.05);color:var(--chalk);border:2px solid rgba(244,241,228,.55);border-radius:var(--hd);padding:9px 16px;font:400 21px "Patrick Hand",sans-serif}
+    .fg input::placeholder{color:rgba(244,241,228,.4)}
+    .fg select option{background:#0f221e;color:var(--chalk)}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .g3{display:grid;grid-template-columns:110px 1fr;gap:12px}
+    .terms{display:flex;gap:10px;align-items:flex-start;margin:6px 0 18px;font-size:15px;line-height:1.35;color:rgba(244,241,228,.8)}
+    .terms input{margin-top:3px;accent-color:var(--cy);width:18px;height:18px}
+    .go{margin-top:8px}
+
+    /* planes */
+    #plans-container{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+    .plan-select-card{--pc:var(--cg);cursor:pointer;padding:12px 18px;border:2px solid rgba(244,241,228,.4);border-radius:var(--hd);transition:.2s}
+    .plan-select-card[data-pc=y]{--pc:var(--cy)}.plan-select-card[data-pc=b]{--pc:var(--cb)}
+    .plan-select-card:hover{border-color:var(--pc)}
+    .plan-select-card.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent)}
+    .pl-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:21px}
+    .pl-h b{font:400 24px "Caveat Brush",sans-serif}
+    .pl-h em{font-style:normal;color:var(--pc);font-size:20px}
+    .pl-h .ok{display:none;margin-left:8px;font-size:15px;border:2px solid var(--pc);color:var(--pc);border-radius:var(--hd);padding:0 10px}
+    .plan-select-card.on .ok{display:inline-block}
+    .plan-select-card p{margin:4px 0 0;font-size:16px;color:rgba(244,241,228,.8)}
+    .foot{position:relative;z-index:5;text-align:center;color:rgba(244,241,228,.65);font-size:15px;margin:0}
     
-    <!-- Header Brand -->
-    <div style="text-align: center; margin-bottom: 32px;">
-      <div style="width: 64px; height: 64px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--primary), var(--secondary)); display: inline-flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: #fff; box-shadow: var(--shadow-glow); margin-bottom: 16px;">
-        SE
-      </div>
-      <h1 style="font-family: var(--font-heading); font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #FFF 30%, #A5B4FC); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-        SmartEdu
-      </h1>
-      <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
-        Plataforma de Aprendizaje Adaptativo e Inteligencia Artificial
-      </p>
+    .g2-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;align-items:center;margin-top:10px}
+    .pbtn-sm{padding:10px 22px;font-size:20px;clip-path:polygon(0 0,93% 0,100% 50%,93% 100%,0 100%)}
+    .pbtn.goma.goma-sm{padding:10px 14px;font-size:18px;box-shadow:0 3px 0 #b8b5a8}
+    @media(max-width:520px){.g2-actions{grid-template-columns:1fr}}
+    @media(max-width:520px){.board{padding:20px 16px 24px;border-width:10px}.g2,.g3{grid-template-columns:1fr}.pl-h{flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){.brand h1{animation:none}.step.enter::before,.step.enter::after{display:none}}
+  </style>
+</head>
+<body class="aula">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="stage">
+    <div class="brand">
+      <div class="logo-sq">SE</div>
+      <h1>SmartEdu</h1>
+      <p>Plataforma de Aprendizaje Adaptativo e Inteligencia Artificial</p>
     </div>
 
-    <!-- Login / Onboarding Card -->
-    <div class="card card-glass" style="border: 1px solid var(--border-active);">
-      
-      <!-- Step 1: Authentication (Login & Registro) -->
-      <div id="step-auth">
-        <!-- Auth Tabs Toggle -->
-        <div style="display: flex; background: rgba(0,0,0,0.3); border-radius: var(--radius-md); padding: 4px; margin-bottom: 20px;">
-          <button id="tab-btn-login" type="button" class="btn" style="flex: 1; justify-content: center; background: var(--primary); color: #fff; font-size: 13px; padding: 8px;" onclick="switchAuthTab('login')">
-            Iniciar Sesión
-          </button>
-          <button id="tab-btn-register" type="button" class="btn btn-ghost" style="flex: 1; justify-content: center; font-size: 13px; padding: 8px; color: var(--text-muted);" onclick="switchAuthTab('register')">
-            Registrarse
-          </button>
+    <div class="board">
+    
+      <!-- Paso 1: Autenticación (CUR 01) -->
+      <div id="step-auth" class="step">
+        <div class="tabs">
+          <button id="tab-btn-login" type="button" class="tab on" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+          <button id="tab-btn-register" type="button" class="tab" onclick="switchAuthTab('register')">Registrarse</button>
         </div>
-
-        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 16px; justify-content: center;" onclick="goToStep(2)">
-          <span style="font-size: 18px;">🌐</span> Continuar con Google
-        </button>
-        
-        <div style="display: flex; align-items: center; margin: 16px 0; color: var(--text-subtle); font-size: 12px;">
-          <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
-          <span style="padding: 0 10px;" id="auth-divider-text">o ingresá con email</span>
-          <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
+    
+        <div class="g2" style="margin-bottom:4px">
+          <button type="button" class="pbtn goma" style="font-size:19px;padding:10px 12px" onclick="oauthLogin('Google')">🌐
+            Google</button>
+          <button type="button" class="pbtn goma" style="font-size:19px;padding:10px 12px"
+            onclick="oauthLogin('Microsoft')">🪟 Microsoft</button>
         </div>
-
-        <!-- Login Form Container -->
+    
+        <div class="or"><i></i><span id="auth-divider-text">o ingresá con email</span><i></i></div>
+    
+        <!-- Login: usuario ya registrado entra directo al Dashboard -->
         <div id="form-login">
-          <div class="form-group">
-            <label class="form-label">Correo Electrónico</label>
-            <input type="email" id="login-email" class="form-input" placeholder="estudiante@utn.edu.ar" value="milton@utn.edu.ar">
+          <div class="fg"><label for="login-email">Correo Electrónico</label>
+            <input type="email" id="login-email" placeholder="estudiante@utn.edu.ar" value="milton@utn.edu.ar">
           </div>
-
-          <div class="form-group">
-            <label class="form-label">Contraseña</label>
-            <input type="password" class="form-input" placeholder="••••••••" value="password123">
+          <div class="fg"><label for="login-pass">Contraseña</label>
+            <input type="password" id="login-pass" placeholder="••••••••" value="password123">
           </div>
-
-          <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="goToStep(2)">
-            Ingresar a la Plataforma 🚀
-          </button>
+          <button type="button" class="pbtn go" onclick="proceedFromLogin()">Ingresar a la Plataforma</button>
         </div>
-
-        <!-- Register Form Container -->
-        <div id="form-register" style="display: none;">
-          <div class="form-group">
-            <label class="form-label">Nombre y Apellido</label>
-            <input type="text" id="reg-name" class="form-input" placeholder="Tu nombre completo" value="Milton Borsato">
+    
+        <!-- Registro: cuenta nueva pasa a configurar perfil y plan -->
+        <div id="form-register" style="display:none">
+          <div class="fg"><label for="reg-name">Nombre y Apellido</label>
+            <input type="text" id="reg-name" placeholder="Tu nombre completo" value="Milton Borsato">
           </div>
-
-          <div class="form-group">
-            <label class="form-label">Correo Electrónico</label>
-            <input type="email" id="reg-email" class="form-input" placeholder="ejemplo@utn.edu.ar" value="milton@utn.edu.ar">
+          <div class="fg"><label for="reg-email">Correo Electrónico</label>
+            <input type="email" id="reg-email" placeholder="ejemplo@utn.edu.ar" value="milton@utn.edu.ar">
           </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            <div class="form-group">
-              <label class="form-label">Contraseña</label>
-              <input type="password" class="form-input" placeholder="••••••••" value="password123">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Repetir</label>
-              <input type="password" class="form-input" placeholder="••••••••" value="password123">
-            </div>
+          <div class="g2">
+            <div class="fg"><label for="reg-pass">Contraseña</label><input type="password" id="reg-pass"
+                placeholder="••••••••" value="password123"></div>
+            <div class="fg"><label for="reg-pass2">Repetir</label><input type="password" id="reg-pass2"
+                placeholder="••••••••" value="password123"></div>
           </div>
-
-          <div style="display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 16px;">
-            <input type="checkbox" id="terms-check" checked style="margin-top: 3px; accent-color: var(--primary);">
-            <label for="terms-check" style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">
-              Acepto los Términos de Servicio y la Política de Protección de Datos Personales (Ley 25.326 de la Rep. Argentina).
-            </label>
+          <div class="terms">
+            <input type="checkbox" id="terms-check" checked>
+            <label for="terms-check">Acepto los Términos de Servicio y la Política de Protección de Datos Personales (Ley
+              25.326 de la Rep. Argentina).</label>
           </div>
-
-          <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="proceedFromRegister()">
-            Crear Cuenta y Configurar Perfil ➔
-          </button>
+          <button type="button" class="pbtn" onclick="proceedFromRegister()">Crear Cuenta y Configurar Perfil</button>
         </div>
-
       </div>
-
-      <!-- Step 2: Pedagogical Onboarding & Age Setup (CUR 1) -->
-      <div id="step-profile" style="display: none;">
-        <span class="badge badge-primary" style="margin-bottom: 12px;">Paso 2 de 3 - Configuración Cognitiva</span>
-        <h2 class="card-title" style="margin-bottom: 8px;">Personalizá tu Perfil</h2>
-        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
-          La IA adaptará automáticamente el vocabulario, la dificultad pedagógica y el banco de preguntas según tu edad y nivel.
-        </p>
-
-        <div class="form-group">
-          <label class="form-label">Nombre Completo</label>
-          <input type="text" id="input-name" class="form-input" value="Milton Borsato">
-        </div>
-
-        <div style="display: grid; grid-template-columns: 110px 1fr; gap: 12px;">
-          <div class="form-group">
-            <label class="form-label">Edad (Años)</label>
-            <input type="number" id="input-age" class="form-input" min="10" max="99" value="21" style="font-weight: 700;">
+    
+      <!-- Paso 2: Perfil Inicial (solo en alta nueva - CUR 01) -->
+      <div id="step-profile" class="step" style="display:none">
+        <span class="tag">Paso 2 de 3 · Configuración Cognitiva</span>
+        <h2 class="t" id="profile-step-title">
+          <span id="profile-greeting-line">¡Hola, Milton!</span><br>
+          Personalizá tu Perfil
+        </h2>
+        <p class="sub">La IA adaptará el vocabulario, la dificultad pedagógica y el banco de preguntas según tu edad y nivel
+          académico.</p>
+        <div class="g3">
+          <div class="fg"><label for="input-age">Edad (Años)</label>
+            <input type="number" id="input-age" min="13" max="99" value="21">
           </div>
-          <div class="form-group">
-            <label class="form-label">Nivel Académico</label>
-            <select id="select-academic-level" class="form-select">
+          <div class="fg"><label for="select-academic-level">Nivel Académico</label>
+            <select id="select-academic-level">
               <option value="Secundario">Secundario (13 a 17 años) — Tono guiado</option>
               <option value="Universitario" selected>Universitario / Terciario (18+ años) — Tono técnico</option>
               <option value="Profesional">Profesional / Educación Continua</option>
             </select>
           </div>
         </div>
-
-        <p style="font-size: 11px; color: var(--text-subtle); margin-top: -6px; margin-bottom: 18px;">
-          💡 Tu edad permite a los modelos generativos calibrar el grado de abstracción matemática y conceptual.
-        </p>
-
-        <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 6px;" onclick="goToStep(3)">
-          Siguiente: Elige tu Plan ➔
-        </button>
-      </div>
-
-      <!-- Step 3: Plan Selection (CUR 17) -->
-      <div id="step-plan" style="display: none;">
-        <span class="badge badge-gold" style="margin-bottom: 12px;">Paso 3 de 3 - Plan Comercial</span>
-        <h2 class="card-title" style="margin-bottom: 8px;">Elige tu Plan de Estudio</h2>
-        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
-          Podés empezar gratis con el plan Freemium o desatar todo el potencial de la IA.
-        </p>
-
-        <div id="plans-container" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
-          
-          <!-- Plan Freemium Card -->
-          <div id="card-plan-Freemium" class="plan-select-card active-plan" style="padding: 16px; border: 2px solid var(--primary); border-radius: var(--radius-md); background: rgba(99, 102, 241, 0.15); box-shadow: var(--shadow-glow); cursor: pointer; transition: all 0.2s ease;" onclick="selectPlan('Freemium')">
-            <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
-              <span style="font-size: 15px;">Plan Freemium</span>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--success); font-weight: 800;">GRATIS</span>
-                <span id="badge-plan-Freemium" class="badge badge-primary" style="font-size: 11px; padding: 2px 8px;">✓ Seleccionado</span>
-              </div>
-            </div>
-            <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
-              50 consultas IA/mes, Trivias 1vs1 ilimitadas, Roadmaps clave y acceso a la comunidad.
-            </p>
-          </div>
-
-          <!-- Plan Pro Card -->
-          <div id="card-plan-Pro" class="plan-select-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: rgba(0, 0, 0, 0.25); cursor: pointer; transition: all 0.2s ease;" onclick="selectPlan('Pro')">
-            <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
-              <span style="font-size: 15px;">Plan Pro IA ⭐</span>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--xp-gold); font-weight: 800;">$5 USD / mes</span>
-                <span id="badge-plan-Pro" class="badge badge-gold" style="font-size: 11px; padding: 2px 8px; display: none;">✓ Seleccionado</span>
-              </div>
-            </div>
-            <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
-              Consultas IA ilimitadas, Tutor Socrático Adaptativo, Analítica de Errores y +200 Pts mensuales.
-            </p>
-          </div>
-
-          <!-- Plan Pro+ Card -->
-          <div id="card-plan-ProPlus" class="plan-select-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: rgba(0, 0, 0, 0.25); cursor: pointer; transition: all 0.2s ease;" onclick="selectPlan('Pro+')">
-            <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
-              <span style="font-size: 15px;">Plan Pro+ 🚀</span>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--color-cyan); font-weight: 800;">$12 USD / mes</span>
-                <span id="badge-plan-ProPlus" class="badge badge-blue" style="font-size: 11px; padding: 2px 8px; display: none;">✓ Seleccionado</span>
-              </div>
-            </div>
-            <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
-              Todo lo de Pro IA, multidispositivo sin límites, certificados PDF y atención prioritaria 24/7.
-            </p>
-          </div>
-
+        <div class="fg"><label for="input-inst">Institución / Carrera (opcional)</label>
+          <input type="text" id="input-inst" placeholder="Ej: UTN FRRO — Ingeniería en Sistemas" value="UTN FRRO">
         </div>
-
-        <button class="btn btn-gold" style="width: 100%; justify-content: center; font-weight: 700;" onclick="completeOnboarding()">
-          ¡Comenzar Experiencia SmartEdu! 🎓
-        </button>
+        <p class="hint">💡 Requisito del MVP: edad mínima de 13 años (Ley 25.326). Se asigna el plan Freemium por defecto.
+        </p>
+        <button type="button" class="pbtn" onclick="validateProfileAndNext()">Siguiente: Elegí tu Plan</button>
       </div>
-
+    
+      <!-- Paso 3: Plan (CUR 02 & CUR 17) -->
+      <div id="step-plan" class="step" style="display:none">
+        <span class="tag gold">Paso 3 de 3 · Plan Comercial</span>
+        <h2 class="t">Elegí tu Plan de Estudio</h2>
+        <p class="sub">Podés empezar gratis con el plan Freemium o elegir un plan pago para ampliar tus cupos de IA.</p>
+        <div id="plans-container">
+          <div id="card-plan-Freemium" class="plan-select-card on" data-pc="g" onclick="selectPlan('Freemium')">
+            <div class="pl-h"><b>Plan Freemium</b><span><em>GRATIS</em><span id="badge-plan-Freemium" class="ok">✓
+                  Elegido</span></span></div>
+            <p>Hasta 3 documentos/mes, cuestionarios de hasta 10 preguntas, Trivias 1vs1 y Roadmaps.</p>
+          </div>
+          <div id="card-plan-Pro" class="plan-select-card" data-pc="y" onclick="selectPlan('Pro')">
+            <div class="pl-h"><b>Plan Pro IA ⭐</b><span><em>$5 USD / mes</em><span id="badge-plan-Pro" class="ok">✓
+                  Elegido</span></span></div>
+            <p>Hasta 15 documentos/mes, cuestionarios de hasta 25 preguntas, Tutor Socrático y Analítica de brechas.</p>
+          </div>
+          <div id="card-plan-ProPlus" class="plan-select-card" data-pc="b" onclick="selectPlan('Pro+')">
+            <div class="pl-h"><b>Plan Pro+ 🚀</b><span><em>$12 USD / mes</em><span id="badge-plan-ProPlus" class="ok">✓
+                  Elegido</span></span></div>
+            <p>Documentos ilimitados, cuestionarios de hasta 50 preguntas, certificados y soporte prioritario.</p>
+          </div>
+        </div>
+        <button type="button" id="btn-plan-continue" class="pbtn" onclick="handlePlanStep()">¡Entrar al aula! 🎓</button>
+      </div>
+    
+      <!-- Paso 4: Datos de Pago (solo si elige Pro o Pro+ - CUR 17) -->
+      <div id="step-payment" class="step" style="display:none">
+        <span class="tag gold">Activación de Suscripción · CUR 17</span>
+        <h2 class="t" id="pay-plan-title">Activar Plan Pro IA</h2>
+        <p class="sub" id="pay-plan-summary">Importe mensual: $5 USD (orientativo + IVA 21% / IIBB 2%).</p>
+    
+        <div class="fg">
+          <label for="pay-gateway">Pasarela / Modalidad</label>
+          <select id="pay-gateway">
+            <option value="MercadoPago">MercadoPago</option>
+            <option value="Stripe">Stripe</option>
+            <option value="Simulación" selected>Modo Simulación (Pruebas MVP)</option>
+          </select>
+        </div>
+    
+        <div class="fg">
+          <label for="pay-holder">Titular de la Tarjeta</label>
+          <input type="text" id="pay-holder" placeholder="Como figura en la tarjeta" value="Milton Borsato">
+        </div>
+    
+        <div class="fg">
+          <label for="pay-card">Número de Tarjeta</label>
+          <input type="text" id="pay-card" maxlength="19" placeholder="0000 0000 0000 0000" value="4509 9500 1234 5678">
+        </div>
+    
+        <div class="g2">
+          <div class="fg">
+            <label for="pay-exp">Vencimiento (MM/AA)</label>
+            <input type="text" id="pay-exp" maxlength="5" placeholder="08/29" value="08/29">
+          </div>
+          <div class="fg">
+            <label for="pay-cvv">Código CVV</label>
+            <input type="password" id="pay-cvv" maxlength="4" placeholder="123" value="123">
+          </div>
+        </div>
+    
+        <div class="g2-actions">
+          <button type="button" class="pbtn goma goma-sm" onclick="goToStep(3)">← Cambiar Plan</button>
+          <button type="button" class="pbtn pbtn-sm" onclick="confirmPaidPlanAndEnter()">Confirmar y Entrar 🎓</button>
+        </div>
+      </div>
+    
     </div>
 
-    <p style="text-align: center; color: var(--text-subtle); font-size: 12px; margin-top: 24px;">
-      SmartEdu © 2026 - UTN FRRO | Cumplimiento Ley 25.326 de Protección de Datos
-    </p>
+    <p class="foot">SmartEdu © 2026 - UTN FRRO | Cumplimiento Ley 25.326 de Protección de Datos</p>
   </div>
 
   <script src="assets/js/state.js"></script>
   <script src="assets/js/navigation.js"></script>
   <script>
+    let authMode = 'login';
+    let pendingUserName = 'Milton Borsato';
+    let chosenPlan = 'Freemium';
+
     function switchAuthTab(mode) {
+      authMode = mode;
       const isLogin = mode === 'login';
       document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
       document.getElementById('form-register').style.display = isLogin ? 'none' : 'block';
       document.getElementById('auth-divider-text').textContent = isLogin ? 'o ingresá con email' : 'o registrate con email';
-      
-      const tabLogin = document.getElementById('tab-btn-login');
-      const tabReg = document.getElementById('tab-btn-register');
-      if (isLogin) {
-        tabLogin.style.background = 'var(--primary)';
-        tabLogin.style.color = '#fff';
-        tabReg.style.background = 'transparent';
-        tabReg.style.color = 'var(--text-muted)';
-      } else {
-        tabReg.style.background = 'var(--primary)';
-        tabReg.style.color = '#fff';
-        tabLogin.style.background = 'transparent';
-        tabLogin.style.color = 'var(--text-muted)';
-      }
+      document.getElementById('tab-btn-login').classList.toggle('on', isLogin);
+      document.getElementById('tab-btn-register').classList.toggle('on', !isLogin);
     }
 
-    function proceedFromRegister() {
-      const regName = document.getElementById('reg-name').value;
-      if (regName) {
-        document.getElementById('input-name').value = regName;
+    function oauthLogin(provider) {
+      const user = window.SmartState?.data?.user || {};
+      if (user.suspended) {
+        window.SmartEduUI?.showToast("⚠️ Tu cuenta se encuentra suspendida. Contactá a soporte.");
+        return;
       }
+
+      if (authMode === 'login') {
+        window.SmartEduUI?.showToast(`Bienvenido de vuelta con ${provider}`);
+        window.location.href = "dashboard.html";
+        return;
+      }
+
+      pendingUserName = user.name || "Milton Borsato";
+      const firstName = pendingUserName.split(' ')[0];
+      document.getElementById('profile-greeting-line').textContent = `¡Hola, ${firstName}!`;
+      window.SmartEduUI?.showToast(`Cuenta vinculada con ${provider}`);
       goToStep(2);
     }
 
-    function goToStep(step) {
-      document.getElementById('step-auth').style.display = step === 1 ? 'block' : 'none';
-      document.getElementById('step-profile').style.display = step === 2 ? 'block' : 'none';
-      document.getElementById('step-plan').style.display = step === 3 ? 'block' : 'none';
+    function proceedFromLogin() {
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+      if (!email || !pass) {
+        window.SmartEduUI?.showToast("⚠️ Ingresá tu correo y contraseña.");
+        return;
+      }
+      if (window.SmartState?.data?.user?.suspended || email.toLowerCase().includes('suspend')) {
+        window.SmartEduUI?.showToast("⚠️ Cuenta suspendida: acceso restringido (CUR 01).");
+        return;
+      }
+
+      window.SmartState.data.user.email = email;
+      window.SmartState.save();
+      window.location.href = "dashboard.html";
     }
 
-    let chosenPlan = 'Freemium';
+    function proceedFromRegister() {
+      const regName = document.getElementById('reg-name').value.trim();
+      const regEmail = document.getElementById('reg-email').value.trim();
+      const pass1 = document.getElementById('reg-pass').value;
+      const pass2 = document.getElementById('reg-pass2').value;
+      const termsOk = document.getElementById('terms-check').checked;
+
+      if (!regName || !regEmail || !pass1) {
+        window.SmartEduUI?.showToast("⚠️ Completá nombre y apellido, correo y contraseña.");
+        return;
+      }
+      if (pass1 !== pass2) {
+        window.SmartEduUI?.showToast("⚠️ Las contraseñas no coinciden.");
+        return;
+      }
+      if (!termsOk) {
+        window.SmartEduUI?.showToast("⚠️ Debés aceptar los Términos y la Política de Privacidad (Ley 25.326).");
+        return;
+      }
+
+      pendingUserName = regName;
+      window.SmartState.data.user.name = regName;
+      window.SmartState.data.user.email = regEmail;
+      window.SmartState.data.user.plan = 'Freemium';
+
+      const firstName = regName.split(' ')[0];
+      document.getElementById('profile-greeting-line').textContent = `¡Hola, ${firstName}!`;
+      goToStep(2);
+    }
+
+    function validateProfileAndNext() {
+      const age = parseInt(document.getElementById('input-age').value, 10);
+      if (Number.isNaN(age) || age < 13) {
+        window.SmartEduUI?.showToast("⚠️ La edad mínima para registrarse en el MVP es de 13 años (Ley 25.326).");
+        return;
+      }
+      goToStep(3);
+    }
+
+    function goToStep(step) {
+      const ids = ['step-auth', 'step-profile', 'step-plan', 'step-payment'];
+      ids.forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.classList.remove('enter');
+        el.style.display = (i + 1) === step ? 'block' : 'none';
+      });
+      const cur = document.getElementById(ids[step - 1]);
+      void cur.offsetWidth;
+      cur.classList.add('enter');
+      setTimeout(() => cur.classList.remove('enter'), 1000);
+    }
+
     function selectPlan(planName) {
       chosenPlan = planName;
       const plans = [
-        { id: 'Freemium', cardId: 'card-plan-Freemium', badgeId: 'badge-plan-Freemium', border: 'var(--primary)', bg: 'rgba(99, 102, 241, 0.15)', shadow: 'var(--shadow-glow)' },
-        { id: 'Pro', cardId: 'card-plan-Pro', badgeId: 'badge-plan-Pro', border: 'var(--xp-gold)', bg: 'rgba(245, 158, 11, 0.15)', shadow: '0 0 16px rgba(245, 158, 11, 0.25)' },
-        { id: 'Pro+', cardId: 'card-plan-ProPlus', badgeId: 'badge-plan-ProPlus', border: 'var(--color-cyan)', bg: 'rgba(6, 182, 212, 0.15)', shadow: '0 0 16px rgba(6, 182, 212, 0.25)' }
+        { id: 'Freemium', cardId: 'card-plan-Freemium' },
+        { id: 'Pro', cardId: 'card-plan-Pro' },
+        { id: 'Pro+', cardId: 'card-plan-ProPlus' }
       ];
+      plans.forEach(p => document.getElementById(p.cardId).classList.toggle('on', p.id === planName));
 
-      plans.forEach(p => {
-        const card = document.getElementById(p.cardId);
-        const badge = document.getElementById(p.badgeId);
-        if (p.id === planName) {
-          card.style.border = `2px solid ${p.border}`;
-          card.style.background = p.bg;
-          card.style.boxShadow = p.shadow;
-          if (badge) badge.style.display = 'inline-block';
-        } else {
-          card.style.border = '1px solid var(--border-color)';
-          card.style.background = 'rgba(0, 0, 0, 0.25)';
-          card.style.boxShadow = 'none';
-          if (badge) badge.style.display = 'none';
-        }
-      });
+      const btn = document.getElementById('btn-plan-continue');
+      if (btn) {
+        btn.textContent = planName === 'Freemium'
+          ? '¡Entrar al aula gratis! 🎓'
+          : `Continuar al pago (${planName}) 💳`;
+      }
 
-      window.SmartEduUI.showToast(`Plan ${planName} seleccionado`);
+      if (window.SmartEduUI?.showToast) {
+        window.SmartEduUI.showToast(`Plan ${planName} seleccionado`);
+      }
     }
 
-    function completeOnboarding() {
-      const name = document.getElementById('input-name').value;
+    function handlePlanStep() {
+      if (chosenPlan === 'Freemium') {
+        saveOnboardingAndEnter('Freemium');
+        return;
+      }
+
+      const isProPlus = chosenPlan === 'Pro+';
+      document.getElementById('pay-plan-title').textContent = `Activar Plan ${chosenPlan}`;
+      document.getElementById('pay-plan-summary').textContent = isProPlus
+        ? 'Importe mensual: $12 USD + impuestos orientativos (IVA 21% / IIBB 2%).'
+        : 'Importe mensual: $5 USD + impuestos orientativos (IVA 21% / IIBB 2%).';
+      document.getElementById('pay-holder').value = pendingUserName;
+      goToStep(4);
+    }
+
+    function confirmPaidPlanAndEnter() {
+      const holder = document.getElementById('pay-holder').value.trim();
+      const card = document.getElementById('pay-card').value.trim();
+      const exp = document.getElementById('pay-exp').value.trim();
+      const cvv = document.getElementById('pay-cvv').value.trim();
+
+      if (!holder || !card || !exp || !cvv) {
+        window.SmartEduUI?.showToast("⚠️ Completá los datos de la tarjeta para activar el plan.");
+        return;
+      }
+
+      window.SmartEduUI?.showToast(`✅ Pago aprobado. ¡Bienvenido con Plan ${chosenPlan}!`);
+      saveOnboardingAndEnter(chosenPlan);
+    }
+
+    function saveOnboardingAndEnter(finalPlan) {
       const age = parseInt(document.getElementById('input-age').value, 10) || 21;
       const academicLevel = document.getElementById('select-academic-level').value;
+      const inst = document.getElementById('input-inst').value.trim();
 
-      window.SmartState.data.user.name = name || "Milton Borsato";
+      window.SmartState.data.user.name = pendingUserName || "Milton Borsato";
       window.SmartState.data.user.age = age;
-      window.SmartState.data.user.role = `Estudiante ${academicLevel}`;
       window.SmartState.data.user.academicLevel = academicLevel;
-      window.SmartState.data.user.plan = chosenPlan;
+      window.SmartState.data.user.role = inst
+        ? `Estudiante ${academicLevel} — ${inst}`
+        : `Estudiante ${academicLevel}`;
+      window.SmartState.data.user.plan = finalPlan;
       window.SmartState.save();
 
       window.location.href = "dashboard.html";
     }
+
+    goToStep(1);
+  </script>
+
+  <!-- Útiles escolares en 3D flotando en los costados (igual que la landing) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+  (function(){
+    if(!window.THREE)return;
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,R=Math.random,TAU=Math.PI*2,TH=Math.tan(31*Math.PI/180);
+    var renderer=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(62,1,.1,100);
+    scene.add(new THREE.AmbientLight(0xffffff,.85));
+    var dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,5,4);scene.add(dl);
+    var OP=innerWidth<820?.3:.92;
+    function mesh(g,c){return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.8,transparent:true,opacity:OP}))}
+    function mk(k){var g=new THREE.Group(),j;
+      if(k===0){g.add(mesh(new THREE.IcosahedronGeometry(.4,0),0xffe27a));for(j=0;j<2;j++){var t=mesh(new THREE.TorusGeometry(.9,.045,6,40),0xf4f1e4);t.rotation.set(j*1.1,j*.8,0);g.add(t)}}
+      else if(k===1){g.add(mesh(new THREE.BoxGeometry(1.4,.25,1),0x5d8fc4));var p=mesh(new THREE.BoxGeometry(1.3,.2,.9),0xfff4d6);p.position.x=.06;g.add(p)}
+      else if(k===2){var c=mesh(new THREE.CylinderGeometry(.13,.13,.9,8),0xf4f1e4);c.rotation.z=1.1;g.add(c)}
+      else if(k===3){var b=mesh(new THREE.CylinderGeometry(.14,.14,1.4,6),0xffd84a),t2=mesh(new THREE.ConeGeometry(.14,.35,6),0xffd9b0);t2.position.y=.87;g.add(b);g.add(t2)}
+      else if(k===4){var e=mesh(new THREE.CylinderGeometry(.75,.75,.1,3),0xa6d8f5);e.rotation.x=Math.PI/2;g.add(e)}
+      else{g.add(mesh(new THREE.SphereGeometry(.5,10,8),0x5d8fc4));var r=mesh(new THREE.TorusGeometry(.72,.04,6,30),0xc58b4e);r.rotation.x=1.2;g.add(r)}
+      g.userData={rx:(R()-.5)*1.6,ry:(R()-.5)*1.6,ph:R()*TAU,side:0};return g}
+    var objs=[];
+    for(var i=0;i<14;i++){var o=mk(i%6);o.userData.side=i%2?1:-1;scene.add(o);objs.push(o)}
+    function place(){objs.forEach(function(o){var u=o.userData,d=7+R()*9,hw=TH*d*cam.aspect,fr=innerWidth<820?.5+R()*.5:.8+R()*.4;
+      u.bx=u.side*fr*hw;u.by=(R()*2-1)*TH*d*.9;o.position.set(u.bx,u.by,-d)})}
+    function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();place()}
+    size();addEventListener('resize',size);
+    var mx=0,my=0,tx=0,ty=0,last=performance.now();
+    addEventListener('mousemove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+    (function frame(t){var dt=Math.min((t-last)/1000,.05);last=t;
+      mx+=(tx-mx)*.05;my+=(ty-my)*.05;cam.position.set(mx*.8,-my*.6,0);
+      objs.forEach(function(o){var u=o.userData;if(!reduce){o.rotation.x+=dt*.5*u.rx;o.rotation.y+=dt*.5*u.ry;o.position.y=u.by+Math.sin(t*.001+u.ph)*.25}});
+      renderer.render(scene,cam);requestAnimationFrame(frame)})(last);
+  })();
   </script>
 </body>
 </html>

@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SmartEdu · Estudiar, pero jugando</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chalk: #f4f1e4;
+      --cy: #ffe27a;
+      --cp: #f5a9bd;
+      --cb: #a6d8f5;
+      --cg: #9ff0b4;
+      --wood: #a8743c;
+      --wood2: #7b522a;
+      --board: #0f221e;
+      --hd: 255px 18px 225px 18px/18px 225px 18px 255px;
+      color-scheme: dark;
+      box-sizing: border-box
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: #17342e;
+      color: var(--chalk);
+      font-family: "Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+      font-size: 20px;
+      line-height: 1.45;
+      overflow-x: hidden
+    }
+
+    #gl {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block
+    }
+
+    h1,
+    h2,
+    h3,
+    .logo,
+    .btn,
+    .pr {
+      font-family: "Caveat Brush", "Patrick Hand", "Comic Sans MS", sans-serif;
+      font-weight: 400
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 4vw 12px;
+      background: linear-gradient(#17342e 60%, transparent);
+      pointer-events: none
+    }
+
+    header>* {
+      pointer-events: auto
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 30px;
+      color: var(--chalk);
+      text-decoration: none
+    }
+
+    .logo i {
+      font-style: normal;
+      font-size: 20px;
+      border: 2px solid var(--chalk);
+      border-radius: var(--hd);
+      padding: 2px 10px
+    }
+
+    .hb {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .btn {
+      display: inline-block;
+      cursor: pointer;
+      font-size: 24px;
+      color: #2b2417;
+      text-decoration: none;
+      border: 0;
+      padding: 15px 50px 15px 56px;
+      background: linear-gradient(90deg, #f5a9bd 0 13%, #b9bcc2 13% 17%, #ffd84a 17%);
+      clip-path: polygon(0 0, 91% 0, 100% 50%, 91% 100%, 0 100%);
+      transition: transform .12s
+    }
+
+    .btn:hover {
+      transform: translateX(5px)
+    }
+
+    .btn:active {
+      transform: translateX(9px)
+    }
+
+    .btn.w {
+      background: linear-gradient(90deg, #5d8fc4 0 22%, #f1efe8 22%);
+      clip-path: none;
+      border-radius: 8px;
+      padding: 15px 28px 15px 38px;
+      box-shadow: 0 4px 0 #b8b5a8
+    }
+
+    .btn.sm {
+      font-size: 19px;
+      padding: 9px 38px 9px 44px
+    }
+
+    .btn.w.sm {
+      padding: 9px 18px 9px 28px
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--cy);
+      outline-offset: 3px
+    }
+
+    #hud {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      background: var(--board);
+      border: 5px solid var(--wood);
+      border-radius: 8px;
+      padding: 6px 18px;
+      font-size: 18px;
+      white-space: nowrap;
+      transition: transform .15s
+    }
+
+    #hud b {
+      color: var(--cy);
+      font-size: 24px
+    }
+
+    #hud span {
+      opacity: .7
+    }
+
+    #hud.hit {
+      transform: translateX(-50%) scale(1.15)
+    }
+
+    main {
+      position: relative;
+      z-index: 5
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 6vw 100px
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: center
+    }
+
+    .wrap.rev>:first-child {
+      order: 2
+    }
+
+    h1 {
+      font-size: clamp(64px, 11vw, 170px);
+      line-height: .95;
+      margin: 0 0 26px;
+      text-align: center;
+      text-shadow: 0 0 3px rgba(244, 241, 228, .6)
+    }
+
+    h1 span {
+      display: block;
+      animation: write 1s ease-out both
+    }
+
+    h1 span+span {
+      color: var(--cy);
+      animation-delay: .9s
+    }
+
+    @keyframes write {
+      from {
+        clip-path: inset(0 100% 0 0)
+      }
+
+      to {
+        clip-path: inset(0 0 0 0)
+      }
+    }
+
+    h2 {
+      font-size: clamp(40px, 5vw, 70px);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      text-shadow: 0 0 3px rgba(244, 241, 228, .5)
+    }
+
+    p {
+      font-size: clamp(19px, 1.6vw, 23px);
+      margin: 0 0 18px;
+      color: rgba(244, 241, 228, .92)
+    }
+
+    .hero {
+      text-align: center;
+      justify-content: center;
+      flex-direction: column
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 26px
+    }
+
+    .card {
+      position: relative;
+      color: var(--chalk);
+      background: radial-gradient(ellipse at 25% 15%, rgba(255, 255, 255, .08), transparent 60%), var(--board);
+      border: 14px solid var(--wood);
+      border-radius: 8px;
+      box-shadow: inset 0 0 0 3px var(--wood2), inset 0 0 50px rgba(0, 0, 0, .6), 0 20px 30px rgba(0, 0, 0, .4);
+      padding: 26px 26px 30px;
+      margin-bottom: 34px
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: -28px;
+      height: 12px;
+      background: var(--wood2);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 6px 8px rgba(0, 0, 0, .4)
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 13%;
+      bottom: -24px;
+      width: 38px;
+      height: 9px;
+      background: var(--chalk);
+      border-radius: 3px;
+      z-index: 1
+    }
+
+    .card p {
+      font-size: 20px;
+      margin: 0 0 10px
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      color: var(--cy);
+      line-height: 1.1
+    }
+
+    .tilt:nth-child(odd) {
+      transform: rotate(-.6deg)
+    }
+
+    .tilt:nth-child(even) {
+      transform: rotate(.5deg)
+    }
+
+    .meter {
+      max-width: 560px;
+      margin: 0 auto 38px;
+      text-align: left
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--cy);
+      height: 32px;
+      margin: 6px 0
+    }
+
+    #gm {
+      color: var(--cg);
+      font-size: 22px;
+      min-height: 56px
+    }
+
+    .note {
+      border: 2px dashed rgba(244, 241, 228, .55);
+      border-radius: var(--hd);
+      padding: 14px 16px;
+      font-size: 19px;
+      margin-bottom: 16px;
+      color: var(--chalk)
+    }
+
+    #res {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 8px
+    }
+
+    #res li {
+      border: 2px solid var(--cg);
+      border-radius: var(--hd);
+      padding: 8px 16px;
+      font-size: 19px;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: .45s
+    }
+
+    #res li::before {
+      content: "✓ ";
+      color: var(--cg)
+    }
+
+    #res.show li {
+      opacity: 1;
+      transform: none
+    }
+
+    #res.show li:nth-child(2) {
+      transition-delay: .18s
+    }
+
+    #res.show li:nth-child(3) {
+      transition-delay: .36s
+    }
+
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 10px 0;
+      padding: 11px 18px;
+      border: 2px solid var(--chalk);
+      border-radius: var(--hd);
+      background: transparent;
+      color: var(--chalk);
+      font: 400 22px "Patrick Hand", sans-serif;
+      cursor: pointer;
+      transition: background .15s, transform .15s
+    }
+
+    .opt:hover:not(:disabled) {
+      background: rgba(255, 255, 255, .1);
+      transform: translateX(5px)
+    }
+
+    .opt.ok {
+      border-color: var(--cg);
+      background: rgba(159, 240, 180, .2)
+    }
+
+    .opt.no {
+      border-color: var(--cp);
+      background: rgba(245, 169, 189, .2)
+    }
+
+    #fb {
+      min-height: 28px;
+      font-size: 22px;
+      color: var(--cy);
+      margin-top: 6px
+    }
+
+    .path {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: 22px 0 8px
+    }
+
+    .path::before {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 28px;
+      border-top: 3px dashed rgba(244, 241, 228, .5)
+    }
+
+    .node {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--chalk);
+      background: var(--board);
+      font: 400 26px "Caveat Brush", sans-serif;
+      color: var(--chalk);
+      cursor: pointer;
+      transition: transform .15s
+    }
+
+    .node:hover {
+      transform: scale(1.1)
+    }
+
+    .node.done {
+      color: transparent;
+      border-color: var(--cg);
+      background: rgba(159, 240, 180, .2)
+    }
+
+    .node.done::after {
+      content: "✓";
+      color: var(--cg);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 30px
+    }
+
+    .lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      text-align: center;
+      color: rgba(244, 241, 228, .8)
+    }
+
+    .lbl span {
+      width: 64px
+    }
+
+    #rm {
+      font-size: 21px;
+      margin-top: 14px;
+      min-height: 30px;
+      color: var(--cg)
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 34px;
+      margin: 34px 0 20px;
+      text-align: left
+    }
+
+    .plan .pr {
+      font-size: 52px;
+      line-height: 1.1;
+      color: var(--chalk)
+    }
+
+    .plan .pr small {
+      font: 400 20px "Patrick Hand", sans-serif;
+      opacity: .8
+    }
+
+    .plan ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+      font-size: 19px
+    }
+
+    .plan.hot h3::after {
+      content: " ★"
+    }
+
+    .fin {
+      text-align: center;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .erasable {
+      position: relative;
+      text-align: left;
+      padding: 30px 28px;
+      min-height: 280px;
+      touch-action: pan-y
+    }
+
+    .erasable h2 {
+      font-size: clamp(40px, 5.5vw, 76px);
+      margin: 0 0 14px;
+      color: var(--cy)
+    }
+
+    .tr {
+      position: relative;
+      min-height: 85vh;
+      display: flex
+    }
+
+    .pin {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 6vw;
+      text-align: center
+    }
+
+    .hlw {
+      position: relative;
+      font-family: "Caveat Brush", "Patrick Hand", sans-serif;
+      font-size: clamp(32px, 7.5vw, 118px);
+      line-height: 1.25;
+      text-shadow: 0 0 3px rgba(244, 241, 228, .5)
+    }
+
+    .hl {
+      display: inline-block;
+      padding: 0 .15em;
+      background: linear-gradient(transparent 50%, rgba(255, 226, 60, .5) 50% 92%, transparent 92%) no-repeat;
+      background-size: calc(var(--q, 0)*100%) 100%
+    }
+
+    .pen {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 150px;
+      height: 30px;
+      transform-origin: 0 100%;
+      opacity: 0;
+      background: linear-gradient(90deg, #ffe14d 0 66%, #2b2417 66% 72%, #f4f1e4 72%);
+      clip-path: polygon(0 100%, 12% 0, 100% 0, 100% 100%);
+      pointer-events: none
+    }
+
+    .pw {
+      position: relative;
+      display: inline-block
+    }
+
+    .word {
+      font-family: "Caveat Brush", sans-serif;
+      font-size: clamp(80px, 17vw, 280px);
+      line-height: 1.05;
+      clip-path: inset(0 100% 0 0);
+      text-shadow: 0 0 3px rgba(244, 241, 228, .6)
+    }
+
+    .ul {
+      display: block;
+      width: 100%;
+      height: 22px;
+      margin-top: -6px;
+      overflow: visible
+    }
+
+    .pencil {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 190px;
+      height: 28px;
+      transform-origin: 0 50%;
+      opacity: 0;
+      background: linear-gradient(90deg, #2b2417 0 5%, #ffd9b0 5% 16%, #ffd84a 16% 84%, #b9bcc2 84% 90%, #f5a9bd 90%);
+      clip-path: polygon(0 50%, 15% 0, 100% 0, 100% 100%, 15% 100%);
+      pointer-events: none
+    }
+
+    .smudge {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 4px
+    }
+
+    .eraser {
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity .25s;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      background: linear-gradient(90deg, #5d8fc4 0 26%, #f1efe8 26%);
+      border-radius: 10px;
+      box-shadow: 0 5px 0 #b8b5a8, 0 12px 14px rgba(0, 0, 0, .45)
+    }
+
+    .mini {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px
+    }
+
+    .mini b {
+      font-weight: 400;
+      border: 2px solid rgba(244, 241, 228, .6);
+      border-radius: var(--hd);
+      padding: 4px 16px;
+      font-size: 19px
+    }
+
+    footer {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      font-size: 16px;
+      color: rgba(244, 241, 228, .7);
+      padding: 20px 6vw calc(90px + env(safe-area-inset-bottom, 0px))
+    }
+
+    @media(max-width:820px) {
+      .wrap {
+        grid-template-columns: 1fr
+      }
+
+      .wrap.rev>:first-child {
+        order: 0
+      }
+
+      .logo span {
+        display: none
+      }
+
+      #hud span {
+        display: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      h1 span {
+        animation: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+
+      .hl {
+        background-size: 100% 100%
+      }
+
+      .word {
+        clip-path: none
+      }
+
+      .ul path {
+        stroke-dashoffset: 0
+      }
+
+      .tr {
+        height: auto
+      }
+
+      .pin {
+        position: static;
+        height: auto;
+        padding: 12vh 6vw
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <header>
+    <a class="logo" href="#inicio"><i>SE</i><span>SmartEdu</span></a>
+    <div class="hb">
+      <a class="btn sm w" href="index.html">Ingresar</a>
+      <a class="btn sm" href="index.html">Empezar</a>
+    </div>
+  </header>
+  <div id="hud" aria-live="polite">⚡ <b id="xp">0</b> XP <span>· tocá lo que flota</span></div>
+
+  <main>
+    <section data-c="#17342e" id="inicio" class="hero">
+      <h1><span>Estudiar da fiaca.</span><span>Esto no.</span></h1>
+      <p>Subí tu apunte y SmartEdu lo convierte en resúmenes, práctica interactiva, duelos 1vs1 y un roadmap a tu ritmo.
+        Para arrancar te alcanzan unos minutos.</p>
+      <div class="card meter tilt">
+        <h3>¿Cuántas ganas tenés hoy?</h3>
+        <input type="range" id="g" min="0" max="100" value="50" aria-label="Ganas de estudiar">
+        <p id="gm"></p>
+      </div>
+      <div><a class="btn" href="index.html">Entrar al aula</a></div>
+    </section>
+  
+    <div class="tr" data-c="#17342e" id="t1">
+      <div class="pin">
+        <div class="hlw">
+          <span class="hl" id="hl1">Lo importante,</span><br>
+          <span class="hl" id="hl2">lo resaltamos por vos.</span>
+          <div class="pen" id="pen1"></div>
+        </div>
+      </div>
+    </div>
+  
+    <section data-c="#183630" id="apunte">
+      <div class="wrap">
+        <div>
+          <h2>Cargá el apunte. Te devolvemos la práctica.</h2>
+          <p>Nada de releer cuarenta hojas sin rumbo. Sintetizamos lo clave, armamos un glosario y generamos preguntas
+            para entrenar y repasar.</p>
+        </div>
+        <div class="card tilt">
+          <h3>Tu apunte</h3>
+          <div class="note">“La mitocondria produce la mayor parte del ATP a través de la respiración celular, un proceso
+            que ocurre en la membrana interna…”</div>
+          <button type="button" class="btn" id="tf">Transformar apunte</button>
+          <ul id="res">
+            <li>Resumen estructurado por temas</li>
+            <li>Glosario y preguntas de práctica</li>
+            <li>Modos Normal, Tutor Socrático y Examen</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  
+    <section data-c="#173530" id="duelo">
+      <div class="wrap rev">
+        <div>
+          <h2>Desafiá a alguien de tu nivel.</h2>
+          <p>Trivias 1vs1 asincrónicas por turnos con comodines y ranking ELO. El emparejamiento busca rivales cercanos
+            para que cada partida sea justa.</p>
+          <p style="font-size:18px;color:var(--cg);">Equivocarte no cuenta. Cada error es una pista: te mostramos la
+            explicación, detectamos qué reforzar y seguís practicando.</p>
+        </div>
+        <div class="card tilt">
+          <h3>Rival de tu nivel · ELO <span id="elo">1200</span></h3>
+          <p>¿Qué orgánulo produce la mayor parte del ATP?</p>
+          <button type="button" class="opt" data-ok="1">Mitocondria</button>
+          <button type="button" class="opt">Ribosoma</button>
+          <button type="button" class="opt">Núcleo</button>
+          <div id="fb"></div>
+        </div>
+      </div>
+    </section>
+  
+    <section data-c="#18352f" id="camino">
+      <div class="wrap">
+        <div>
+          <h2>Tu roadmap se adapta a tu avance.</h2>
+          <p>Un diagnóstico inicial orienta tu punto de partida y cada nodo reúne materiales y evaluación. Avanzás tema
+            por tema a tu ritmo.</p>
+        </div>
+        <div class="card tilt">
+          <h3>Tocá los temas completados</h3>
+          <div class="path">
+            <button type="button" class="node">1</button>
+            <button type="button" class="node">2</button>
+            <button type="button" class="node">3</button>
+            <button type="button" class="node">4</button>
+            <button type="button" class="node">5</button>
+          </div>
+          <div class="lbl">
+            <span>Funciones</span><span>Límites</span><span>Derivadas</span><span>Integrales</span><span>Series</span>
+          </div>
+          <div id="rm">Mirá cómo avanza tu recorrido.</div>
+        </div>
+      </div>
+    </section>
+  
+    <section data-c="#17342e" id="planes">
+      <div class="fin">
+        <div class="mini"><b>Misiones y rachas</b><b>Tienda de puntos</b><b>Comunidad</b><b>Moderación</b></div>
+        <h2>Empezá gratis. Subí de nivel cuando quieras.</h2>
+        <div class="plans">
+          <div class="card plan tilt">
+            <h3>Free</h3>
+            <div class="pr">USD 0</div>
+            <ul>
+              <li>Hasta 3 documentos / mes</li>
+              <li>Cuestionarios de hasta 10 preguntas</li>
+              <li>Trivias 1vs1 y Roadmaps</li>
+            </ul>
+          </div>
+          <div class="card plan hot tilt">
+            <h3>Pro</h3>
+            <div class="pr">USD 5<small> /mes</small></div>
+            <ul>
+              <li>Hasta 15 documentos / mes</li>
+              <li>Cuestionarios de hasta 25 preguntas</li>
+              <li>USD 45 por año + beneficios</li>
+            </ul>
+          </div>
+          <div class="card plan tilt">
+            <h3>Pro+</h3>
+            <div class="pr">USD 12<small> /mes</small></div>
+            <ul>
+              <li>Documentos ilimitados / mes</li>
+              <li>Cuestionarios de hasta 50 preguntas</li>
+              <li>USD 108 por año + extras</li>
+            </ul>
+          </div>
+        </div>
+        <a class="btn" href="index.html">Entrar al aula</a>
+      </div>
+    </section>
+  </main>
+  <footer>SmartEdu · Proyecto Final, Ingeniería en Sistemas de Información · UTN FRRo · Borsato, Dayer, Gramaglia</footer>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, gn = 50, xp = 0;
+
+      /* ---- interacciones ---- */
+      var rg = document.getElementById('g'), gm = document.getElementById('gm');
+      var MSG = [[25, 'Modo zombi: una pregunta y listo. Te lleva 2 minutos.'], [60, 'Modo tranqui: unas preguntas y la misión del día. Unos 10 minutos.'], [101, 'Modo bestia: desafío 1vs1 y avance en tu roadmap. ¡Vamos!']];
+      function setG() { gn = +rg.value; for (var i = 0; i < 3; i++)if (gn < MSG[i][0]) { gm.textContent = MSG[i][1]; break } }
+      rg.addEventListener('input', setG); setG();
+      var tf = document.getElementById('tf');
+      tf.addEventListener('click', function () { document.getElementById('res').classList.add('show'); tf.textContent = 'Listo, a practicar' });
+      var elo = 1200, played = false;
+      document.querySelectorAll('.opt').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (played) return; played = true; var fb = document.getElementById('fb');
+          document.querySelectorAll('.opt').forEach(function (o) { o.disabled = true; if (o.dataset.ok) o.classList.add('ok') });
+          if (b.dataset.ok) { elo += 12; fb.textContent = '¡Correcto! +12 ELO' } else { b.classList.add('no'); elo -= 10; fb.textContent = 'Era la mitocondria. −10 ELO' }
+          document.getElementById('elo').textContent = elo
+        })
+      });
+      var rm = document.getElementById('rm');
+      document.querySelectorAll('.node').forEach(function (n) {
+        n.addEventListener('click', function () {
+          n.classList.toggle('done'); var d = document.querySelectorAll('.node.done').length;
+          rm.textContent = d ? 'Marcaste ' + d + (d > 1 ? ' temas' : ' tema') + ' como completados en esta vista previa.' : 'Mirá cómo avanza tu recorrido.'
+        })
+      });
+
+      /* ---- 3D: útiles escolares que flotan en los costados (nunca detrás del texto) ---- */
+      if (!window.THREE) return;
+      var R = Math.random, TAU = Math.PI * 2, K = .012, TH = Math.tan(31 * Math.PI / 180);
+      var CC = [].map.call(document.querySelectorAll('[data-c]'), function (s) { return s.dataset.c });
+      var cv = document.getElementById('gl'), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 1, .1, 100);
+      scene.fog = new THREE.Fog(0x17342e, 12, 34);
+      scene.add(new THREE.AmbientLight(0xffffff, .85));
+      var dl = new THREE.DirectionalLight(0xffffff, .8); dl.position.set(3, 5, 4); scene.add(dl);
+      var PAL = [0xf4f1e4, 0xffe27a, 0xf5a9bd, 0xa6d8f5, 0xc58b4e], OP = innerWidth < 820 ? .3 : .92;
+      function mesh(g, c) { return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: .8, transparent: true, opacity: OP })) }
+      function mkObj(k) {
+        var g = new THREE.Group();
+        if (k === 0) { g.add(mesh(new THREE.IcosahedronGeometry(.4, 0), 0xffe27a)); for (var j = 0; j < 2; j++) { var t = mesh(new THREE.TorusGeometry(.9, .045, 6, 40), 0xf4f1e4); t.rotation.set(j * 1.1, j * .8, 0); g.add(t) } }
+        else if (k === 1) { g.add(mesh(new THREE.BoxGeometry(1.4, .25, 1), 0x5d8fc4)); var p = mesh(new THREE.BoxGeometry(1.3, .2, .9), 0xfff4d6); p.position.x = .06; g.add(p) }
+        else if (k === 2) { var ch = mesh(new THREE.CylinderGeometry(.13, .13, .9, 8), 0xf4f1e4); ch.rotation.z = 1.1; g.add(ch) }
+        else if (k === 3) { var b = mesh(new THREE.CylinderGeometry(.14, .14, 1.4, 6), 0xffd84a), t2 = mesh(new THREE.ConeGeometry(.14, .35, 6), 0xffd9b0); t2.position.y = .87; g.add(b); g.add(t2) }
+        else if (k === 4) { var e = mesh(new THREE.CylinderGeometry(.75, .75, .1, 3), 0xa6d8f5); e.rotation.x = Math.PI / 2; g.add(e) }
+        else { g.add(mesh(new THREE.SphereGeometry(.5, 10, 8), 0x5d8fc4)); var r = mesh(new THREE.TorusGeometry(.72, .04, 6, 30), 0xc58b4e); r.rotation.x = 1.2; g.add(r) }
+        g.add(new THREE.Mesh(new THREE.SphereGeometry(1.2, 6, 6), new THREE.MeshBasicMaterial({ visible: false })));
+        g.userData = { rx: (R() - .5) * 1.6, ry: (R() - .5) * 1.6, pop: 0, cool: 0, ph: R() * TAU, side: i2 % 2 ? 1 : -1 }; return g
+      }
+      var i2 = 0, objs = [], camY = 0;
+      function place(o, docH) {
+        var u = o.userData, d = 7 + R() * 10, hw = TH * d * cam.aspect, fr = innerWidth < 820 ? .5 + R() * .5 : .8 + R() * .4;
+        u.bx = u.side * fr * hw; u.by = 6 - R() * (docH * K + 10); o.position.set(u.bx, u.by, -d)
+      }
+      for (i2 = 0; i2 < 38; i2++) { var o = mkObj(i2 % 6); scene.add(o); objs.push(o) }
+
+      var tops = [], secs = [].slice.call(document.querySelectorAll('[data-c]'));
+      function size() {
+        var w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+        tops = secs.map(function (e) { return e.getBoundingClientRect().top + scrollY });
+        var dh = document.documentElement.scrollHeight; objs.forEach(function (o) { place(o, dh) })
+      }
+      size(); addEventListener('resize', size); addEventListener('load', size);
+      var mx = 0, tmx = 0; addEventListener('mousemove', function (e) { tmx = e.clientX / innerWidth - .5 });
+
+      /* tocar un objeto = XP */
+      var rc = new THREE.Raycaster(), hud = document.getElementById('hud'), xe = document.getElementById('xp');
+      addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button,a,input,.card')) return;
+        rc.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: -(e.clientY / innerHeight * 2 - 1) }, cam);
+        var h = rc.intersectObjects(objs, true)[0]; if (!h) return;
+        var o = h.object; while (o.parent && objs.indexOf(o) < 0) o = o.parent;
+        if (objs.indexOf(o) < 0 || o.userData.pop > 0 || o.userData.cool > 0) return;
+        o.userData.pop = .001; xp += 10; xe.textContent = xp; hud.classList.add('hit'); setTimeout(function () { hud.classList.remove('hit') }, 150)
+      });
+
+      function cl(x) { return Math.max(0, Math.min(1, x)) }
+      function ez(k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2 }
+      function anim(dur, fn) { var s = performance.now(); (function f() { var k = cl((performance.now() - s) / dur); fn(ez(k)); if (k < 1) requestAnimationFrame(f) })() }
+      var hl1 = document.getElementById('hl1'), hl2 = document.getElementById('hl2'), pen = document.getElementById('pen1');
+      if (!reduce) {
+        var io2 = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) {
+              io2.unobserve(e.target); anim(1700, function (p) {
+                var q1 = cl(p * 2), q2 = cl(p * 2 - 1), el = p < .5 ? hl1 : hl2, q = p < .5 ? q1 : q2; hl1.style.setProperty('--q', q1); hl2.style.setProperty('--q', q2);
+                pen.style.transform = 'translate(' + (el.offsetLeft + el.offsetWidth * q) + 'px,' + (el.offsetTop + el.offsetHeight * .8) + 'px) rotate(-28deg)'; pen.style.opacity = p < 1 ? 1 : 0
+              })
+            }
+          })
+        }, { rootMargin: '-30% 0px -30% 0px' });
+        io2.observe(document.getElementById('t1'))
+      }
+
+      function ss(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x) }
+      var col = new THREE.Color(), c2 = new THREE.Color(), last = performance.now();
+      function frame(t) {
+        var dt = Math.min((t - last) / 1000, .05); last = t;
+        mx += (tmx - mx) * .05; camY += (-scrollY * K - camY) * .1;
+        cam.position.set(mx * .5, camY, 0);
+        var mid = scrollY + innerHeight * .5, i = 0; for (var k = 0; k < tops.length; k++)if (tops[k] <= mid) i = k;
+        var n = Math.min(i + 1, tops.length - 1), f = n === i ? 0 : ss(.6, 1, (mid - tops[i]) / (tops[n] - tops[i]));
+        col.set(CC[i]).lerp(c2.set(CC[n]), f); renderer.setClearColor(col); scene.fog.color.copy(col); document.body.style.background = '#' + col.getHexString();
+        var sp = reduce ? 0 : .3 + gn / 60;
+        objs.forEach(function (o) {
+          var u = o.userData; o.rotation.x += dt * sp * u.rx; o.rotation.y += dt * sp * u.ry;
+          if (!reduce) o.position.y = u.by + Math.sin(t * .001 + u.ph) * .25;
+          if (u.pop > 0) { u.pop += dt * 3; var p = Math.min(u.pop, 1); o.scale.setScalar((1 + p * 1.6) * (1 - p) + .001); if (u.pop >= 1) { u.pop = 0; u.cool = 2.5; o.visible = false } }
+          else if (u.cool > 0) { u.cool -= dt; if (u.cool <= 0) { o.visible = true; o.scale.setScalar(1) } }
+        });
+        renderer.render(scene, cam); requestAnimationFrame(frame)
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,99 +1,171 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartEdu - Mi Suscripción & Planes Pro</title>
+  <title>SmartEdu - Mi Suscripción &amp; Planes Pro</title>
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/aula.css">
+  <style>
+    .plan-heading-title {
+      font-family: var(--font-heading);
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-heading, #fff);
+      margin: 4px 0 10px;
+    }
+
+    .plan-card-free .plan-heading-title {
+      color: var(--success);
+    }
+
+    .plan-card-pro .plan-heading-title {
+      color: var(--xp-gold);
+    }
+
+    .plan-card-proplus .plan-heading-title {
+      color: var(--secondary);
+    }
+  </style>
 </head>
+
 <body>
 
   <div class="app-container">
-    
+
     <!-- App Shell Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
 
     <!-- Main Content -->
     <div class="main-wrapper">
-      
+
       <!-- Topbar Header -->
       <header class="topbar">
         <div class="topbar-title">
-          <h1>Gestión de Suscripciones & Checkout (CUR 17)</h1>
+          <h1>Gestión de Suscripciones &amp; Checkout (CUR 17)</h1>
         </div>
-
-        </header>
+      </header>
 
       <!-- Main Body Content -->
       <main class="content-body">
-        
+
         <!-- Current Plan Card -->
-        <div class="card" style="margin-bottom: 32px;">
+        <div class="card" style="margin-bottom: 28px;">
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
             <div>
               <span class="badge badge-primary" style="margin-bottom: 6px;">Estado de tu Cuenta</span>
-              <h2 class="card-title" style="font-size: 22px;">Plan Actual: <span style="color: var(--primary);" id="current-plan-name">Freemium</span></h2>
-              <p style="color: var(--text-muted); font-size: 13px;">Límite de uso mensual: 35 / 50 consultas IA utilizadas.</p>
+              <h2 class="card-title" style="font-size: 22px;">Plan Actual: <span style="color: var(--xp-gold);"
+                  id="current-plan-name">Free</span></h2>
+              <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0;" id="plan-summary-text">
+                Límite actual: hasta 3 documentos/mes y 10 preguntas por práctica.
+              </p>
+              <p style="color: var(--text-subtle); font-size: 12px; margin: 4px 0 0;" id="plan-renewal-status"></p>
             </div>
 
-            <button class="btn btn-gold btn-lg" onclick="openCheckout('Pro IA', 5)">
-              ⭐ Mejorar a Plan Pro IA
+            <button type="button" class="btn btn-primary" id="btn-top-upgrade" onclick="handleTopUpgradeClick()">
+              Mejorar a Plan Pro
             </button>
           </div>
         </div>
 
-        <!-- Pricing Comparison Grid -->
-        <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; margin-bottom: 20px;">Planes de Suscripción Comercial</h3>
+        <!-- Billing Cycle Selector -->
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+          <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; margin: 0;">Planes de
+            Suscripción</h3>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button type="button" class="btn btn-secondary btn-sm" id="cycle-monthly"
+              onclick="setBillingCycle('monthly')">Mensual</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="cycle-annual"
+              onclick="setBillingCycle('annual')">Anual (2 meses bonificados)</button>
+          </div>
+        </div>
 
-        <div class="grid-3">
-          
-          <!-- Freemium -->
-          <div class="card">
-            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Plan Freemium</h4>
+        <div class="grid-3" style="margin-bottom: 28px;">
+
+          <!-- Free -->
+          <div class="card plan-card-free" id="card-plan-free">
+            <span class="badge badge-secondary" style="margin-bottom: 6px;">Básico</span>
+            <h4 class="plan-heading-title">Plan Free</h4>
             <div style="font-size: 24px; font-weight: 800; color: var(--success); margin-bottom: 16px;">GRATIS</div>
-            <ul style="font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; padding-left: 18px;">
-              <li>50 Consultas IA / Mes</li>
-              <li>Trivias 1vs1 Ilimitadas</li>
-              <li>Roadmaps Básicos</li>
+            <ul
+              style="font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 22px; padding-left: 18px;">
+              <li>Hasta 3 documentos / mes</li>
+              <li>Cuestionarios de hasta 10 preguntas</li>
+              <li>Trivias 1vs1 y Roadmaps Adaptativos</li>
               <li>Soporte Estándar</li>
             </ul>
-            <button class="btn btn-secondary" style="width: 100%; justify-content: center;" disabled>Plan Actual</button>
+            <button type="button" class="btn btn-secondary" style="width: 100%; justify-content: center;"
+              id="btn-plan-free" onclick="selectFreePlan()">
+              Seleccionar Plan Free
+            </button>
           </div>
 
-          <!-- Pro IA -->
-          <div class="card card-glass" style="border-color: var(--xp-gold); transform: scale(1.02);">
-            <span class="badge badge-gold" style="margin-bottom: 8px;">Recomendado</span>
-            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Plan Pro IA ⭐</h4>
-            <div style="font-size: 24px; font-weight: 800; color: var(--xp-gold); margin-bottom: 16px;">$5 USD <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">/ mes</span></div>
-            <ul style="font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; padding-left: 18px;">
-              <li>Consultas IA Ilimitadas</li>
-              <li>Tutor Socrático Adaptativo</li>
-              <li>Analítica de Errores Avanzada</li>
-              <li>+200 Puntos de regalo/mes</li>
+          <!-- Pro -->
+          <div class="card card-glass plan-card-pro" id="card-plan-pro" style="border-color: var(--xp-gold);">
+            <span class="badge badge-gold" style="margin-bottom: 6px;">Recomendado</span>
+            <h4 class="plan-heading-title">Plan Pro</h4>
+            <div style="font-size: 24px; font-weight: 800; color: var(--xp-gold); margin-bottom: 16px;"
+              id="price-pro-label">
+              $5 USD <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">/ mes</span>
+            </div>
+            <ul
+              style="font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 22px; padding-left: 18px;">
+              <li>Hasta 15 documentos / mes</li>
+              <li>Cuestionarios de hasta 25 preguntas</li>
+              <li>Analítica de Brechas y Tutor Socrático</li>
+              <li>+200 Puntos de regalo / mes</li>
             </ul>
-            <button class="btn btn-gold" style="width: 100%; justify-content: center;" onclick="openCheckout('Pro IA', 5)">
-              Suscribirse Ahora ⭐
+            <button type="button" class="btn btn-gold" style="width: 100%; justify-content: center;" id="btn-plan-pro"
+              onclick="openCheckout('Pro', getCycleAmount(5))">
+              Suscribirse a Pro
             </button>
           </div>
 
           <!-- Pro+ -->
-          <div class="card">
-            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Plan Pro+ 🚀</h4>
-            <div style="font-size: 24px; font-weight: 800; color: var(--secondary); margin-bottom: 16px;">$12 USD <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">/ mes</span></div>
-            <ul style="font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; padding-left: 18px;">
-              <li>Todo lo de Pro IA</li>
-              <li>Acceso Multidispositivo ilimitado</li>
-              <li>Certificados de Dominio PDF</li>
-              <li>Atención prioritaria 24/7</li>
+          <div class="card plan-card-proplus" id="card-plan-proplus" style="border-color: rgba(139, 92, 246, 0.45);">
+            <span class="badge badge-violet" style="margin-bottom: 6px;">Avanzado</span>
+            <h4 class="plan-heading-title">Plan Pro+</h4>
+            <div style="font-size: 24px; font-weight: 800; color: var(--secondary); margin-bottom: 16px;"
+              id="price-proplus-label">
+              $12 USD <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">/ mes</span>
+            </div>
+            <ul
+              style="font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 22px; padding-left: 18px;">
+              <li>Documentos ilimitados / mes</li>
+              <li>Cuestionarios de hasta 50 preguntas</li>
+              <li>Todo lo de Pro + Certificados PDF</li>
+              <li>Soporte prioritario</li>
             </ul>
-            <button class="btn btn-accent" style="width: 100%; justify-content: center;" onclick="openCheckout('Pro+', 12)">
+            <button type="button" class="btn btn-primary" style="width: 100%; justify-content: center;"
+              id="btn-plan-proplus" onclick="openCheckout('Pro+', getCycleAmount(12))">
               Elegir Plan Pro+
             </button>
           </div>
 
+        </div>
+
+        <!-- Recuadro inferior independiente para cancelar suscripción -->
+        <div class="card" id="cancel-subscription-card" style="display: none; border-color: rgba(244, 63, 94, 0.35);">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <span class="badge badge-secondary" style="margin-bottom: 6px;">Gestión de Renovación</span>
+              <h3 class="card-title" style="font-size: 18px; margin-bottom: 4px;">Cancelar Suscripción</h3>
+              <p style="color: var(--text-muted); font-size: 13px; margin: 0;" id="cancel-box-desc">
+                Si cancelás ahora, seguirás disfrutando de los beneficios de tu plan actual hasta el cierre del período
+                facturado.
+              </p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-plan" style="border-color: crimson; color: crimson;"
+              onclick="cancelSubscriptionAtPeriodEnd()">
+              Cancelar al cierre del período
+            </button>
+          </div>
         </div>
 
       </main>
@@ -105,37 +177,56 @@
   <div class="modal-overlay" id="modal-checkout">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 class="modal-title">💳 Pasarela de Pago Simulado</h3>
-        <button class="modal-close">&times;</button>
+        <h3 class="modal-title">Pasarela de Pago (Simulación)</h3>
+        <button type="button" class="modal-close"
+          onclick="window.SmartEduUI.closeModal('modal-checkout')">&times;</button>
       </div>
 
-      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">
-        Suscripción a: <strong id="checkout-plan-title" style="color: var(--xp-gold);">Plan Pro IA ($5 USD)</strong>
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">
+        Suscripción a: <strong id="checkout-plan-title" style="color: var(--xp-gold);">Plan Pro ($5 USD/mes)</strong>
+      </p>
+      <p style="color: var(--text-subtle); font-size: 12px; margin-bottom: 16px;" id="checkout-total-detail">
+        Total estimado: $5 USD · Facturación mensual.
       </p>
 
       <div class="form-group">
-        <label class="form-label">Titular de la Tarjeta</label>
-        <input type="text" class="form-input" value="Milton Borsato">
+        <label class="form-label" for="checkout-gateway">Pasarela / Método</label>
+        <select id="checkout-gateway" class="form-select">
+          <option value="Stripe (Sandbox)">Stripe (Simulación)</option>
+          <option value="MercadoPago (Sandbox)">MercadoPago (Simulación)</option>
+        </select>
       </div>
 
       <div class="form-group">
-        <label class="form-label">Número de Tarjeta (Stripe Sandbox)</label>
-        <input type="text" class="form-input" value="4242 •••• •••• 4242">
+        <label class="form-label" for="checkout-holder">Titular de la Tarjeta</label>
+        <input type="text" id="checkout-holder" class="form-input" value="Milton Borsato">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="checkout-card">Número de Tarjeta (Prueba)</label>
+        <input type="text" id="checkout-card" class="form-input" value="4242 •••• •••• 4242">
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
         <div class="form-group">
-          <label class="form-label">Vencimiento</label>
-          <input type="text" class="form-input" value="12/28">
+          <label class="form-label" for="checkout-exp">Vencimiento</label>
+          <input type="text" id="checkout-exp" class="form-input" value="12/28">
         </div>
         <div class="form-group">
-          <label class="form-label">CVC</label>
-          <input type="text" class="form-input" value="123">
+          <label class="form-label" for="checkout-cvc">CVC</label>
+          <input type="text" id="checkout-cvc" class="form-input" value="123">
         </div>
       </div>
 
-      <button class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="confirmPayment()">
-        Confirmar Pago & Activar Suscripción 🔒
+      <label
+        style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 12px; cursor: pointer;">
+        <input type="checkbox" id="checkout-sim-reject">
+        <span>Simular rechazo de pago por la pasarela</span>
+      </label>
+
+      <button type="button" class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 6px;"
+        onclick="confirmPayment()">
+        Confirmar Pago y Activar Suscripción
       </button>
     </div>
   </div>
@@ -143,30 +234,188 @@
   <script src="assets/js/state.js"></script>
   <script src="assets/js/navigation.js"></script>
   <script>
-    let selectedPlanForCheckout = 'Pro IA';
+    let selectedPlanForCheckout = 'Pro';
+    let selectedAmountForCheckout = 5;
+    let billingCycle = 'monthly';
+    let pendingCancellation = false;
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const currentPlan = window.SmartState.data.user.plan;
-      document.getElementById('current-plan-name').innerText = currentPlan;
-      document.getElementById('nav-user-plan').innerText = `Plan ${currentPlan}`;
-    });
+    function normalizePlanName(plan) {
+      if (!plan || plan === 'Freemium' || plan === 'Free') return 'Free';
+      if (plan === 'Pro IA') return 'Pro';
+      return plan;
+    }
 
-    function openCheckout(planName, price) {
+    function syncSidebarPlanLabel(activePlan) {
+      const label = `Plan ${activePlan}`;
+      const navPlanEl = document.getElementById('nav-user-plan');
+      if (navPlanEl) navPlanEl.textContent = label;
+
+      document.querySelectorAll('.sidebar .user-level, .sidebar-user .user-level, .user-level').forEach((el) => {
+        el.textContent = label;
+      });
+    }
+
+    function getCycleAmount(monthlyUsd) {
+      return billingCycle === 'annual' ? monthlyUsd * 10 : monthlyUsd;
+    }
+
+    function setBillingCycle(cycle) {
+      billingCycle = cycle;
+      const bMonth = document.getElementById('cycle-monthly');
+      const bYear = document.getElementById('cycle-annual');
+      if (bMonth) bMonth.className = cycle === 'monthly' ? 'btn btn-secondary btn-sm' : 'btn btn-ghost btn-sm';
+      if (bYear) bYear.className = cycle === 'annual' ? 'btn btn-secondary btn-sm' : 'btn btn-ghost btn-sm';
+
+      const suffix = cycle === 'annual' ? '/ año' : '/ mes';
+      const proPriceEl = document.getElementById('price-pro-label');
+      const proPlusPriceEl = document.getElementById('price-proplus-label');
+      if (proPriceEl) proPriceEl.innerHTML = `$${getCycleAmount(5)} USD <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">${suffix}</span>`;
+      if (proPlusPriceEl) proPlusPriceEl.innerHTML = `$${getCycleAmount(12)} USD <span style="font-size: 12px; font-weight: 400; color: var(--text-muted);">${suffix}</span>`;
+    }
+
+    function handleTopUpgradeClick() {
+        const rawPlan = window.SmartState?.data?.user?.plan || 'Free';
+        const activePlan = normalizePlanName(rawPlan);
+        if (activePlan === 'Pro') {
+          openCheckout('Pro+', getCycleAmount(12));
+        } else {
+          openCheckout('Pro', getCycleAmount(5));
+        }
+      }
+
+      function updatePlanUI() {
+        const rawPlan = window.SmartState?.data?.user?.plan || 'Free';
+        const activePlan = normalizePlanName(rawPlan);
+
+        const nameEl = document.getElementById('current-plan-name');
+        const summaryEl = document.getElementById('plan-summary-text');
+        const renewalEl = document.getElementById('plan-renewal-status');
+        const cancelCard = document.getElementById('cancel-subscription-card');
+        const cancelBtn = document.getElementById('btn-cancel-plan');
+        const topUpgradeBtn = document.getElementById('btn-top-upgrade');
+
+        if (nameEl) nameEl.textContent = activePlan;
+        syncSidebarPlanLabel(activePlan);
+
+        if (summaryEl) {
+          if (activePlan === 'Pro+') {
+            summaryEl.textContent = 'Límite actual: documentos ilimitados/mes y hasta 50 preguntas por práctica.';
+          } else if (activePlan === 'Pro') {
+            summaryEl.textContent = 'Límite actual: hasta 15 documentos/mes y hasta 25 preguntas por práctica.';
+          } else {
+            summaryEl.textContent = 'Límite actual: hasta 3 documentos/mes y hasta 10 preguntas por práctica.';
+          }
+        }
+
+        const isPaid = activePlan === 'Pro' || activePlan === 'Pro+';
+        if (cancelCard) cancelCard.style.display = isPaid ? 'block' : 'none';
+        if (topUpgradeBtn) {
+          if (activePlan === 'Pro+') {
+            topUpgradeBtn.style.display = 'none';
+          } else if (activePlan === 'Pro') {
+            topUpgradeBtn.style.display = 'inline-flex';
+            topUpgradeBtn.textContent = 'Mejorar a Plan Pro+';
+          } else {
+            topUpgradeBtn.style.display = 'inline-flex';
+            topUpgradeBtn.textContent = 'Mejorar a Plan Pro';
+          }
+        }
+        if (cancelBtn) {
+          cancelBtn.disabled = pendingCancellation;
+          cancelBtn.textContent = pendingCancellation ? 'Cancelación programada' : 'Cancelar al cierre del período';
+        }
+
+        if (renewalEl) {
+          renewalEl.textContent = isPaid
+            ? (pendingCancellation
+              ? 'Cancelación programada: el plan seguirá activo hasta el cierre del período actual.'
+              : 'Suscripción activa con renovación según ciclo seleccionado.')
+            : 'Plan base gratuito sin cargos recurrentes.';
+        }
+
+        const btnFree = document.getElementById('btn-plan-free');
+        const btnPro = document.getElementById('btn-plan-pro');
+        const btnProPlus = document.getElementById('btn-plan-proplus');
+
+        if (btnFree) {
+          btnFree.disabled = activePlan === 'Free';
+          btnFree.textContent = activePlan === 'Free' ? 'Plan Actual' : 'Cambiar a Plan Free';
+        }
+        if (btnPro) {
+          btnPro.disabled = activePlan === 'Pro';
+          btnPro.textContent = activePlan === 'Pro' ? 'Plan Actual' : 'Suscribirse a Pro';
+        }
+        if (btnProPlus) {
+          btnProPlus.disabled = activePlan === 'Pro+';
+          btnProPlus.textContent = activePlan === 'Pro+' ? 'Plan Actual' : 'Elegir Plan Pro+';
+        }
+      }
+
+    function openCheckout(planName, amount) {
       selectedPlanForCheckout = planName;
-      document.getElementById('checkout-plan-title').innerText = `Plan ${planName} ($${price} USD/mes)`;
-      window.SmartEduUI.openModal('modal-checkout');
+      selectedAmountForCheckout = amount;
+      const cycleLabel = billingCycle === 'annual' ? 'anual' : 'mensual';
+
+      const titleEl = document.getElementById('checkout-plan-title');
+      const detailEl = document.getElementById('checkout-total-detail');
+      const rejectCheck = document.getElementById('checkout-sim-reject');
+
+      if (titleEl) titleEl.textContent = `Plan ${planName} ($${amount} USD/${billingCycle === 'annual' ? 'año' : 'mes'})`;
+      if (detailEl) detailEl.textContent = `Total estimado: $${amount} USD · Facturación ${cycleLabel}.`;
+      if (rejectCheck) rejectCheck.checked = false;
+
+      window.SmartEduUI?.openModal('modal-checkout');
     }
 
     function confirmPayment() {
-      window.SmartState.data.user.plan = selectedPlanForCheckout;
-      window.SmartState.save();
-      
-      document.getElementById('current-plan-name').innerText = selectedPlanForCheckout;
-      document.getElementById('nav-user-plan').innerText = `Plan ${selectedPlanForCheckout}`;
+      const rejectCheck = document.getElementById('checkout-sim-reject');
+      if (rejectCheck && rejectCheck.checked) {
+        window.SmartEduUI?.showToast('⚠️ Pago rechazado por la pasarela simulada. Verificá los datos o intentá nuevamente.');
+        return;
+      }
 
-      window.SmartEduUI.closeModal('modal-checkout');
-      window.SmartEduUI.showToast(`🎉 ¡Pago procesado con éxito! Ahora tienes el Plan ${selectedPlanForCheckout}.`);
+      if (window.SmartState?.data?.user) {
+        window.SmartState.data.user.plan = selectedPlanForCheckout;
+        if (typeof window.SmartState.save === 'function') {
+          window.SmartState.save();
+        }
+      }
+
+      pendingCancellation = false;
+      updatePlanUI();
+      window.SmartEduUI?.closeModal('modal-checkout');
+      window.SmartEduUI?.showToast(`Pago aprobado. Ahora tenés el Plan ${selectedPlanForCheckout}.`);
     }
+
+    function selectFreePlan() {
+      if (window.SmartState?.data?.user) {
+        window.SmartState.data.user.plan = 'Free';
+        if (typeof window.SmartState.save === 'function') {
+          window.SmartState.save();
+        }
+      }
+      pendingCancellation = false;
+      updatePlanUI();
+      window.SmartEduUI?.showToast('Plan actualizado a Free.');
+    }
+
+    function cancelSubscriptionAtPeriodEnd() {
+      pendingCancellation = true;
+      updatePlanUI();
+      window.SmartEduUI?.showToast('Cancelación registrada: conservarás tu plan hasta el cierre del período actual.');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setBillingCycle('monthly');
+      updatePlanUI();
+      setTimeout(() => {
+        const activePlan = normalizePlanName(window.SmartState?.data?.user?.plan || 'Free');
+        syncSidebarPlanLabel(activePlan);
+      }, 50);
+    });
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/aula.js"></script>
 </body>
+
 </html>
